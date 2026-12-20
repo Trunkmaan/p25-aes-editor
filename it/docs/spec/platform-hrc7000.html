@@ -1,0 +1,234 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="it" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR_C7000 platform · RadioFoundry</title>
+<meta name="description" content="Firmware multimodo open source per radio digitali.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RadioFoundry">
+<meta property="og:title" content="HR_C7000 platform · RadioFoundry">
+<meta property="og:description" content="Firmware multimodo open source per radio digitali.">
+<meta property="og:url" content="https://radiofoundry.org/it/docs/spec/platform-hrc7000.html">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://radiofoundry.org/static/img/social.png?v=8084c27feb">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Le radio su cui gira RadioFoundry, ognuna con una schermata diversa.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py unknown">
+<link rel="alternate" hreflang="en" href="https://radiofoundry.org/docs/spec/platform-hrc7000.html">
+<link rel="alternate" hreflang="es" href="https://radiofoundry.org/es/docs/spec/platform-hrc7000.html">
+<link rel="alternate" hreflang="it" href="https://radiofoundry.org/it/docs/spec/platform-hrc7000.html">
+<link rel="alternate" hreflang="zh" href="https://radiofoundry.org/zh/docs/spec/platform-hrc7000.html">
+<link rel="alternate" hreflang="x-default" href="https://radiofoundry.org/docs/spec/platform-hrc7000.html">
+<link rel="icon" href="../../../static/img/icon.svg?v=8084c27feb" type="image/svg+xml">
+<link rel="icon" href="../../../static/img/icon-32.png?v=8084c27feb" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../static/img/apple-touch-icon.png?v=8084c27feb">
+<link rel="stylesheet" href="../../../static/css/tokens.css?v=8084c27feb">
+<link rel="stylesheet" href="../../../static/css/site.css?v=8084c27feb">
+<script>try{var t=localStorage.getItem("rfoundry-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="page-doc" data-root="../../../" data-home="../../../it/" data-gl-more="Altro"><div style="background:#b45309;color:#fff;padding:8px 12px;text-align:center;font:14px/1.4 sans-serif">Test build of the P25 AES branch (feat/p25-aes), not the official RadioFoundry site. Use the Codeplug Editor with firmware built from the same branch.</div>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-header">
+	<div class="wrap header-row">
+		<a class="brand" href="../../../it/index.html">
+			<img src="../../../static/img/icon.svg?v=8084c27feb" alt="" width="28" height="28">
+			<span>Radio<b>Foundry</b></span>
+		</a>
+		<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+		<nav id="site-nav" class="site-nav" aria-label="Principale"><a href="../../../it/radios/index.html">Radio</a><a href="../../../it/features/index.html">Funzioni</a><a href="../../../it/flash/index.html">Installa</a><a href="../../../it/codeplug/index.html">Codeplug</a><a href="../../../it/docs/index.html" aria-current="page">Documenti</a><a href="../../../it/screenshots/index.html">Schermate</a><a href="../../../it/tools/index.html">Strumenti</a><a href="../../../it/support/index.html">Supporto</a></nav>
+		<div class="header-tools">
+			<details class="lang-switch"><summary aria-label="Lingua" title="Lingua">IT</summary><nav aria-label="Lingua"><a href="../../../docs/spec/platform-hrc7000.html" lang="en" hreflang="en" data-hint="This site is also in English." data-go="View in English" data-no="No, thanks">English</a><a href="../../../es/docs/spec/platform-hrc7000.html" lang="es" hreflang="es" data-hint="Este sitio también está en español." data-go="Ver en español" data-no="No, gracias">Español</a><a href="../../../it/docs/spec/platform-hrc7000.html" aria-current="true" lang="it" hreflang="it" data-hint="Questo sito è disponibile anche in italiano." data-go="Leggi in italiano" data-no="No, grazie">Italiano</a><a href="../../../zh/docs/spec/platform-hrc7000.html" lang="zh" hreflang="zh" data-hint="本站也提供简体中文版。" data-go="查看简体中文版" data-no="不用了，谢谢">简体中文</a></nav></details>
+			<button class="theme-toggle" type="button" aria-label="Passa da chiaro a scuro" title="Passa da chiaro a scuro">◐</button>
+		</div>
+	</div>
+</header>
+<main id="main">
+<div class="wrap doc-layout">
+	<aside class="doc-side" aria-label="Specifiche">
+		<p class="eyebrow"><a href="../../../it/docs/index.html">Documentazione</a> / Specifiche</p>
+		<ul><li><a href="index.html">Specifications</a></li><li><a href="air-interface.html">Air interface</a></li><li><a href="airband-and-broadcast.html">Air band AM receive and broadcast FM receive</a></li><li><a href="aprs.html">APRS</a></li><li><a href="capabilities.html">Capabilities</a></li><li><a href="channel-modes.html">Channel modes</a></li><li><a href="codec-dm1701.html">DM-1701: hosting the AMBE+2 codec</a></li><li><a href="codec-dm1801pro.html">DM-1801 Pro: the AMBE+2 codec and how it is called</a></li><li><a href="codec-dm32.html">DM-32UV: hosting the AMBE+2 codec</a></li><li><a href="codec-md380.html">MD-380: hosting the AMBE+2 codec</a></li><li><a href="codec-md9600.html">MD-9600: hosting the AMBE+2 codec</a></li><li><a href="codec-mduv380.html">MD-UV380 / MD-UV390: hosting the AMBE+2 codec</a></li><li><a href="codec-placement.html">Codec placement: moving the stock codec to where RadioFoundry wants it</a></li><li><a href="codeplug-native.html">Native codeplug (draft)</a></li><li><a href="codeplug-port.html">Codeplug port: vendor codeplug to RadioFoundry</a></li><li><a href="codeplug-settings.html">Codeplug settings area</a></li><li><a href="codeplug-stock-anytone.html">Stock AnyTone codeplugs</a></li><li><a href="codeplug-stock-tyt.html">Stock TYT-family codeplugs</a></li><li><a href="cps-fast.html">Fast codeplug protocol</a></li><li><a href="cps-protocol.html">CPS protocol</a></li><li><a href="crash-log.html">Crash log</a></li><li><a href="debuglink.html">USB debug link</a></li><li><a href="display-st7789.html">ST7789-class panel on the i8080 bus</a></li><li><a href="dm32-migration.html">DM-32UV flashing and migration from the vendor firmware</a></li><li><a href="dm32-stock-codeplug.html">DM-32UV stock codeplug</a></li><li><a href="dm32-stock-cps.html">DM-32UV vendor programming protocol (interop facts)</a></li><li><a href="dmr-data.html">DMR data services</a></li><li><a href="dmr-emergency.html">DMR emergency</a></li><li><a href="dmr-modem.html">DMR modem behavior and the `dmr_modem` HAL contract</a></li><li><a href="dmr-roaming.html">DMR repeater roaming</a></li><li><a href="dmr-trunking-codeplug.html">DMR Tier III in the codeplug</a></li><li><a href="dmr-trunking.html">DMR Tier III trunking (mobile station)</a></li><li><a href="dmr-voice.html">DMR voice calls</a></li><li><a href="gotchas.html">Gotchas: DMR modem and radio bring-up</a></li><li><a href="ham-trunking.html">Recommended ham trunked systems</a></li><li><a href="hardware-anytone.html">Anytone AT-D868UV / AT-D878UV / AT-D578UV hardware</a></li><li><a href="hardware-db25d.html">Radioddity DB25-D PRO hardware</a></li><li><a href="hardware-dm1701.html">Baofeng DM-1701 hardware (and its STM32 siblings)</a></li><li><a href="hardware-dm1801pro.html">Baofeng DM-1801 Pro hardware</a></li><li><a href="hardware-dm32.html">Baofeng DM-32UV hardware</a></li><li><a href="hardware-dm36.html">Baofeng DM-36 hardware</a></li><li><a href="hardware-md380.html">TYT MD-380 hardware (MD-390, Retevis RT3, and the &quot;G&quot; GPS models)</a></li><li><a href="hardware-md9600.html">TYT MD-9600 / Retevis RT90 hardware (mobile)</a></li><li><a href="hardware-mduv380.html">TYT MD-UV380 hardware (MD-UV390, Retevis RT3S, MD-UV390 Plus 10 W)</a></li><li><a href="hardware-rt10.html">Retevis RT10 hardware</a></li><li><a href="hardware-uv5r-chirp-image.html">CHIRP image of the Baofeng UV-5R</a></li><li><a href="hrc6000-registers.html">HR_C6000 register reference</a></li><li><a href="iddb-compact.html">Compact DMR ID database (format C)</a></li><li><a href="mbe-2400.html">The 2400 bit/s MBE codec</a></li><li><a href="mbe.html">The MBE voice core</a></li><li><a href="md380-migration.html">MD-380 migration from stock firmware</a></li><li><a href="mdns.html">mDNS and DNS-SD on the USB network link</a></li><li><a href="mmdvm-protocol.html">The MMDVM modem protocol, as a DMR-only radio must speak it</a></li><li><a href="modem-hrc6000.html">HR_C6000 as a DMR modem</a></li><li><a href="modem-hrc7000.html">HR_C7000 as a DMR modem</a></li><li><a href="modem-sct.html">SCT DMR basebands</a></li><li><a href="nand-blocks.html">Block-mapped NAND for the ID database</a></li><li><a href="nand-sectors.html">NOR-like sectors over NAND</a></li><li><a href="nxdn-codeplug.html">NXDN in the codeplug</a></li><li><a href="nxdn.html">NXDN</a></li><li><a href="open-firmware-cps.html">Open-firmware CPS interoperability</a></li><li><a href="p25-aes.html">P25 AES-256</a></li><li><a href="p25-codeplug.html">P25 in the codeplug</a></li><li><a href="p25-phase2.html">P25 Phase 2 receive</a></li><li><a href="p25-trunking.html">P25 trunking</a></li><li><a href="p25.html">P25</a></li><li><a href="pa-keyup.html">DMR PA key-up</a></li><li><a href="platform-hrc7000.html" aria-current="page">HR_C7000 platform</a></li><li><a href="position.html">Position</a></li><li><a href="ppp.html">PPP on the serial host link</a></li><li><a href="qdmr-yaml.html">qdmr YAML codeplug</a></li><li><a href="radio-features.html">Everyday radio features</a></li><li><a href="radios.html">Radios: hardware survey and port plan</a></li><li><a href="rf-fd6818.html">FD6818 RF transceiver</a></li><li><a href="rf-wx4818n.html">WX4818N-class RF transceiver</a></li><li><a href="rx2-link.html">The second receiver&#x27;s link</a></li><li><a href="satellite.html">Satellite Tracking</a></li><li><a href="settings-store.html">Settings store and safe flash writes</a></li><li><a href="sfr.html">Single frequency repeater (SFR)</a></li><li><a href="snmp.html">SNMP agent</a></li><li><a href="spi-nand-lut.html">The factory block map over an SPI NAND</a></li><li><a href="split-duplex.html">Split duplex repeater (two radios as one duplex MMDVM modem)</a></li><li><a href="stub-at32f43x.html">AT32F43x flash stub</a></li><li><a href="stub-entry.html">Stub entry</a></li><li><a href="stub-gd32f30x.html">GD32F30x flash stub</a></li><li><a href="stub-stm32f4.html">STM32F4 flash stub</a></li><li><a href="support-info.html">Support info</a></li><li><a href="tcp-services.html">TCP services on the USB network link</a></li><li><a href="temperature.html">Temperature sensors and the fan</a></li><li><a href="tftp.html">TFTP codeplug access on the USB network link</a></li><li><a href="ui.html">The user interface</a></li><li><a href="usb-audio.html">Analog and DMR voice over USB: feasibility and design</a></li><li><a href="usb-network.html">USB network personality and the IP gateway</a></li><li><a href="watchdog.html">Hardware watchdog</a></li><li><a href="ysf-air.html">YSF on the air</a></li><li><a href="ysf-app.html">YSF applications: voice codecs, positions, messages, rooms</a></li><li><a href="ysf-codeplug.html">YSF in the codeplug</a></li><li><a href="ysf.html">YSF (C4FM)</a></li><li><a href="zone-share.html">Zone sharing over DMR data</a></li></ul>
+	</aside>
+	<article class="prose doc-body">
+		<p class="notice">Questa pagina non è ancora tradotta; è mostrata in inglese.</p>
+		<div lang="en"><!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 The RadioFoundry Authors -->
+<h1 id="hr_c7000-platform">HR_C7000 platform</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SoC</td>
+<td>Hongruan <abbr class="gl" tabindex="0" title="The HRC7000 family: the baseband chip of the C-SKY class radios. The radios that use it are in the radio survey." data-more="../dev/glossary.html#t-hr-c7000">HR_C7000</abbr>, sold by Dahua as DH4570</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>C-SKY CK803S (32-bit, little endian, 16/32-bit mixed instruction set); toolchain target <code>-mcpu=ck803s</code></td>
+</tr>
+<tr>
+<td>ELF e_flags that make objdump decode CK803 32-bit opcodes</td>
+<td>0x21002009</td>
+</tr>
+<tr>
+<td>Interrupt controller</td>
+<td>Dahua PIC at 0x17000000, 64 sources, normal interrupts only (no fast interrupts on C7000)</td>
+</tr>
+<tr>
+<td>DMR/FM baseband</td>
+<td>on chip (&quot;modem&quot;, registers at 0x11000000, buffers at 0x16000000)</td>
+</tr>
+<tr>
+<td>Audio codec</td>
+<td>on chip (byte registers at 0x160009C0)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="modem-hrc7000.html">modem reference</a> covers baseband registers and audio buffers.</p>
+<h2 id="microphone-level">Microphone level</h2>
+<p>The codec <abbr class="gl" tabindex="0" title="Analog to digital converter." data-more="../dev/glossary.html#t-adc">ADC</abbr> delivers 80 microphone samples every 10 ms. With <abbr class="gl" tabindex="0" title="Digital Mobile Radio, the ETSI digital radio standard (TS 102 361)." data-more="../user/22-glossary.html#t-dmr">DMR</abbr> and <abbr class="gl" tabindex="0" title="Voice-operated transmit." data-more="../user/22-glossary.html#t-vox">VOX</abbr> compiled in, the platform can measure
+their level through <code>hrc_audio_pcm_mic_level</code>. The first read enables the <abbr class="gl" tabindex="0" title="Pulse code modulation: audio as a stream of sample numbers." data-more="../dev/glossary.html#t-pcm">PCM</abbr> interrupt. After one second without a
+read, the meter releases the interrupt unless the audio stream still needs it. A board opts in by supplying the
+<code>hal_power_t.mic_level</code> hook. <a href="https://github.com/radiofoundry/radiofoundry/blob/main/platform/hrc7000/audio_pcm.c">PCM implementation</a></p>
+<h2 id="data-flash-layout">Data flash layout</h2>
+<p>For a board using this 16 MiB <abbr class="gl" tabindex="0" title="Serial peripheral interface: the 4-wire bus the processor uses to talk to chips such as the modem." data-more="../dev/glossary.html#t-spi">SPI</abbr> <abbr class="gl" tabindex="0" title="The flash chip type that holds code and can run it in place." data-more="../dev/glossary.html#t-nor">NOR</abbr> layout, the driver refuses writes below the board’s write floor. The board
+supplies the end of the open-firmware region in <code>hal_flash_map_t.openfw_end</code>. It can reserve space before the native
+<abbr class="gl" tabindex="0" title="The radio&#x27;s programming: channels, zones, contacts, talkgroup lists, DMR ID." data-more="../dev/cps-and-codeplug.html">codeplug</abbr>. <a href="https://github.com/radiofoundry/radiofoundry/blob/main/platform/hrc7000/flash_spi0.c">Flash driver</a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Writable data and open-firmware EEPROM image</td>
+<td><code>0x700000</code></td>
+</tr>
+<tr>
+<td>Settings ring (8 sectors)</td>
+<td><code>0x711000</code></td>
+</tr>
+<tr>
+<td>Settings journal (2 sectors)</td>
+<td><code>0x719000</code></td>
+</tr>
+<tr>
+<td>Satellite element snapshots (3 sectors when enabled)</td>
+<td><code>0x71B000</code></td>
+</tr>
+<tr>
+<td>Open-firmware flash image</td>
+<td><code>0x720000</code></td>
+</tr>
+<tr>
+<td>Native codeplug (1 MiB)</td>
+<td><code>0xF00000</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="factory-serial-loader">Factory serial loader</h2>
+<p>On boards that support factory update mode, the loader speaks 115200 baud, 8N1 on the programming cable.
+The board’s installation instructions identify its supported write path. For a boot-ROM install the <abbr class="gl" tabindex="0" title="Read-only memory: code fixed in the chip." data-more="../dev/glossary.html#t-rom">ROM</abbr> loads a <abbr class="gl" tabindex="0" title="Random access memory: working memory that loses its content at power off." data-more="../dev/glossary.html#t-ram">RAM</abbr> <abbr class="gl" tabindex="0" title="A small program that runs on the radio in place of the firmware so the computer can read or write flash without the stock bootloader." data-more="../dev/glossary.html#t-stub">stub</abbr>. The host writes the application through the stub
+and reads it back for comparison. <a href="https://github.com/radiofoundry/radiofoundry/blob/main/stub/README.md#the-universal-stub">Universal stub</a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Host sends</th>
+<th>Radio answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0x52</td>
+<td>0x06</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0x4D 00 00 00 01</td>
+<td>0x4D 01 09</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0x06</td>
+<td>model string</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0x45 00 00 00 00</td>
+<td>0x06</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0x31</td>
+<td>0x43</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0x01</td>
+<td>0x43</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0x00 0xFF, then a 128-byte block: name, 0x00, decimal size as <abbr class="gl" tabindex="0" title="The 7-bit character set of plain text." data-more="../dev/glossary.html#t-ascii">ASCII</abbr>, zero padded; then CRC-16/XMODEM of the block, big endian. The radio erases the app area (up to about 15 s)</td>
+<td>0x06 0x43</td>
+</tr>
+<tr>
+<td>8</td>
+<td>per 1 <abbr class="gl" tabindex="0" title="Kilobytes (1024 bytes)." data-more="../dev/glossary.html#t-kb">KB</abbr> block: 0x02, wait 0x43; block number n, 0xFF − n (n starts at 1, wraps 0xFF → 0x00); 1024 bytes (last block zero padded); CRC-16/XMODEM big endian</td>
+<td>0x06</td>
+</tr>
+<tr>
+<td>9</td>
+<td>0x04</td>
+<td>(reboots)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Send the application payload after stripping any vendor file header. <a href="https://github.com/radiofoundry/radiofoundry/blob/main/tools/serial_loader.py">Serial loader</a></p>
+</div>
+		<nav class="prev-next"></nav>
+		<p class="muted small"><a href="https://github.com/radiofoundry/radiofoundry/blob/main/docs/spec/platform-hrc7000.md">Vedi il sorgente di questa pagina</a></p>
+	</article>
+	<aside class="doc-toc" aria-label="In questa pagina">
+		<p class="eyebrow">In questa pagina</p>
+		<ul><li class="l2"><a href="#microphone-level">Microphone level</a></li><li class="l2"><a href="#data-flash-layout">Data flash layout</a></li><li class="l2"><a href="#factory-serial-loader">Factory serial loader</a></li></ul>
+	</aside>
+</div>
+
+</main>
+<footer class="site-footer">
+	<div class="wrap footer-help">
+		<a class="help-card" href="https://discord.gg/V5qZWtJwXk" target="_blank" rel="noopener">
+			<span class="icon icon-discord help-card-icon" aria-hidden="true"></span>
+			<span><strong>Unisciti al Discord di RadioFoundry</strong><span class="small muted">Chat dal vivo, aiuto con la tua radio e novità sui rilasci.</span></span>
+		</a>
+		<a class="help-card" href="https://www.facebook.com/groups/radiofoundry/" target="_blank" rel="noopener">
+			<span class="icon icon-facebook help-card-icon" aria-hidden="true"></span>
+			<span><strong>Unisciti alla comunità RadioFoundry</strong><span class="small muted">Domande, aiuto con la tua radio e novità, su Facebook.</span></span>
+		</a>
+		<a class="help-card" href="https://github.com/radiofoundry/radiofoundry/issues/new/choose" target="_blank" rel="noopener">
+			<span class="icon icon-github help-card-icon" aria-hidden="true"></span>
+			<span><strong>Hai trovato un bug? Vuoi che la tua radio sia supportata?</strong><span class="small muted">Apri una segnalazione su GitHub.</span></span>
+		</a>
+	</div>
+	
+	<div class="wrap footer-row">
+		<p>RadioFoundry ha licenza MIT · <a href="https://github.com/radiofoundry/radiofoundry">Codice sorgente</a> · <a href="https://discord.gg/V5qZWtJwXk" target="_blank" rel="noopener">Discord</a> · <a href="https://www.facebook.com/groups/radiofoundry/" target="_blank" rel="noopener">Comunità</a> · <a href="../../../it/docs/index.html">Documenti</a></p>
+		<p class="build-stamp"><a href="https://github.com/radiofoundry/radiofoundry/commits/main">Novità</a> · <a href="https://github.com/radiofoundry/radiofoundry/commit/">unknown</a> · <time datetime="2026-12-20T00:21Z">2026-12-20 00:21 UTC</time></p>
+	</div>
+</footer>
+<script type="module" src="../../../static/js/site.js?v=8084c27feb"></script>
+
+</body>
+</html>

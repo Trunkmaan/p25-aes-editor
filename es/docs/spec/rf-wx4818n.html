@@ -1,0 +1,567 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WX4818N-class RF transceiver · RadioFoundry</title>
+<meta name="description" content="Firmware multimodo de código abierto para radios digitales.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RadioFoundry">
+<meta property="og:title" content="WX4818N-class RF transceiver · RadioFoundry">
+<meta property="og:description" content="Firmware multimodo de código abierto para radios digitales.">
+<meta property="og:url" content="https://radiofoundry.org/es/docs/spec/rf-wx4818n.html">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://radiofoundry.org/static/img/social.png?v=8084c27feb">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Las radios en las que funciona RadioFoundry, cada una con una pantalla distinta.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py unknown">
+<link rel="alternate" hreflang="en" href="https://radiofoundry.org/docs/spec/rf-wx4818n.html">
+<link rel="alternate" hreflang="es" href="https://radiofoundry.org/es/docs/spec/rf-wx4818n.html">
+<link rel="alternate" hreflang="it" href="https://radiofoundry.org/it/docs/spec/rf-wx4818n.html">
+<link rel="alternate" hreflang="zh" href="https://radiofoundry.org/zh/docs/spec/rf-wx4818n.html">
+<link rel="alternate" hreflang="x-default" href="https://radiofoundry.org/docs/spec/rf-wx4818n.html">
+<link rel="icon" href="../../../static/img/icon.svg?v=8084c27feb" type="image/svg+xml">
+<link rel="icon" href="../../../static/img/icon-32.png?v=8084c27feb" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../static/img/apple-touch-icon.png?v=8084c27feb">
+<link rel="stylesheet" href="../../../static/css/tokens.css?v=8084c27feb">
+<link rel="stylesheet" href="../../../static/css/site.css?v=8084c27feb">
+<script>try{var t=localStorage.getItem("rfoundry-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="page-doc" data-root="../../../" data-home="../../../es/" data-gl-more="Más"><div style="background:#b45309;color:#fff;padding:8px 12px;text-align:center;font:14px/1.4 sans-serif">Test build of the P25 AES branch (feat/p25-aes), not the official RadioFoundry site. Use the Codeplug Editor with firmware built from the same branch.</div>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header">
+	<div class="wrap header-row">
+		<a class="brand" href="../../../es/index.html">
+			<img src="../../../static/img/icon.svg?v=8084c27feb" alt="" width="28" height="28">
+			<span>Radio<b>Foundry</b></span>
+		</a>
+		<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menú</button>
+		<nav id="site-nav" class="site-nav" aria-label="Principal"><a href="../../../es/radios/index.html">Radios</a><a href="../../../es/features/index.html">Funciones</a><a href="../../../es/flash/index.html">Instalar</a><a href="../../../es/codeplug/index.html">Codeplug</a><a href="../../../es/docs/index.html" aria-current="page">Documentación</a><a href="../../../es/screenshots/index.html">Capturas</a><a href="../../../es/tools/index.html">Herramientas</a><a href="../../../es/support/index.html">Soporte</a></nav>
+		<div class="header-tools">
+			<details class="lang-switch"><summary aria-label="Idioma" title="Idioma">ES</summary><nav aria-label="Idioma"><a href="../../../docs/spec/rf-wx4818n.html" lang="en" hreflang="en" data-hint="This site is also in English." data-go="View in English" data-no="No, thanks">English</a><a href="../../../es/docs/spec/rf-wx4818n.html" aria-current="true" lang="es" hreflang="es" data-hint="Este sitio también está en español." data-go="Ver en español" data-no="No, gracias">Español</a><a href="../../../it/docs/spec/rf-wx4818n.html" lang="it" hreflang="it" data-hint="Questo sito è disponibile anche in italiano." data-go="Leggi in italiano" data-no="No, grazie">Italiano</a><a href="../../../zh/docs/spec/rf-wx4818n.html" lang="zh" hreflang="zh" data-hint="本站也提供简体中文版。" data-go="查看简体中文版" data-no="不用了，谢谢">简体中文</a></nav></details>
+			<button class="theme-toggle" type="button" aria-label="Cambiar entre claro y oscuro" title="Cambiar entre claro y oscuro">◐</button>
+		</div>
+	</div>
+</header>
+<main id="main">
+<div class="wrap doc-layout">
+	<aside class="doc-side" aria-label="Especificaciones">
+		<p class="eyebrow"><a href="../../../es/docs/index.html">Documentación</a> / Especificaciones</p>
+		<ul><li><a href="index.html">Specifications</a></li><li><a href="air-interface.html">Air interface</a></li><li><a href="airband-and-broadcast.html">Air band AM receive and broadcast FM receive</a></li><li><a href="aprs.html">APRS</a></li><li><a href="capabilities.html">Capabilities</a></li><li><a href="channel-modes.html">Channel modes</a></li><li><a href="codec-dm1701.html">DM-1701: hosting the AMBE+2 codec</a></li><li><a href="codec-dm1801pro.html">DM-1801 Pro: the AMBE+2 codec and how it is called</a></li><li><a href="codec-dm32.html">DM-32UV: hosting the AMBE+2 codec</a></li><li><a href="codec-md380.html">MD-380: hosting the AMBE+2 codec</a></li><li><a href="codec-md9600.html">MD-9600: hosting the AMBE+2 codec</a></li><li><a href="codec-mduv380.html">MD-UV380 / MD-UV390: hosting the AMBE+2 codec</a></li><li><a href="codec-placement.html">Codec placement: moving the stock codec to where RadioFoundry wants it</a></li><li><a href="codeplug-native.html">Native codeplug (draft)</a></li><li><a href="codeplug-port.html">Codeplug port: vendor codeplug to RadioFoundry</a></li><li><a href="codeplug-settings.html">Codeplug settings area</a></li><li><a href="codeplug-stock-anytone.html">Stock AnyTone codeplugs</a></li><li><a href="codeplug-stock-tyt.html">Stock TYT-family codeplugs</a></li><li><a href="cps-fast.html">Fast codeplug protocol</a></li><li><a href="cps-protocol.html">CPS protocol</a></li><li><a href="crash-log.html">Crash log</a></li><li><a href="debuglink.html">USB debug link</a></li><li><a href="display-st7789.html">ST7789-class panel on the i8080 bus</a></li><li><a href="dm32-migration.html">DM-32UV flashing and migration from the vendor firmware</a></li><li><a href="dm32-stock-codeplug.html">DM-32UV stock codeplug</a></li><li><a href="dm32-stock-cps.html">DM-32UV vendor programming protocol (interop facts)</a></li><li><a href="dmr-data.html">DMR data services</a></li><li><a href="dmr-emergency.html">DMR emergency</a></li><li><a href="dmr-modem.html">DMR modem behavior and the `dmr_modem` HAL contract</a></li><li><a href="dmr-roaming.html">DMR repeater roaming</a></li><li><a href="dmr-trunking-codeplug.html">DMR Tier III in the codeplug</a></li><li><a href="dmr-trunking.html">DMR Tier III trunking (mobile station)</a></li><li><a href="dmr-voice.html">DMR voice calls</a></li><li><a href="gotchas.html">Gotchas: DMR modem and radio bring-up</a></li><li><a href="ham-trunking.html">Recommended ham trunked systems</a></li><li><a href="hardware-anytone.html">Anytone AT-D868UV / AT-D878UV / AT-D578UV hardware</a></li><li><a href="hardware-db25d.html">Radioddity DB25-D PRO hardware</a></li><li><a href="hardware-dm1701.html">Baofeng DM-1701 hardware (and its STM32 siblings)</a></li><li><a href="hardware-dm1801pro.html">Baofeng DM-1801 Pro hardware</a></li><li><a href="hardware-dm32.html">Baofeng DM-32UV hardware</a></li><li><a href="hardware-dm36.html">Baofeng DM-36 hardware</a></li><li><a href="hardware-md380.html">TYT MD-380 hardware (MD-390, Retevis RT3, and the &quot;G&quot; GPS models)</a></li><li><a href="hardware-md9600.html">TYT MD-9600 / Retevis RT90 hardware (mobile)</a></li><li><a href="hardware-mduv380.html">TYT MD-UV380 hardware (MD-UV390, Retevis RT3S, MD-UV390 Plus 10 W)</a></li><li><a href="hardware-rt10.html">Retevis RT10 hardware</a></li><li><a href="hardware-uv5r-chirp-image.html">CHIRP image of the Baofeng UV-5R</a></li><li><a href="hrc6000-registers.html">HR_C6000 register reference</a></li><li><a href="iddb-compact.html">Compact DMR ID database (format C)</a></li><li><a href="mbe-2400.html">The 2400 bit/s MBE codec</a></li><li><a href="mbe.html">The MBE voice core</a></li><li><a href="md380-migration.html">MD-380 migration from stock firmware</a></li><li><a href="mdns.html">mDNS and DNS-SD on the USB network link</a></li><li><a href="mmdvm-protocol.html">The MMDVM modem protocol, as a DMR-only radio must speak it</a></li><li><a href="modem-hrc6000.html">HR_C6000 as a DMR modem</a></li><li><a href="modem-hrc7000.html">HR_C7000 as a DMR modem</a></li><li><a href="modem-sct.html">SCT DMR basebands</a></li><li><a href="nand-blocks.html">Block-mapped NAND for the ID database</a></li><li><a href="nand-sectors.html">NOR-like sectors over NAND</a></li><li><a href="nxdn-codeplug.html">NXDN in the codeplug</a></li><li><a href="nxdn.html">NXDN</a></li><li><a href="open-firmware-cps.html">Open-firmware CPS interoperability</a></li><li><a href="p25-aes.html">P25 AES-256</a></li><li><a href="p25-codeplug.html">P25 in the codeplug</a></li><li><a href="p25-phase2.html">P25 Phase 2 receive</a></li><li><a href="p25-trunking.html">P25 trunking</a></li><li><a href="p25.html">P25</a></li><li><a href="pa-keyup.html">DMR PA key-up</a></li><li><a href="platform-hrc7000.html">HR_C7000 platform</a></li><li><a href="position.html">Position</a></li><li><a href="ppp.html">PPP on the serial host link</a></li><li><a href="qdmr-yaml.html">qdmr YAML codeplug</a></li><li><a href="radio-features.html">Everyday radio features</a></li><li><a href="radios.html">Radios: hardware survey and port plan</a></li><li><a href="rf-fd6818.html">FD6818 RF transceiver</a></li><li><a href="rf-wx4818n.html" aria-current="page">WX4818N-class RF transceiver</a></li><li><a href="rx2-link.html">The second receiver&#x27;s link</a></li><li><a href="satellite.html">Satellite Tracking</a></li><li><a href="settings-store.html">Settings store and safe flash writes</a></li><li><a href="sfr.html">Single frequency repeater (SFR)</a></li><li><a href="snmp.html">SNMP agent</a></li><li><a href="spi-nand-lut.html">The factory block map over an SPI NAND</a></li><li><a href="split-duplex.html">Split duplex repeater (two radios as one duplex MMDVM modem)</a></li><li><a href="stub-at32f43x.html">AT32F43x flash stub</a></li><li><a href="stub-entry.html">Stub entry</a></li><li><a href="stub-gd32f30x.html">GD32F30x flash stub</a></li><li><a href="stub-stm32f4.html">STM32F4 flash stub</a></li><li><a href="support-info.html">Support info</a></li><li><a href="tcp-services.html">TCP services on the USB network link</a></li><li><a href="temperature.html">Temperature sensors and the fan</a></li><li><a href="tftp.html">TFTP codeplug access on the USB network link</a></li><li><a href="ui.html">The user interface</a></li><li><a href="usb-audio.html">Analog and DMR voice over USB: feasibility and design</a></li><li><a href="usb-network.html">USB network personality and the IP gateway</a></li><li><a href="watchdog.html">Hardware watchdog</a></li><li><a href="ysf-air.html">YSF on the air</a></li><li><a href="ysf-app.html">YSF applications: voice codecs, positions, messages, rooms</a></li><li><a href="ysf-codeplug.html">YSF in the codeplug</a></li><li><a href="ysf.html">YSF (C4FM)</a></li><li><a href="zone-share.html">Zone sharing over DMR data</a></li></ul>
+	</aside>
+	<article class="prose doc-body">
+		<p class="notice">Esta página aún no está traducida; se muestra en inglés.</p>
+		<div lang="en"><!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 The RadioFoundry Authors -->
+<h1 id="wx4818n-class-rf-transceiver">WX4818N-class RF transceiver</h1>
+<p>The WX4818N class is a <abbr class="gl" tabindex="0" title="Very high frequency: 30 to 300 MHz. The amateur 2 m band is VHF." data-more="../user/22-glossary.html#t-vhf">VHF</abbr>/UHF FM transceiver on the same 3-wire bus as the QA4818N class (<code>drivers/rf/qa4818</code>), with
+a different address format and register set. The driver is <code>drivers/rf/wx4818n</code>. A radio uses each chip as a
+transceiver (<abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receives</abbr> at an IF, <abbr class="gl" tabindex="0" title="Transmit." data-more="../user/22-glossary.html#t-tx">transmits</abbr> on the channel) or as a local oscillator (LO) for one, as with the QA4818N.
+Which radios carry the chip: <a href="../feature-matrix.html">feature matrix</a>.</p>
+<p>No data sheet was found. Each register's meaning below is inferred from the values written and read, and marked
+&quot;(inferred)&quot; where the use is not certain. Section 9 lists what is still unknown.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Bus and probe</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Run states and frequency</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Init</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Receive</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Transmit</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Sub-audio</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Status, beep, outputs</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Superhet plan</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Open questions</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-bus-and-probe">1. Bus and probe</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>QA4818N class</th>
+<th>WX4818N class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wires and timing</td>
+<td>enable, clock, data; 8-bit address, 16 data bits, <abbr class="gl" tabindex="0" title="Most significant bit (or byte): the first, highest-value one." data-more="../dev/glossary.html#t-msb">MSB</abbr> first</td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Address byte, write</td>
+<td><code>reg &amp; 0x7F</code></td>
+<td><code>(reg &amp; 0x7F) &lt;&lt; 1</code></td>
+</tr>
+<tr>
+<td>Address byte, read</td>
+<td><code>reg &amp; 0x7F | 0x80</code></td>
+<td><code>(reg &amp; 0x7F) &lt;&lt; 1 | 1</code></td>
+</tr>
+<tr>
+<td>rfbus attach</td>
+<td><code>rfbus_3w_attach</code></td>
+<td><code>rfbus_3w_attach_lsb</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A board whose slots may hold either class probes each chip alone, the QA4818N class first:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Writes and reads</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QA4818N (<code>qa4818_probe</code>)</td>
+<td>0x7F = 0, then up to 101 times: read 0x00, 1 ms</td>
+<td>0x7813</td>
+</tr>
+<tr>
+<td>WX4818N (<code>wx4818n_probe</code>)</td>
+<td>0x50 = 1, 0x58 = 0xF1F0, then up to 101 times: 0x57 = 0xA888, 1 ms, read 0x57, 1 ms</td>
+<td>0xA888 read back</td>
+</tr>
+</tbody>
+</table></div>
+<p>A chip that answers the first probe answers at once (one read). The worst case, an empty slot, costs about 300 ms.</p>
+<h2 id="2-run-states-and-frequency">2. Run states and frequency</h2>
+<p>Register 0x56 holds the run state. A retune or a mode change takes effect on 0x56 = 0 then the state again
+(<code>wx4818n_restart</code>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>0x56</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>off</td>
+</tr>
+<tr>
+<td>1</td>
+<td><abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receive</abbr> (a transceiver)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><abbr class="gl" tabindex="0" title="Transmit." data-more="../user/22-glossary.html#t-tx">transmit</abbr> (a transceiver)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>LO running</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Register</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x69, 0x68</td>
+<td>frequency in Hz: high 16 bits to 0x69 first, then the low 16 bits to 0x68. The value is rounded to 10 Hz</td>
+</tr>
+<tr>
+<td>0x5E, 0x60</td>
+<td><abbr class="gl" tabindex="0" title="Voltage controlled oscillator: the oscillator in a synthesizer, tuned by a voltage." data-more="../dev/glossary.html#t-vco">VCO</abbr> range for an LO or a transmitter: below 390 MHz 0x5E = 0x0468, 0x60 = 0x0306; from 390 MHz 0x5E = 0x0569, 0x60 = 0x0309. Written before the frequency</td>
+</tr>
+<tr>
+<td>0x58, 0x5F, 0x60</td>
+<td>the receive range of a transceiver at the IF: 0xF1F0, 0x0768, 0x0302</td>
+</tr>
+<tr>
+<td>0x58, 0x5F, 0x60</td>
+<td>the receive range of a receiver tuned to the channel (no IF): 0xF1F0; 0x5F = 0x0468 below 390 MHz, 0x0569 from 390 MHz; 0x0309</td>
+</tr>
+<tr>
+<td>0x5C</td>
+<td>output stage: 1 transmitting, 0 receiving or an LO</td>
+</tr>
+</tbody>
+</table></div>
+<p>An LO starts with 0x5C = 0, 0x56 = 0, 0x56 = 6. A transceiver's receiver starts with the receive range, 0x5C = 0,
+0x56 = 1. A receiver tuned to the channel starts with its receive range, then 0x56 = 1; its 0x5C value is the
+board's (<code>wx4818n_rx_on_direct</code>).</p>
+<h2 id="3-init">3. Init</h2>
+<p>The board supplies the init tables (<code>wx4818n_init_t</code>). The values are calibration and differ between radios; the
+order is the driver's:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0x50 = 1, 0x58 = 0xF1F0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>the board's first table (0x40 written as eight steps, the 0x53 band table, 0x41 to 0x46)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>read 0x51 (a revision code); 0x47 = the board's value for code 3, else the other value</td>
+</tr>
+<tr>
+<td>4</td>
+<td>the board's second table, usually ending 0x56 = 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The revision code also selects the IF on some boards (section 8), so <code>wx4818n_init</code> returns the value read.</p>
+<h2 id="4-receive">4. Receive</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Register</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x20-0x23, 0x1C-0x1F</td>
+<td><abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receive</abbr> equalizer, analog only (<code>wx4818n_path</code>)</td>
+</tr>
+<tr>
+<td>0x2A</td>
+<td>audio mode: 0x1081 analog, 0x108C digital</td>
+</tr>
+<tr>
+<td>0x19</td>
+<td>mode bits: 0x03A1 analog, 0x0385 digital</td>
+</tr>
+<tr>
+<td>0x48, 0x49, 0x43</td>
+<td>channel words; 0x48 differs between narrow and wide analog and digital (inferred: the receive bandwidth)</td>
+</tr>
+<tr>
+<td>0x49</td>
+<td>squelch threshold, the gain code the board compares the <abbr class="gl" tabindex="0" title="Received signal strength indicator: how strong the received signal is, in dBm." data-more="../user/22-glossary.html#t-rssi">RSSI</abbr> with</td>
+</tr>
+<tr>
+<td>0x29</td>
+<td>demodulator polarity for digital: 0x1090 normal, 0x10B0 where the IF spectrum is reversed (a superhet's LO above the signal, section 8). A direct-conversion receiver always takes 0x1090. Analog uses 0x1090</td>
+</tr>
+<tr>
+<td>0x1A, 0x1B</td>
+<td>compander (<code>wx4818n_compander</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-transmit">5. Transmit</h2>
+<p>The <abbr class="gl" tabindex="0" title="Transmit." data-more="../user/22-glossary.html#t-tx">transmit</abbr> sequence, in order:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>frequency (0x69, 0x68), the board's 0x53 band table</td>
+</tr>
+<tr>
+<td>2</td>
+<td>transmit path (<code>wx4818n_path(tx)</code>): equalizer rows for analog</td>
+</tr>
+<tr>
+<td>3</td>
+<td>mode words (0x2A, 0x19) and channel words</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0x5C = 1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>microphone: analog 0x10 = 0xA380 | level, 0x11 = 0x0000, 0x18 = 0x0068 (0x041A and 0x006E are the <abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receive</abbr> words); digital 0x10 = 0xA3E0, 0x11 = 0x0423</td>
+</tr>
+<tr>
+<td>6</td>
+<td>sub-audio (section 6)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>analog: compander off, then the drive: 0x31 = level | 0x1000 (0 = off) and the sub-audio level 0x2E = level | 0xC000. Digital: 0x31 = 0</td>
+</tr>
+<tr>
+<td>8</td>
+<td><abbr class="gl" tabindex="0" title="Voltage controlled oscillator: the oscillator in a synthesizer, tuned by a voltage." data-more="../dev/glossary.html#t-vco">VCO</abbr> range, 0x2B = 0x708D analog or 0xF08D digital, 0x56 = 2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The drive and the tone level are 16-bit words,</strong> not the QA4818N class's calibration bytes: with bytes that small a second
+radio never decoded the transmitted tone. The chip's own calibration block holds them: three drive words (above 300 MHz,
+below 200 MHz, 200 to 300 MHz), the <abbr class="gl" tabindex="0" title="Continuous tone coded squelch system: a sub-audible tone on FM that opens the squelch only for the right signal." data-more="../user/22-glossary.html#t-ctcss">CTCSS</abbr> and no-tone level, the <abbr class="gl" tabindex="0" title="Digital coded squelch: a sub-audible digital code on FM that opens the squelch only for the right signal." data-more="../user/22-glossary.html#t-dcs">DCS</abbr> level, and a validity mark. The key-up writes
+<code>0x31 = drive | 0x1000</code> and <code>0x2E = level | 0xC000</code>; a board gives the words in <code>wx4818n_board_t.tx_cal</code> and the driver
+falls back to the bytes when there is none. <code>wx4818n_tx_words</code> picks the drive by band and the tone's level, one octave
+up on a 25 kHz channel, for every board that keys from the words. Where a radio keeps the block, and what it reads, is on its hardware page.
+Deviation is not measured.</p>
+<p>The VCO needs a relock near 409.5 + 13n MHz (n = 0 to 6): within 150.01 kHz of a point, but not on the point itself,
+the key-up continues 0x60 = 0x000F, 2 ms, 0x56 = 0, 0x56 = 2, 2 ms, then 0x60 back to the range value.</p>
+<h2 id="6-sub-audio">6. Sub-audio</h2>
+<p>Registers 0x2C to 0x2F carry the <abbr class="gl" tabindex="0" title="Continuous tone coded squelch system: a sub-audible tone on FM that opens the squelch only for the right signal." data-more="../user/22-glossary.html#t-ctcss">CTCSS</abbr> and <abbr class="gl" tabindex="0" title="Digital coded squelch: a sub-audible digital code on FM that opens the squelch only for the right signal." data-more="../user/22-glossary.html#t-dcs">DCS</abbr> encoder and decoder. 0x2E is a data port: the top bits tag what the low
+bits are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CTCSS word</td>
+<td>trunc(Hz × 10 × 2^21 / 10^6), so Hz × 20.97152 (67.0 Hz gives 1405)</td>
+</tr>
+<tr>
+<td>0x2D mode, CTCSS</td>
+<td>0x0215 for a word below 0x0ACD, else 0x3215; <abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receive</abbr> at 259.2 Hz uses 0x2215, at 100.0 Hz 0x3215</td>
+</tr>
+<tr>
+<td>Receive CTCSS</td>
+<td>detector threshold (0x2E, tag 0xE000) per standard tone, the word, 0x2485, word + 0x50 | 0x4000, word - 0x50 | 0x6000, 0x2C = 0x3850, then the 0x2D mode</td>
+</tr>
+<tr>
+<td>DCS words</td>
+<td>(w &amp; 0xFFF) | 0x8000, ((w &gt;&gt; 12) &amp; 0x7FF) | 0xA000, 0x0B03, 0x2B03, with w from <code>subaudio_dcs_word</code></td>
+</tr>
+<tr>
+<td>Transmit level</td>
+<td>0x2E tag 0xC000, bits 9:7 an octave and bits 6:0 a mantissa: deviation about 17 Hz × 2^octave × (1 + mantissa / 128), bits above 9 ignored. A 25 kHz channel adds one octave (0x80, twice the deviation), up to 0x3FF</td>
+</tr>
+<tr>
+<td>DCS inversion</td>
+<td>by the 0x2D mode word (0x3294 inverted, 0x3214 normal); the code is never complemented</td>
+</tr>
+<tr>
+<td>Tone off (transmit)</td>
+<td>0x2F = 0x0A0F, 0x2D = 0x3205</td>
+</tr>
+<tr>
+<td>Detector restart</td>
+<td>0x2F = 0x8A0F, then 0x0A0F</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-status-beep-outputs">7. Status, beep, outputs</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Register</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x0E</td>
+<td>bit 14 carrier; bit 0 <abbr class="gl" tabindex="0" title="Continuous tone coded squelch system: a sub-audible tone on FM that opens the squelch only for the right signal." data-more="../user/22-glossary.html#t-ctcss">CTCSS</abbr> heard; bit 6 <abbr class="gl" tabindex="0" title="Digital coded squelch: a sub-audible digital code on FM that opens the squelch only for the right signal." data-more="../user/22-glossary.html#t-dcs">DCS</abbr> heard, normal; bit 7 DCS heard, inverted</td>
+</tr>
+<tr>
+<td>0x01</td>
+<td>bits 15:8 noise; the squelch closes above 0x50. With no signal in FM it wanders around a level 1 squelch (measured), so a board takes it as full in FM unless 0x0E has the carrier</td>
+</tr>
+<tr>
+<td>0x02</td>
+<td>bits 9:0 <abbr class="gl" tabindex="0" title="Received signal strength indicator: how strong the received signal is, in dBm." data-more="../user/22-glossary.html#t-rssi">RSSI</abbr>: quarter-dB steps, dBm = (word - 652) / 4. Measured within 0.5 dB from -115 to -50 dBm; below about -115 dBm the receiver's noise holds the word up</td>
+</tr>
+<tr>
+<td>0x14</td>
+<td>tone generator: Hz × 0x28F5 / 1000. A beep: 0x14, 0x3C = 0x00FC, 0x3F = 0x3232, 0x2A = 0x1085, 0x16 = 0xB000, 0x18 = 0x2868; stop: the channel's mode words (0x2A, 0x19), 0x16 = 0, 0x3F = 0x3232, then the <abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receive</abbr> 0x18 (0x006E analog, 0x026E digital)</td>
+</tr>
+<tr>
+<td>0x52</td>
+<td>one output a write: index &lt;&lt; 12 | 0x40 | level. The index is the bit number of the same output in the QA4818N class's 0x25</td>
+</tr>
+</tbody>
+</table></div>
+<p>The driver keeps a shadow of the outputs and writes an output only when the output changes, each output's first
+write always.</p>
+<h2 id="8-superhet-plan">8. Superhet plan</h2>
+<p><code>superhet_rx_plan</code> (shared with the QA4818N class, <code>drivers/rf/superhet/superhet.h</code>) places the LO for receiving a
+frequency at an IF: below (frequency - IF) when that is at least 300 MHz, else above. Each IF has a spur band where the LO below lands on a spur: inside that band the LO goes above,
+and the board swaps the digital polarity (section 4). The board gives the IF and the spur band; the IF can depend on
+the revision code (section 3) and on which classes hold the transceiver and LO slots. A unit can mix the classes, with
+QA4818N transceivers behind WX4818N LOs. The IF follows the LO's class: behind a WX4818N LO the transceiver runs at the
+WX4818N IFs whatever its own class. At the QA4818N's own IFs such a unit <abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receives</abbr> about 57 dB low.</p>
+<h2 id="9-jobs">9. Jobs</h2>
+<p>A board sets a chip up for its role in one call. The sequences are the driver's; what differs between radios comes
+from the board in <code>wx4818n_board_t</code> (the band table, 0x48 by channel, the microphone word).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wx4818n_rx_run</code></td>
+<td>0x56 = 0, the IF, band table, <abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receive</abbr> path, mode, 0x48 / 0x49 / 0x43, squelch (0x49), sub-audio, compander off, polarity (0x29), receiver on</td>
+</tr>
+<tr>
+<td><code>wx4818n_lo_run</code></td>
+<td>0x56 = 0, <abbr class="gl" tabindex="0" title="Voltage controlled oscillator: the oscillator in a synthesizer, tuned by a voltage." data-more="../dev/glossary.html#t-vco">VCO</abbr> range and frequency, LO on</td>
+</tr>
+<tr>
+<td><code>wx4818n_tx_run</code></td>
+<td>the frequency, band table, <abbr class="gl" tabindex="0" title="Transmit." data-more="../user/22-glossary.html#t-tx">transmit</abbr> path, mode, channel words, 0x5C = 1, microphone, sub-audio, drive (0x31), keyed</td>
+</tr>
+</tbody>
+</table></div>
+<p>Analog transmit takes the calibrated drive with the tone's level. Digital transmit writes 0x31 = 0, as the QA4818N
+class does for <abbr class="gl" tabindex="0" title="Digital Mobile Radio, the ETSI digital radio standard (TS 102 361)." data-more="../user/22-glossary.html#t-dmr">DMR</abbr>: the baseband modulates. P25 and NXDN transmit the same way, with the soft modem's samples on the
+baseband's <abbr class="gl" tabindex="0" title="Digital to analog converter." data-more="../dev/glossary.html#t-dac">DAC</abbr>.</p>
+<p>The audio input pin (<code>wx4818n_line_in</code>) replaces the microphone in FM transmit:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Register</th>
+<th>Line in</th>
+<th>Line out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x10</td>
+<td>0xA0A3, the line's gain at its linear top</td>
+<td>kept until the next microphone set-up: the gain settles over hundreds of ms</td>
+</tr>
+<tr>
+<td>0x11</td>
+<td>0x000A</td>
+<td>0x0000</td>
+</tr>
+<tr>
+<td>0x18</td>
+<td>0x2068: bit 13 takes the pin around the voice filters</td>
+<td>0x0068</td>
+</tr>
+<tr>
+<td>0x19</td>
+<td>0x03A5, the analog mode word with bit 2</td>
+<td>0x03A1</td>
+</tr>
+</tbody>
+</table></div>
+<p>FM transmit's tones (1750 Hz, keyed tones), <abbr class="gl" tabindex="0" title="Dual tone multi frequency: the touch tones a keypad sends, in the audio." data-more="../user/22-glossary.html#t-dtmf">DTMF</abbr> and <abbr class="gl" tabindex="0" title="Automatic Packet Reporting System: positions and short messages shared between amateur stations." data-more="../user/13-aprs.html">APRS</abbr> go into the pin from the <abbr class="gl" tabindex="0" title="Microcontroller: the processor that runs the firmware." data-more="../dev/glossary.html#t-mcu">MCU</abbr>. The tone generator (0x14) is
+not used in transmit. APRS takes one coarse drive step up (0x31 + 0x0100) while the tones play.</p>
+<p>Not written yet for this class: the voice level for <abbr class="gl" tabindex="0" title="Voice-operated transmit." data-more="../user/22-glossary.html#t-vox">VOX</abbr>. VOX never keys with a WX4818N transceiver.</p>
+<p>As an air band LO, <code>wx4818n_lo_run</code> runs above the signal (137-166 MHz, inside the range its <abbr class="gl" tabindex="0" title="Very high frequency: 30 to 300 MHz. The amateur 2 m band is VHF." data-more="../user/22-glossary.html#t-vhf">VHF</abbr> LOs use). Below
+it (79-108 MHz) is untested on this class.</p>
+<h2 id="10-open-questions">10. Open questions</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Upper bits of 0x56</td>
+<td>other values with high bits set were seen in use; their meaning is unknown</td>
+</tr>
+<tr>
+<td>0x0E bits 1-5, 0x01 bits 7:0</td>
+<td>unknown</td>
+</tr>
+<tr>
+<td>Transmit bandwidth</td>
+<td>no register found; 0x48 differs by bandwidth in <abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receive</abbr></td>
+</tr>
+<tr>
+<td>Noise scale</td>
+<td>inferred from the squelch comparisons, not measured. The <abbr class="gl" tabindex="0" title="Received signal strength indicator: how strong the received signal is, in dBm." data-more="../user/22-glossary.html#t-rssi">RSSI</abbr> slope (quarter-dB steps) is measured on both bands; the offset depends on the board's front end, so a board adds its own correction by frequency (<code>drivers/rf/rssi_cal</code>)</td>
+</tr>
+<tr>
+<td>Microphone level table</td>
+<td>five levels seen; a sixth may exist</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+		<nav class="prev-next"></nav>
+		<p class="muted small"><a href="https://github.com/radiofoundry/radiofoundry/blob/main/docs/spec/rf-wx4818n.md">Ver el código fuente de esta página</a></p>
+	</article>
+	<aside class="doc-toc" aria-label="En esta página">
+		<p class="eyebrow">En esta página</p>
+		<ul><li class="l2"><a href="#1-bus-and-probe">1. Bus and probe</a></li><li class="l2"><a href="#2-run-states-and-frequency">2. Run states and frequency</a></li><li class="l2"><a href="#3-init">3. Init</a></li><li class="l2"><a href="#4-receive">4. Receive</a></li><li class="l2"><a href="#5-transmit">5. Transmit</a></li><li class="l2"><a href="#6-sub-audio">6. Sub-audio</a></li><li class="l2"><a href="#7-status-beep-outputs">7. Status, beep, outputs</a></li><li class="l2"><a href="#8-superhet-plan">8. Superhet plan</a></li><li class="l2"><a href="#9-jobs">9. Jobs</a></li><li class="l2"><a href="#10-open-questions">10. Open questions</a></li></ul>
+	</aside>
+</div>
+
+</main>
+<footer class="site-footer">
+	<div class="wrap footer-help">
+		<a class="help-card" href="https://discord.gg/V5qZWtJwXk" target="_blank" rel="noopener">
+			<span class="icon icon-discord help-card-icon" aria-hidden="true"></span>
+			<span><strong>Únete al Discord de RadioFoundry</strong><span class="small muted">Chat en vivo, ayuda con tu radio y novedades de versiones.</span></span>
+		</a>
+		<a class="help-card" href="https://www.facebook.com/groups/radiofoundry/" target="_blank" rel="noopener">
+			<span class="icon icon-facebook help-card-icon" aria-hidden="true"></span>
+			<span><strong>Únete a la comunidad de RadioFoundry</strong><span class="small muted">Preguntas, ayuda con tu radio y novedades, en Facebook.</span></span>
+		</a>
+		<a class="help-card" href="https://github.com/radiofoundry/radiofoundry/issues/new/choose" target="_blank" rel="noopener">
+			<span class="icon icon-github help-card-icon" aria-hidden="true"></span>
+			<span><strong>¿Encontraste un error? ¿Quieres que tu radio sea compatible?</strong><span class="small muted">Abre un issue en GitHub.</span></span>
+		</a>
+	</div>
+	
+	<div class="wrap footer-row">
+		<p>RadioFoundry tiene licencia MIT · <a href="https://github.com/radiofoundry/radiofoundry">Código fuente</a> · <a href="https://discord.gg/V5qZWtJwXk" target="_blank" rel="noopener">Discord</a> · <a href="https://www.facebook.com/groups/radiofoundry/" target="_blank" rel="noopener">Comunidad</a> · <a href="../../../es/docs/index.html">Documentación</a></p>
+		<p class="build-stamp"><a href="https://github.com/radiofoundry/radiofoundry/commits/main">Registro de cambios</a> · <a href="https://github.com/radiofoundry/radiofoundry/commit/">unknown</a> · <time datetime="2026-12-20T00:21Z">2026-12-20 00:21 UTC</time></p>
+	</div>
+</footer>
+<script type="module" src="../../../static/js/site.js?v=8084c27feb"></script>
+
+</body>
+</html>

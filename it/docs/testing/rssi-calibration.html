@@ -1,0 +1,270 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="it" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSSI check against the SDR bench · RadioFoundry</title>
+<meta name="description" content="Firmware multimodo open source per radio digitali.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RadioFoundry">
+<meta property="og:title" content="RSSI check against the SDR bench · RadioFoundry">
+<meta property="og:description" content="Firmware multimodo open source per radio digitali.">
+<meta property="og:url" content="https://radiofoundry.org/it/docs/testing/rssi-calibration.html">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://radiofoundry.org/static/img/social.png?v=8084c27feb">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Le radio su cui gira RadioFoundry, ognuna con una schermata diversa.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py unknown">
+<link rel="alternate" hreflang="en" href="https://radiofoundry.org/docs/testing/rssi-calibration.html">
+<link rel="alternate" hreflang="es" href="https://radiofoundry.org/es/docs/testing/rssi-calibration.html">
+<link rel="alternate" hreflang="it" href="https://radiofoundry.org/it/docs/testing/rssi-calibration.html">
+<link rel="alternate" hreflang="zh" href="https://radiofoundry.org/zh/docs/testing/rssi-calibration.html">
+<link rel="alternate" hreflang="x-default" href="https://radiofoundry.org/docs/testing/rssi-calibration.html">
+<link rel="icon" href="../../../static/img/icon.svg?v=8084c27feb" type="image/svg+xml">
+<link rel="icon" href="../../../static/img/icon-32.png?v=8084c27feb" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../static/img/apple-touch-icon.png?v=8084c27feb">
+<link rel="stylesheet" href="../../../static/css/tokens.css?v=8084c27feb">
+<link rel="stylesheet" href="../../../static/css/site.css?v=8084c27feb">
+<script>try{var t=localStorage.getItem("rfoundry-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="page-doc" data-root="../../../" data-home="../../../it/" data-gl-more="Altro"><div style="background:#b45309;color:#fff;padding:8px 12px;text-align:center;font:14px/1.4 sans-serif">Test build of the P25 AES branch (feat/p25-aes), not the official RadioFoundry site. Use the Codeplug Editor with firmware built from the same branch.</div>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-header">
+	<div class="wrap header-row">
+		<a class="brand" href="../../../it/index.html">
+			<img src="../../../static/img/icon.svg?v=8084c27feb" alt="" width="28" height="28">
+			<span>Radio<b>Foundry</b></span>
+		</a>
+		<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+		<nav id="site-nav" class="site-nav" aria-label="Principale"><a href="../../../it/radios/index.html">Radio</a><a href="../../../it/features/index.html">Funzioni</a><a href="../../../it/flash/index.html">Installa</a><a href="../../../it/codeplug/index.html">Codeplug</a><a href="../../../it/docs/index.html" aria-current="page">Documenti</a><a href="../../../it/screenshots/index.html">Schermate</a><a href="../../../it/tools/index.html">Strumenti</a><a href="../../../it/support/index.html">Supporto</a></nav>
+		<div class="header-tools">
+			<details class="lang-switch"><summary aria-label="Lingua" title="Lingua">IT</summary><nav aria-label="Lingua"><a href="../../../docs/testing/rssi-calibration.html" lang="en" hreflang="en" data-hint="This site is also in English." data-go="View in English" data-no="No, thanks">English</a><a href="../../../es/docs/testing/rssi-calibration.html" lang="es" hreflang="es" data-hint="Este sitio también está en español." data-go="Ver en español" data-no="No, gracias">Español</a><a href="../../../it/docs/testing/rssi-calibration.html" aria-current="true" lang="it" hreflang="it" data-hint="Questo sito è disponibile anche in italiano." data-go="Leggi in italiano" data-no="No, grazie">Italiano</a><a href="../../../zh/docs/testing/rssi-calibration.html" lang="zh" hreflang="zh" data-hint="本站也提供简体中文版。" data-go="查看简体中文版" data-no="不用了，谢谢">简体中文</a></nav></details>
+			<button class="theme-toggle" type="button" aria-label="Passa da chiaro a scuro" title="Passa da chiaro a scuro">◐</button>
+		</div>
+	</div>
+</header>
+<main id="main">
+<div class="wrap doc-layout">
+	<aside class="doc-side" aria-label="Test">
+		<p class="eyebrow"><a href="../../../it/docs/index.html">Documentazione</a> / Test</p>
+		<ul><li><a href="index.html">Testing</a></li><li><a href="results/index.html">Bring-up results</a></li><li><a href="backlight-curve.html">Backlight curve</a></li><li><a href="dm1801pro-bringup.html">DM-1801 Pro bring-up checklist</a></li><li><a href="dm32-bringup.html">DM-32UV bring-up checklist</a></li><li><a href="dmr-bench.html">DMR bench testing on the SDR bench</a></li><li><a href="md380-bringup.html">MD-380 bring-up checklist</a></li><li><a href="md9600-bringup.html">MD-9600 bring-up checklist</a></li><li><a href="mduv380-bringup.html">MD-UV380 bring-up checklist</a></li><li><a href="mmdvm-audit.html">MMDVM implementation audit (2d45a21)</a></li><li><a href="on-air-coverage.html">On-air test coverage</a></li><li><a href="power-calibration.html">Transmit power calibration with a wattmeter</a></li><li><a href="rssi-calibration.html" aria-current="page">RSSI check against the SDR bench</a></li></ul>
+	</aside>
+	<article class="prose doc-body">
+		<p class="notice">Questa pagina non è ancora tradotta; è mostrata in inglese.</p>
+		<div lang="en"><!-- SPDX-License-Identifier: MIT -->
+<h1 id="rssi-check-against-the-sdr-bench">RSSI check against the SDR bench</h1>
+<p>How to check a radio's <abbr class="gl" tabindex="0" title="Received signal strength indicator: how strong the received signal is, in dBm." data-more="../user/22-glossary.html#t-rssi">RSSI</abbr> reading with the <abbr class="gl" tabindex="0" title="Software defined radio: a receiver that digitizes the radio spectrum so software can decode it. The SDR bench uses one." data-more="../dev/glossary.html#t-sdr">SDR</abbr> bench: it should rise 1 dB for each dB of signal, from its floor to
+the strongest level the bench sends, and in <abbr class="gl" tabindex="0" title="Digital Mobile Radio, the ETSI digital radio standard (TS 102 361)." data-more="../user/22-glossary.html#t-dmr">DMR</abbr> the radio should decode down to a known level. <code>tools/bench/rssi_cal.py</code>
+steps a bench transmitter down in level, reads the radio over the <abbr class="gl" tabindex="0" title="RadioFoundry&#x27;s USB serial protocol for reading state and driving the radio from a computer." data-more="../dev/debug-link.html">debug link</abbr> at each step and fits a line. It
+measures and reports; it changes no setting on the radio.</p>
+<h2 id="1-what-it-needs">1. What it needs</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Radio</td>
+<td>On its <abbr class="gl" tabindex="0" title="RadioFoundry&#x27;s USB serial protocol for reading state and driving the radio from a computer." data-more="../dev/debug-link.html">debug link</abbr>, cabled to the <abbr class="gl" tabindex="0" title="Software defined radio: a receiver that digitizes the radio spectrum so software can decode it. The SDR bench uses one." data-more="../dev/glossary.html#t-sdr">SDR</abbr> bench (or through a dummy load and coupler); the radio's lock</td>
+</tr>
+<tr>
+<td>Transmitter</td>
+<td>A bench gateway whose <abbr class="gl" tabindex="0" title="Transmit." data-more="../user/22-glossary.html#t-tx">transmit</abbr> jobs take <code>power_dbm</code> and turn its gain down for it (an SDR's), so the steps are a dB scale. A board that sends only at its 0-255 setting (<code>--levels</code>) gives the radio's readings without a fit</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td>One the radio and the bench may use, leased. FM tunes the radio's <abbr class="gl" tabindex="0" title="Variable frequency oscillator: tuning any frequency by hand instead of a stored channel." data-more="../user/22-glossary.html#t-vfo">VFO</abbr> to it; <abbr class="gl" tabindex="0" title="Digital Mobile Radio, the ETSI digital radio standard (TS 102 361)." data-more="../user/22-glossary.html#t-dmr">DMR</abbr> needs a <abbr class="gl" tabindex="0" title="The radio&#x27;s programming: channels, zones, contacts, talkgroup lists, DMR ID." data-more="../dev/cps-and-codeplug.html">codeplug</abbr> channel on it with the job's <abbr class="gl" tabindex="0" title="A number from 0 to 15 a DMR channel uses. Radios only hear calls with their color code." data-more="../user/22-glossary.html#t-color-code">color code</abbr> and its talk group in the <abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receive</abbr> list</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>About 5 s a step: a 0 to -100 dB sweep in 2 dB steps takes about 5 minutes in FM, a little more in DMR</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-running-it">2. Running it</h2>
+<p>On the host the radio is cabled to:</p>
+<pre><code>tools/bench/rssi_cal.py --radio-port PORT --bench-api BENCH --freq MHZ --mode fm --dbm 0:-100:-2 --json fm.json
+tools/bench/rssi_cal.py --radio-port PORT --bench-api BENCH --freq MHZ --mode dmr --cc 1 --tg 202 --dbm 0:-80:-2 \
+    --json dmr.json
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--dbm A:B:S</code></td>
+<td>The steps, as each job's <code>power_dbm</code> (only the differences matter)</td>
+</tr>
+<tr>
+<td><code>--levels A:B:S</code></td>
+<td>The board's 0-255 setting instead: readings only, no fit</td>
+</tr>
+<tr>
+<td><code>--mode fm</code> / <code>dmr</code></td>
+<td>FM: a carrier; <abbr class="gl" tabindex="0" title="Digital Mobile Radio, the ETSI digital radio standard (TS 102 361)." data-more="../user/22-glossary.html#t-dmr">DMR</abbr>: a voice call of <code>--superframes</code> (5) to <code>--tg</code> on <code>--cc</code>, decoded bursts counted</td>
+</tr>
+<tr>
+<td><code>--seconds</code></td>
+<td>How long each FM step lasts (2.5 s; the first fifth of the readings is skipped)</td>
+</tr>
+<tr>
+<td><code>--channel</code></td>
+<td>Leave the radio on its current channel instead of tuning it</td>
+</tr>
+<tr>
+<td><code>--ref-dbm D</code></td>
+<td>The level at the radio's input at the top step, from a cabled source or a measured path: gives the radio's error</td>
+</tr>
+<tr>
+<td><code>--sensitivity-dbm D</code></td>
+<td>DMR: the radio's rated sensitivity, taken as the level of the dropout: an absolute anchor to a few dB</td>
+</tr>
+</tbody>
+</table></div>
+<p>The radio's zone, channel or <abbr class="gl" tabindex="0" title="Variable frequency oscillator: tuning any frequency by hand instead of a stored channel." data-more="../user/22-glossary.html#t-vfo">VFO</abbr> are put back after the sweep.</p>
+<h2 id="3-reading-the-result">3. Reading the result</h2>
+<p>The first line is the floor: the radio's reading with nothing sent. Then one line per step (the bench's dB, the
+radio's dBm, the raw <abbr class="gl" tabindex="0" title="Received signal strength indicator: how strong the received signal is, in dBm." data-more="../user/22-glossary.html#t-rssi">RSSI</abbr> and noise from the diagnostics line where the board has one, the <abbr class="gl" tabindex="0" title="Digital Mobile Radio, the ETSI digital radio standard (TS 102 361)." data-more="../user/22-glossary.html#t-dmr">DMR</abbr> decode rate) and the
+result:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+<th>Good</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>slope</code></td>
+<td>Radio dB per bench dB, fitted over the steps at least 6 dB over the floor</td>
+<td>0.95 to 1.05</td>
+</tr>
+<tr>
+<td><code>worst_residual_db</code></td>
+<td>The largest step's distance from that line</td>
+<td>Under 1 dB</td>
+</tr>
+<tr>
+<td><code>compressed_levels</code></td>
+<td>Top steps 1.5 dB or more under the line</td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>span_db</code></td>
+<td>The bench range fitted</td>
+<td>The more the better: 40 dB or more</td>
+</tr>
+<tr>
+<td><code>offset_db</code></td>
+<td>Radio dBm less the bench's dB (the median)</td>
+<td>Only a radio's error once anchored (<code>--ref-dbm</code>, <code>--sensitivity-dbm</code>)</td>
+</tr>
+<tr>
+<td><code>dropout_ref_db</code></td>
+<td>DMR: where the decode rate crosses 95 %, interpolated</td>
+<td>Steady from run to run</td>
+</tr>
+</tbody>
+</table></div>
+<p>Without an anchor the sweep checks the shape (slope, linearity, floor), not the absolute level.</p>
+<h2 id="4-at-d578uv">4. AT-D578UV</h2>
+<p>An <abbr class="gl" tabindex="0" title="Software defined radio: a receiver that digitizes the radio spectrum so software can decode it. The SDR bench uses one." data-more="../dev/glossary.html#t-sdr">SDR</abbr> on the bench, 461.0875 MHz, 2 dB steps:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>FM</th>
+<th><abbr class="gl" tabindex="0" title="Digital Mobile Radio, the ETSI digital radio standard (TS 102 361)." data-more="../user/22-glossary.html#t-dmr">DMR</abbr></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slope</td>
+<td>0.99</td>
+<td>0.975</td>
+</tr>
+<tr>
+<td>Worst residual</td>
+<td>0.7 dB</td>
+<td>0.6 dB</td>
+</tr>
+<tr>
+<td>Range fitted</td>
+<td>54 dB, down to -107 dBm read</td>
+<td>50 dB, down to -111 dBm read</td>
+</tr>
+<tr>
+<td>Compression</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Floor</td>
+<td>-117 dBm</td>
+<td>-119 dBm</td>
+</tr>
+<tr>
+<td>Offset</td>
+<td>-57 dB</td>
+<td>-63 dB</td>
+</tr>
+<tr>
+<td>Dropout</td>
+<td>(the squelch closed at -107 dBm read)</td>
+<td>100 % decoded down to -111 dBm read, none 2 dB lower</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The raw QA4818 <abbr class="gl" tabindex="0" title="Received signal strength indicator: how strong the received signal is, in dBm." data-more="../user/22-glossary.html#t-rssi">RSSI</abbr> moves 2 counts per dB, from 205 at the top step to the floor at about 86.</li>
+<li>DMR reads 6 dB under FM at the same level. Both modes read the same register; another bench board showed the same
+6-8 dB. Step to step the DMR raw value varies by up to 60 counts at the top levels, where FM varies by none,
+as if the reading were taken across the gaps between the radio's slot bursts.</li>
+</ul>
+</div>
+		<nav class="prev-next"></nav>
+		<p class="muted small"><a href="https://github.com/radiofoundry/radiofoundry/blob/main/docs/testing/rssi-calibration.md">Vedi il sorgente di questa pagina</a></p>
+	</article>
+	<aside class="doc-toc" aria-label="In questa pagina">
+		<p class="eyebrow">In questa pagina</p>
+		<ul><li class="l2"><a href="#1-what-it-needs">1. What it needs</a></li><li class="l2"><a href="#2-running-it">2. Running it</a></li><li class="l2"><a href="#3-reading-the-result">3. Reading the result</a></li><li class="l2"><a href="#4-at-d578uv">4. AT-D578UV</a></li></ul>
+	</aside>
+</div>
+
+</main>
+<footer class="site-footer">
+	<div class="wrap footer-help">
+		<a class="help-card" href="https://discord.gg/V5qZWtJwXk" target="_blank" rel="noopener">
+			<span class="icon icon-discord help-card-icon" aria-hidden="true"></span>
+			<span><strong>Unisciti al Discord di RadioFoundry</strong><span class="small muted">Chat dal vivo, aiuto con la tua radio e novità sui rilasci.</span></span>
+		</a>
+		<a class="help-card" href="https://www.facebook.com/groups/radiofoundry/" target="_blank" rel="noopener">
+			<span class="icon icon-facebook help-card-icon" aria-hidden="true"></span>
+			<span><strong>Unisciti alla comunità RadioFoundry</strong><span class="small muted">Domande, aiuto con la tua radio e novità, su Facebook.</span></span>
+		</a>
+		<a class="help-card" href="https://github.com/radiofoundry/radiofoundry/issues/new/choose" target="_blank" rel="noopener">
+			<span class="icon icon-github help-card-icon" aria-hidden="true"></span>
+			<span><strong>Hai trovato un bug? Vuoi che la tua radio sia supportata?</strong><span class="small muted">Apri una segnalazione su GitHub.</span></span>
+		</a>
+	</div>
+	
+	<div class="wrap footer-row">
+		<p>RadioFoundry ha licenza MIT · <a href="https://github.com/radiofoundry/radiofoundry">Codice sorgente</a> · <a href="https://discord.gg/V5qZWtJwXk" target="_blank" rel="noopener">Discord</a> · <a href="https://www.facebook.com/groups/radiofoundry/" target="_blank" rel="noopener">Comunità</a> · <a href="../../../it/docs/index.html">Documenti</a></p>
+		<p class="build-stamp"><a href="https://github.com/radiofoundry/radiofoundry/commits/main">Novità</a> · <a href="https://github.com/radiofoundry/radiofoundry/commit/">unknown</a> · <time datetime="2026-12-20T00:21Z">2026-12-20 00:21 UTC</time></p>
+	</div>
+</footer>
+<script type="module" src="../../../static/js/site.js?v=8084c27feb"></script>
+
+</body>
+</html>

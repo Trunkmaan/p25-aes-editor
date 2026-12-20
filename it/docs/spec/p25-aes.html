@@ -1,0 +1,396 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="it" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P25 AES-256 · RadioFoundry</title>
+<meta name="description" content="Firmware multimodo open source per radio digitali.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RadioFoundry">
+<meta property="og:title" content="P25 AES-256 · RadioFoundry">
+<meta property="og:description" content="Firmware multimodo open source per radio digitali.">
+<meta property="og:url" content="https://radiofoundry.org/it/docs/spec/p25-aes.html">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://radiofoundry.org/static/img/social.png?v=8084c27feb">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Le radio su cui gira RadioFoundry, ognuna con una schermata diversa.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py unknown">
+<link rel="alternate" hreflang="en" href="https://radiofoundry.org/docs/spec/p25-aes.html">
+<link rel="alternate" hreflang="es" href="https://radiofoundry.org/es/docs/spec/p25-aes.html">
+<link rel="alternate" hreflang="it" href="https://radiofoundry.org/it/docs/spec/p25-aes.html">
+<link rel="alternate" hreflang="zh" href="https://radiofoundry.org/zh/docs/spec/p25-aes.html">
+<link rel="alternate" hreflang="x-default" href="https://radiofoundry.org/docs/spec/p25-aes.html">
+<link rel="icon" href="../../../static/img/icon.svg?v=8084c27feb" type="image/svg+xml">
+<link rel="icon" href="../../../static/img/icon-32.png?v=8084c27feb" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../static/img/apple-touch-icon.png?v=8084c27feb">
+<link rel="stylesheet" href="../../../static/css/tokens.css?v=8084c27feb">
+<link rel="stylesheet" href="../../../static/css/site.css?v=8084c27feb">
+<script>try{var t=localStorage.getItem("rfoundry-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="page-doc" data-root="../../../" data-home="../../../it/" data-gl-more="Altro"><div style="background:#b45309;color:#fff;padding:8px 12px;text-align:center;font:14px/1.4 sans-serif">Test build of the P25 AES branch (feat/p25-aes), not the official RadioFoundry site. Use the Codeplug Editor with firmware built from the same branch.</div>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-header">
+	<div class="wrap header-row">
+		<a class="brand" href="../../../it/index.html">
+			<img src="../../../static/img/icon.svg?v=8084c27feb" alt="" width="28" height="28">
+			<span>Radio<b>Foundry</b></span>
+		</a>
+		<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+		<nav id="site-nav" class="site-nav" aria-label="Principale"><a href="../../../it/radios/index.html">Radio</a><a href="../../../it/features/index.html">Funzioni</a><a href="../../../it/flash/index.html">Installa</a><a href="../../../it/codeplug/index.html">Codeplug</a><a href="../../../it/docs/index.html" aria-current="page">Documenti</a><a href="../../../it/screenshots/index.html">Schermate</a><a href="../../../it/tools/index.html">Strumenti</a><a href="../../../it/support/index.html">Supporto</a></nav>
+		<div class="header-tools">
+			<details class="lang-switch"><summary aria-label="Lingua" title="Lingua">IT</summary><nav aria-label="Lingua"><a href="../../../docs/spec/p25-aes.html" lang="en" hreflang="en" data-hint="This site is also in English." data-go="View in English" data-no="No, thanks">English</a><a href="../../../es/docs/spec/p25-aes.html" lang="es" hreflang="es" data-hint="Este sitio también está en español." data-go="Ver en español" data-no="No, gracias">Español</a><a href="../../../it/docs/spec/p25-aes.html" aria-current="true" lang="it" hreflang="it" data-hint="Questo sito è disponibile anche in italiano." data-go="Leggi in italiano" data-no="No, grazie">Italiano</a><a href="../../../zh/docs/spec/p25-aes.html" lang="zh" hreflang="zh" data-hint="本站也提供简体中文版。" data-go="查看简体中文版" data-no="不用了，谢谢">简体中文</a></nav></details>
+			<button class="theme-toggle" type="button" aria-label="Passa da chiaro a scuro" title="Passa da chiaro a scuro">◐</button>
+		</div>
+	</div>
+</header>
+<main id="main">
+<div class="wrap doc-layout">
+	<aside class="doc-side" aria-label="Specifiche">
+		<p class="eyebrow"><a href="../../../it/docs/index.html">Documentazione</a> / Specifiche</p>
+		<ul><li><a href="index.html">Specifications</a></li><li><a href="air-interface.html">Air interface</a></li><li><a href="airband-and-broadcast.html">Air band AM receive and broadcast FM receive</a></li><li><a href="aprs.html">APRS</a></li><li><a href="capabilities.html">Capabilities</a></li><li><a href="channel-modes.html">Channel modes</a></li><li><a href="codec-dm1701.html">DM-1701: hosting the AMBE+2 codec</a></li><li><a href="codec-dm1801pro.html">DM-1801 Pro: the AMBE+2 codec and how it is called</a></li><li><a href="codec-dm32.html">DM-32UV: hosting the AMBE+2 codec</a></li><li><a href="codec-md380.html">MD-380: hosting the AMBE+2 codec</a></li><li><a href="codec-md9600.html">MD-9600: hosting the AMBE+2 codec</a></li><li><a href="codec-mduv380.html">MD-UV380 / MD-UV390: hosting the AMBE+2 codec</a></li><li><a href="codec-placement.html">Codec placement: moving the stock codec to where RadioFoundry wants it</a></li><li><a href="codeplug-native.html">Native codeplug (draft)</a></li><li><a href="codeplug-port.html">Codeplug port: vendor codeplug to RadioFoundry</a></li><li><a href="codeplug-settings.html">Codeplug settings area</a></li><li><a href="codeplug-stock-anytone.html">Stock AnyTone codeplugs</a></li><li><a href="codeplug-stock-tyt.html">Stock TYT-family codeplugs</a></li><li><a href="cps-fast.html">Fast codeplug protocol</a></li><li><a href="cps-protocol.html">CPS protocol</a></li><li><a href="crash-log.html">Crash log</a></li><li><a href="debuglink.html">USB debug link</a></li><li><a href="display-st7789.html">ST7789-class panel on the i8080 bus</a></li><li><a href="dm32-migration.html">DM-32UV flashing and migration from the vendor firmware</a></li><li><a href="dm32-stock-codeplug.html">DM-32UV stock codeplug</a></li><li><a href="dm32-stock-cps.html">DM-32UV vendor programming protocol (interop facts)</a></li><li><a href="dmr-data.html">DMR data services</a></li><li><a href="dmr-emergency.html">DMR emergency</a></li><li><a href="dmr-modem.html">DMR modem behavior and the `dmr_modem` HAL contract</a></li><li><a href="dmr-roaming.html">DMR repeater roaming</a></li><li><a href="dmr-trunking-codeplug.html">DMR Tier III in the codeplug</a></li><li><a href="dmr-trunking.html">DMR Tier III trunking (mobile station)</a></li><li><a href="dmr-voice.html">DMR voice calls</a></li><li><a href="gotchas.html">Gotchas: DMR modem and radio bring-up</a></li><li><a href="ham-trunking.html">Recommended ham trunked systems</a></li><li><a href="hardware-anytone.html">Anytone AT-D868UV / AT-D878UV / AT-D578UV hardware</a></li><li><a href="hardware-db25d.html">Radioddity DB25-D PRO hardware</a></li><li><a href="hardware-dm1701.html">Baofeng DM-1701 hardware (and its STM32 siblings)</a></li><li><a href="hardware-dm1801pro.html">Baofeng DM-1801 Pro hardware</a></li><li><a href="hardware-dm32.html">Baofeng DM-32UV hardware</a></li><li><a href="hardware-dm36.html">Baofeng DM-36 hardware</a></li><li><a href="hardware-md380.html">TYT MD-380 hardware (MD-390, Retevis RT3, and the &quot;G&quot; GPS models)</a></li><li><a href="hardware-md9600.html">TYT MD-9600 / Retevis RT90 hardware (mobile)</a></li><li><a href="hardware-mduv380.html">TYT MD-UV380 hardware (MD-UV390, Retevis RT3S, MD-UV390 Plus 10 W)</a></li><li><a href="hardware-rt10.html">Retevis RT10 hardware</a></li><li><a href="hardware-uv5r-chirp-image.html">CHIRP image of the Baofeng UV-5R</a></li><li><a href="hrc6000-registers.html">HR_C6000 register reference</a></li><li><a href="iddb-compact.html">Compact DMR ID database (format C)</a></li><li><a href="mbe-2400.html">The 2400 bit/s MBE codec</a></li><li><a href="mbe.html">The MBE voice core</a></li><li><a href="md380-migration.html">MD-380 migration from stock firmware</a></li><li><a href="mdns.html">mDNS and DNS-SD on the USB network link</a></li><li><a href="mmdvm-protocol.html">The MMDVM modem protocol, as a DMR-only radio must speak it</a></li><li><a href="modem-hrc6000.html">HR_C6000 as a DMR modem</a></li><li><a href="modem-hrc7000.html">HR_C7000 as a DMR modem</a></li><li><a href="modem-sct.html">SCT DMR basebands</a></li><li><a href="nand-blocks.html">Block-mapped NAND for the ID database</a></li><li><a href="nand-sectors.html">NOR-like sectors over NAND</a></li><li><a href="nxdn-codeplug.html">NXDN in the codeplug</a></li><li><a href="nxdn.html">NXDN</a></li><li><a href="open-firmware-cps.html">Open-firmware CPS interoperability</a></li><li><a href="p25-aes.html" aria-current="page">P25 AES-256</a></li><li><a href="p25-codeplug.html">P25 in the codeplug</a></li><li><a href="p25-phase2.html">P25 Phase 2 receive</a></li><li><a href="p25-trunking.html">P25 trunking</a></li><li><a href="p25.html">P25</a></li><li><a href="pa-keyup.html">DMR PA key-up</a></li><li><a href="platform-hrc7000.html">HR_C7000 platform</a></li><li><a href="position.html">Position</a></li><li><a href="ppp.html">PPP on the serial host link</a></li><li><a href="qdmr-yaml.html">qdmr YAML codeplug</a></li><li><a href="radio-features.html">Everyday radio features</a></li><li><a href="radios.html">Radios: hardware survey and port plan</a></li><li><a href="rf-fd6818.html">FD6818 RF transceiver</a></li><li><a href="rf-wx4818n.html">WX4818N-class RF transceiver</a></li><li><a href="rx2-link.html">The second receiver&#x27;s link</a></li><li><a href="satellite.html">Satellite Tracking</a></li><li><a href="settings-store.html">Settings store and safe flash writes</a></li><li><a href="sfr.html">Single frequency repeater (SFR)</a></li><li><a href="snmp.html">SNMP agent</a></li><li><a href="spi-nand-lut.html">The factory block map over an SPI NAND</a></li><li><a href="split-duplex.html">Split duplex repeater (two radios as one duplex MMDVM modem)</a></li><li><a href="stub-at32f43x.html">AT32F43x flash stub</a></li><li><a href="stub-entry.html">Stub entry</a></li><li><a href="stub-gd32f30x.html">GD32F30x flash stub</a></li><li><a href="stub-stm32f4.html">STM32F4 flash stub</a></li><li><a href="support-info.html">Support info</a></li><li><a href="tcp-services.html">TCP services on the USB network link</a></li><li><a href="temperature.html">Temperature sensors and the fan</a></li><li><a href="tftp.html">TFTP codeplug access on the USB network link</a></li><li><a href="ui.html">The user interface</a></li><li><a href="usb-audio.html">Analog and DMR voice over USB: feasibility and design</a></li><li><a href="usb-network.html">USB network personality and the IP gateway</a></li><li><a href="watchdog.html">Hardware watchdog</a></li><li><a href="ysf-air.html">YSF on the air</a></li><li><a href="ysf-app.html">YSF applications: voice codecs, positions, messages, rooms</a></li><li><a href="ysf-codeplug.html">YSF in the codeplug</a></li><li><a href="ysf.html">YSF (C4FM)</a></li><li><a href="zone-share.html">Zone sharing over DMR data</a></li></ul>
+	</aside>
+	<article class="prose doc-body">
+		<p class="notice">Questa pagina non è ancora tradotta; è mostrata in inglese.</p>
+		<div lang="en"><!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 The RadioFoundry Authors -->
+<h1 id="p25-aes-256">P25 AES-256</h1>
+<p>AES-256 voice encryption on P25 conventional channels, as TIA-102.AAAD-B defines it (algorithm ID 0x84), with
+<code>CONFIG_P25_AES</code>. This page describes what the firmware does in its own words. The standard itself is not in the
+repository.</p>
+<h2 id="1-status">1. Status</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keystream, Phase 1 and Phase 2 (2)</td>
+<td><code>core/p25/p25_aes.c</code>, checked against the standard's worked AES examples for FDMA and <abbr class="gl" tabindex="0" title="Time division multiple access. A DMR channel carries two conversations by alternating them in 30 ms slots." data-more="../dev/glossary.html#t-tdma">TDMA</abbr> and its <abbr class="gl" tabindex="0" title="Message indicator: the value that changes with each call and keys its encryption. It travels in the PI header." data-more="../dev/glossary.html#t-mi">MI</abbr> table (<code>tests/host/p25AesTest.c</code>)</td>
+</tr>
+<tr>
+<td>Phase 1 calls sent and heard (3)</td>
+<td><code>core/p25/p25_call.c</code> and <code>p25_engine.c</code>; host tested end to end, late entry included (<code>p25Test</code>, <code>radioCoreTestP25Nxdn</code>)</td>
+</tr>
+<tr>
+<td>Encrypted IDs (3.2)</td>
+<td>per channel; host tested</td>
+</tr>
+<tr>
+<td>Keys, the first MI (4)</td>
+<td>traffic keys of a P25 system (type 2); each call's first MI a seed of the radio-wide IV reservation, shared with NXDN AES</td>
+</tr>
+<tr>
+<td>On the radio (5)</td>
+<td>P25 AES as a mode in the channel editor and the <abbr class="gl" tabindex="0" title="Variable frequency oscillator: tuning any frequency by hand instead of a stored channel." data-more="../user/22-glossary.html#t-vfo">VFO</abbr>; refusal reasons on PTT</td>
+</tr>
+<tr>
+<td>On air</td>
+<td>checked between two RadioFoundry radios of different makes, both ways; not yet with a commercial radio</td>
+</tr>
+<tr>
+<td>Not covered</td>
+<td>trunked channels (kind 3) and Phase 2 voice channels: an encrypted call there is held, not decrypted. DES, ADP and other algorithms: no keys, PTT refused on a channel set to one</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-keystream">2. Keystream</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Layout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key</td>
+<td>256 bits, picked by the call's 16-bit key ID (KID) in the channel's system</td>
+</tr>
+<tr>
+<td>Superframe</td>
+<td>Phase 1: an LDU1 and the LDU2 after it (360 ms). Each superframe has its own 64-bit <abbr class="gl" tabindex="0" title="Message indicator: the value that changes with each call and keys its encryption. It travels in the PI header." data-more="../dev/glossary.html#t-mi">message indicator</abbr> (MI)</td>
+</tr>
+<tr>
+<td>MI sequence</td>
+<td>the 64-bit LFSR NXDN AES uses (<a href="nxdn.html">nxdn.md</a> 5.1, <code>core/crypto/aes_iv64.c</code>); 64 shifts give the next superframe's MI</td>
+</tr>
+<tr>
+<td>AES input</td>
+<td>128 bits: the superframe's MI, then the next MI</td>
+</tr>
+<tr>
+<td>Keystream</td>
+<td>AES-256 in OFB mode from that input. The first output block is discarded; the next 15 blocks give 213 octets (Phase 2: 126)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The octets go onto the superframe's plain text in a fixed order (<code>p25_aes_voice_octet</code>, <code>p25_aes_lsd_octet</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Keystream octets</th>
+<th>Phase 1 plain text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-2</td>
+<td>unused</td>
+</tr>
+<tr>
+<td>3-10</td>
+<td>LDU1 <abbr class="gl" tabindex="0" title="Link control: the call&#x27;s addressing (source, destination, group or private) that DMR repeats through a voice call." data-more="../dev/glossary.html#t-lc">link control</abbr>, its last 8 octets (3.2)</td>
+</tr>
+<tr>
+<td>11 + 11n, n 0-7</td>
+<td>LDU1 IMBE frames 1-8, 11 octets each</td>
+</tr>
+<tr>
+<td>99-100</td>
+<td>LDU1 low speed data</td>
+</tr>
+<tr>
+<td>101-111</td>
+<td>LDU1 IMBE frame 9</td>
+</tr>
+<tr>
+<td>112 + 11n, n 0-7</td>
+<td>LDU2 IMBE frames 10-17</td>
+</tr>
+<tr>
+<td>200-201</td>
+<td>LDU2 low speed data</td>
+</tr>
+<tr>
+<td>202-212</td>
+<td>LDU2 IMBE frame 18</td>
+</tr>
+</tbody>
+</table></div>
+<p>IMBE frames are encrypted as their 88 parameter bits, before <abbr class="gl" tabindex="0" title="Forward error correction: extra bits that let the receiver repair errors without a resend." data-more="../dev/glossary.html#t-fec">FEC</abbr> on <abbr class="gl" tabindex="0" title="Transmit." data-more="../user/22-glossary.html#t-tx">transmit</abbr> and after FEC on <abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receive</abbr>. Phase 2 uses
+the first 126 octets, 7 for each of the superframe's 18 <abbr class="gl" tabindex="0" title="DVSI&#x27;s voice codec used by DMR. Not part of RadioFoundry. Taken from each radio&#x27;s stock firmware." data-more="../dev/codec.html">AMBE</abbr> frames (49 bits, the 7th octet's low 7 bits unused).</p>
+<h2 id="3-on-air-phase-1">3. On air (Phase 1)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Sent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Header (HDU)</td>
+<td>the first superframe's <abbr class="gl" tabindex="0" title="Message indicator: the value that changes with each call and keys its encryption. It travels in the PI header." data-more="../dev/glossary.html#t-mi">MI</abbr>, ALGID 0x84, the KID. The talk group stays in the clear</td>
+</tr>
+<tr>
+<td>LDU1</td>
+<td><abbr class="gl" tabindex="0" title="Link control: the call&#x27;s addressing (source, destination, group or private) that DMR repeats through a voice call." data-more="../dev/glossary.html#t-lc">link control</abbr> (3.2), voice and low speed data encrypted with the superframe's keystream</td>
+</tr>
+<tr>
+<td>LDU2 encryption sync</td>
+<td>the next superframe's MI, ALGID, KID; voice and low speed data encrypted</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><abbr class="gl" tabindex="0" title="Transmit." data-more="../user/22-glossary.html#t-tx">Transmit</abbr>.</strong> The engine asks for the key of the channel's key system and KID, and for the first MI (4). Without
+either it refuses PTT and sends nothing: a call is never sent in the clear on a P25 AES channel. Each LDU1 builds its
+superframe's keystream; each LDU2 puts the next MI in its encryption sync. The key schedule and keystream are wiped
+when the call ends.</p>
+<p><strong><abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">Receive</abbr>.</strong> Only a channel in P25 AES decrypts (5). The key is the one of the call's KID in the channel's key system.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Joins at</th>
+<th>Plays from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The header</td>
+<td>the first voice frame: the header's MI is the first superframe's</td>
+</tr>
+<tr>
+<td>An LDU2</td>
+<td>that LDU2's voice: its MI is the next superframe's, and one step back gives the current one (<code>p25_aes_mi_prev</code>)</td>
+</tr>
+<tr>
+<td>An LDU1</td>
+<td>the next LDU2: until then the algorithm isn't known, so the LDU1 is held, not played as noise</td>
+</tr>
+</tbody>
+</table></div>
+<p>A call whose key the radio doesn't hold is tracked (caller, talk group, encrypted) but not played.</p>
+<h3 id="32-encrypted-ids">3.2 Encrypted IDs</h3>
+<p>A P25 AES channel can also encrypt its link control: the talk group or unit called and the caller's unit ID. Bit 7 of
+the link control format (LCF) marks it, and its last 8 octets are encrypted with keystream octets 3-10 of the
+superframe. It is set per channel (5, <a href="p25-codeplug.html">p25-codeplug.md</a> 2.4); the <abbr class="gl" tabindex="0" title="Variable frequency oscillator: tuning any frequency by hand instead of a stored channel." data-more="../user/22-glossary.html#t-vfo">VFO</abbr> and plain channels send the
+IDs in the clear. The header's talk group is not covered and stays readable.</p>
+<p>On receive, protected link control is decrypted whenever the key is held, and the call shows the caller as usual.
+Without the key the call's IDs stay unread; the call layer still marks it (<code>p25_call_t.lc_protected</code>).</p>
+<h2 id="4-keys-and-the-first-mi">4. Keys and the first MI</h2>
+<p>Keys are traffic keys (<code>codeplug_traffic_key</code>) of a system of type 2, algorithm 0x84, 32 octets, with a 16-bit key ID
+(<a href="p25-codeplug.html">p25-codeplug.md</a> 2.4). They are entered in the <abbr class="gl" tabindex="0" title="The radio&#x27;s programming: channels, zones, contacts, talkgroup lists, DMR ID." data-more="../dev/cps-and-codeplug.html">Codeplug</abbr> Editor or loaded over USB
+(<code>rfoundry_debug.py p25 key load ID</code>).</p>
+<p>The engine's hooks (<code>p25_engine_hooks_t</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aes_key(system, kid, key)</code></td>
+<td>the key, from the codeplug (<code>p25_system_aes_key</code>)</td>
+</tr>
+<tr>
+<td><code>aes_tx_mi()</code></td>
+<td>the call's first <abbr class="gl" tabindex="0" title="Message indicator: the value that changes with each call and keys its encryption. It travels in the PI header." data-more="../dev/glossary.html#t-mi">MI</abbr>, the next seed of the radio's IV reservation (<code>core/radio/radio_aes_iv.c</code>); 0: none ready, PTT refused</td>
+</tr>
+</tbody>
+</table></div>
+<p>The engine's two key schedules, <abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receive</abbr> and <abbr class="gl" tabindex="0" title="Transmit." data-more="../user/22-glossary.html#t-tx">transmit</abbr> (480 octets), are in memory the caller gives
+(<code>p25_engine_cfg_t.keys</code>). The radio core gives the trunking follower's, which a conventional channel doesn't use, so
+P25 AES adds nothing to the memory P25 runs in, which on some platforms is the <abbr class="gl" tabindex="0" title="Digital Mobile Radio, the ETSI digital radio standard (TS 102 361)." data-more="../user/22-glossary.html#t-dmr">DMR</abbr> <abbr class="gl" tabindex="0" title="DVSI&#x27;s voice codec used by DMR. Not part of RadioFoundry. Taken from each radio&#x27;s stock firmware." data-more="../dev/codec.html">vocoder</abbr>'s, lent while P25 runs. Both
+are wiped when a call or the channel ends.</p>
+<p>The standard leaves the choice of a call's first MI to the radio, as long as no MI is used twice with a key. The radio
+takes it from the IV reservation that NXDN AES also uses (<a href="nxdn.html">nxdn.md</a> 5.1.1, <code>radio_aes_iv.c</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reservation</td>
+<td>8 calls of 1024 LFSR steps each (<code>AES_IV64_RESERVATION_STEPS</code>). Its end is saved in the settings (<code>aes_iv_seed_hi</code>, <code>aes_iv_seed_lo</code>, <a href="settings-store.html">settings-store.md</a>) before any of its seeds is used, so a restart never reuses one</td>
+</tr>
+<tr>
+<td>A call</td>
+<td>takes the next reserved seed as its first MI. Each superframe steps the LFSR once, so the call's MIs stay inside its 1024 steps</td>
+</tr>
+<tr>
+<td>A long call</td>
+<td>ends by itself with a terminator after 1024 superframes (about 6 minutes), so it never sends an MI reserved for the next call</td>
+</tr>
+<tr>
+<td>First power-up</td>
+<td>the first seed is an AES block of the chip's unique ID, a tag and the uptime, encrypted with the transmit key</td>
+</tr>
+</tbody>
+</table></div>
+<p>The radio reserves and saves seeds between transmissions while a channel or the <abbr class="gl" tabindex="0" title="Variable frequency oscillator: tuning any frequency by hand instead of a stored channel." data-more="../user/22-glossary.html#t-vfo">VFO</abbr> is set to transmit P25 AES or NXDN
+AES, and refuses AES PTT until the save is done (5). An MI of 0 is never sent.</p>
+<h2 id="5-on-the-radio">5. On the radio</h2>
+<p>P25 AES is a mode of its own, offered where P25 is and the radio holds a P25 AES key.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A stored channel</td>
+<td>the channel editor's Mode row: FM, <abbr class="gl" tabindex="0" title="Digital Mobile Radio, the ETSI digital radio standard (TS 102 361)." data-more="../user/22-glossary.html#t-dmr">DMR</abbr>, P25, P25 AES, NXDN, NXDN AES, YSF in turn. It starts with the lowest key (by system, then KID) and the IDs encrypted. The AES key row shows the system's number and the KID as 4 hex digits (&quot;3/1234&quot;), as keyloaders show it, and OK steps to the next key. The <strong>Encrypt IDs</strong> row (On / Off) sets 3.2. P25 and P25 AES in turn keep the NACs and the squelch</td>
+</tr>
+<tr>
+<td>VFO, a plain channel</td>
+<td>the mode tile after P25, <code>radio_req_mode(RADIO_MODE_P25 | RADIO_MODE_AES)</code>. <code>channel_t.aes_ref</code> nonzero; the <abbr class="gl" tabindex="0" title="Variable frequency oscillator: tuning any frequency by hand instead of a stored channel." data-more="../user/22-glossary.html#t-vfo">VFO</abbr>'s is saved in <code>vfo_aes</code> (<a href="settings-store.html">settings-store.md</a>). It <abbr class="gl" tabindex="0" title="Transmit." data-more="../user/22-glossary.html#t-tx">transmits</abbr> with the lowest key, IDs in the clear</td>
+</tr>
+<tr>
+<td>Save to channel</td>
+<td>a P25 AES VFO or plain channel becomes a stored P25 AES channel with the lowest key, IDs in the clear</td>
+</tr>
+<tr>
+<td>Shown</td>
+<td>&quot;P25 AES&quot; on the Mode row and in the tile's message; &quot;P-AES&quot; on the status strip and the home info line (<code>radio_p25_view_t.tx_aes</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>PTT on a P25 AES channel that can't encrypt is refused with the reason DMR AES shows
+(<code>radio_air_ops_t.aes_deny</code>): &quot;AES key or TX disabled&quot; (<code>TXDENY_AES_KEY</code>) when the key is missing, and &quot;AES: saving,
+try again&quot; (<code>TXDENY_AES_WAIT</code>) while the IV reservation is being saved (4).</p>
+<p>A stored channel with an algorithm other than 0x84 is still P25 AES to the radio in that it never transmits in the
+clear: it has no key of that algorithm, so PTT is refused.</p>
+<h2 id="6-tests">6. Tests</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>p25AesTest</code></td>
+<td>the <abbr class="gl" tabindex="0" title="Message indicator: the value that changes with each call and keys its encryption. It travels in the PI header." data-more="../dev/glossary.html#t-mi">MI</abbr> LFSR table, the FDMA and <abbr class="gl" tabindex="0" title="Time division multiple access. A DMR channel carries two conversations by alternating them in 30 ms slots." data-more="../dev/glossary.html#t-tdma">TDMA</abbr> keystreams and ciphertext of the standard's examples, the low speed data octets</td>
+</tr>
+<tr>
+<td><code>p25Test</code></td>
+<td>an encrypted call over the simulated air: on-air fields equal the plain text <abbr class="gl" tabindex="0" title="Exclusive or: a bit operation that flips bits where the other operand has a 1." data-more="../dev/glossary.html#t-xor">XOR</abbr> the keystream; a receiver with the key hears every frame and the IDs; one without hears nothing; late entry at an LDU2 and an LDU1; IDs left clear when the option is off; a held AES call ends after 1024 superframes, a clear one goes on</td>
+</tr>
+<tr>
+<td><code>radioCoreTestP25Nxdn</code></td>
+<td>the refusal reasons; each call's first MI the next reserved seed; a call sent with and without encrypted IDs, heard by a far radio with and without the key; a far AES call played; the <abbr class="gl" tabindex="0" title="Variable frequency oscillator: tuning any frequency by hand instead of a stored channel." data-more="../user/22-glossary.html#t-vfo">VFO</abbr>'s P25 AES</td>
+</tr>
+<tr>
+<td><code>p25CodeplugTest</code></td>
+<td>the block's encryption fields, a save that clears them, the key lookups</td>
+</tr>
+<tr>
+<td><code>uiFlowTest</code></td>
+<td>the Mode row, the AES key and Encrypt IDs rows, a saved channel reopened, the VFO's mode tile</td>
+</tr>
+<tr>
+<td><code>site/tests/modes.test.mjs</code></td>
+<td>the <abbr class="gl" tabindex="0" title="The radio&#x27;s programming: channels, zones, contacts, talkgroup lists, DMR ID." data-more="../dev/cps-and-codeplug.html">Codeplug</abbr> Editor's keys, <abbr class="gl" tabindex="0" title="Transmit." data-more="../user/22-glossary.html#t-tx">transmit</abbr> key and Encrypt IDs, and keys or algorithms it can't read kept as stored</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+		<nav class="prev-next"></nav>
+		<p class="muted small"><a href="https://github.com/radiofoundry/radiofoundry/blob/main/docs/spec/p25-aes.md">Vedi il sorgente di questa pagina</a></p>
+	</article>
+	<aside class="doc-toc" aria-label="In questa pagina">
+		<p class="eyebrow">In questa pagina</p>
+		<ul><li class="l2"><a href="#1-status">1. Status</a></li><li class="l2"><a href="#2-keystream">2. Keystream</a></li><li class="l2"><a href="#3-on-air-phase-1">3. On air (Phase 1)</a></li><li class="l3"><a href="#32-encrypted-ids">3.2 Encrypted IDs</a></li><li class="l2"><a href="#4-keys-and-the-first-mi">4. Keys and the first MI</a></li><li class="l2"><a href="#5-on-the-radio">5. On the radio</a></li><li class="l2"><a href="#6-tests">6. Tests</a></li></ul>
+	</aside>
+</div>
+
+</main>
+<footer class="site-footer">
+	<div class="wrap footer-help">
+		<a class="help-card" href="https://discord.gg/V5qZWtJwXk" target="_blank" rel="noopener">
+			<span class="icon icon-discord help-card-icon" aria-hidden="true"></span>
+			<span><strong>Unisciti al Discord di RadioFoundry</strong><span class="small muted">Chat dal vivo, aiuto con la tua radio e novità sui rilasci.</span></span>
+		</a>
+		<a class="help-card" href="https://www.facebook.com/groups/radiofoundry/" target="_blank" rel="noopener">
+			<span class="icon icon-facebook help-card-icon" aria-hidden="true"></span>
+			<span><strong>Unisciti alla comunità RadioFoundry</strong><span class="small muted">Domande, aiuto con la tua radio e novità, su Facebook.</span></span>
+		</a>
+		<a class="help-card" href="https://github.com/radiofoundry/radiofoundry/issues/new/choose" target="_blank" rel="noopener">
+			<span class="icon icon-github help-card-icon" aria-hidden="true"></span>
+			<span><strong>Hai trovato un bug? Vuoi che la tua radio sia supportata?</strong><span class="small muted">Apri una segnalazione su GitHub.</span></span>
+		</a>
+	</div>
+	
+	<div class="wrap footer-row">
+		<p>RadioFoundry ha licenza MIT · <a href="https://github.com/radiofoundry/radiofoundry">Codice sorgente</a> · <a href="https://discord.gg/V5qZWtJwXk" target="_blank" rel="noopener">Discord</a> · <a href="https://www.facebook.com/groups/radiofoundry/" target="_blank" rel="noopener">Comunità</a> · <a href="../../../it/docs/index.html">Documenti</a></p>
+		<p class="build-stamp"><a href="https://github.com/radiofoundry/radiofoundry/commits/main">Novità</a> · <a href="https://github.com/radiofoundry/radiofoundry/commit/">unknown</a> · <time datetime="2026-12-20T00:21Z">2026-12-20 00:21 UTC</time></p>
+	</div>
+</footer>
+<script type="module" src="../../../static/js/site.js?v=8084c27feb"></script>
+
+</body>
+</html>

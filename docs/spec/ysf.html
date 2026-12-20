@@ -1,0 +1,1110 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YSF (C4FM) · RadioFoundry</title>
+<meta name="description" content="Open-source multi-mode firmware for digital radios.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RadioFoundry">
+<meta property="og:title" content="YSF (C4FM) · RadioFoundry">
+<meta property="og:description" content="Open-source multi-mode firmware for digital radios.">
+<meta property="og:url" content="https://radiofoundry.org/docs/spec/ysf.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://radiofoundry.org/static/img/social.png?v=8084c27feb">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="The radios RadioFoundry runs on, each showing a different screen.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py unknown">
+<link rel="alternate" hreflang="en" href="https://radiofoundry.org/docs/spec/ysf.html">
+<link rel="alternate" hreflang="es" href="https://radiofoundry.org/es/docs/spec/ysf.html">
+<link rel="alternate" hreflang="it" href="https://radiofoundry.org/it/docs/spec/ysf.html">
+<link rel="alternate" hreflang="zh" href="https://radiofoundry.org/zh/docs/spec/ysf.html">
+<link rel="alternate" hreflang="x-default" href="https://radiofoundry.org/docs/spec/ysf.html">
+<link rel="icon" href="../../static/img/icon.svg?v=8084c27feb" type="image/svg+xml">
+<link rel="icon" href="../../static/img/icon-32.png?v=8084c27feb" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../static/img/apple-touch-icon.png?v=8084c27feb">
+<link rel="stylesheet" href="../../static/css/tokens.css?v=8084c27feb">
+<link rel="stylesheet" href="../../static/css/site.css?v=8084c27feb">
+<script>try{var t=localStorage.getItem("rfoundry-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="page-doc" data-root="../../" data-home="../../" data-gl-more="More"><div style="background:#b45309;color:#fff;padding:8px 12px;text-align:center;font:14px/1.4 sans-serif">Test build of the P25 AES branch (feat/p25-aes), not the official RadioFoundry site. Use the Codeplug Editor with firmware built from the same branch.</div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+	<div class="wrap header-row">
+		<a class="brand" href="../../index.html">
+			<img src="../../static/img/icon.svg?v=8084c27feb" alt="" width="28" height="28">
+			<span>Radio<b>Foundry</b></span>
+		</a>
+		<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+		<nav id="site-nav" class="site-nav" aria-label="Main"><a href="../../radios/index.html">Radios</a><a href="../../features/index.html">Features</a><a href="../../flash/index.html">Install</a><a href="../../codeplug/index.html">Codeplug</a><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../screenshots/index.html">Screenshots</a><a href="../../tools/index.html">Tools</a><a href="../../support/index.html">Support</a></nav>
+		<div class="header-tools">
+			<details class="lang-switch"><summary aria-label="Language" title="Language">EN</summary><nav aria-label="Language"><a href="../../docs/spec/ysf.html" aria-current="true" lang="en" hreflang="en" data-hint="This site is also in English." data-go="View in English" data-no="No, thanks">English</a><a href="../../es/docs/spec/ysf.html" lang="es" hreflang="es" data-hint="Este sitio también está en español." data-go="Ver en español" data-no="No, gracias">Español</a><a href="../../it/docs/spec/ysf.html" lang="it" hreflang="it" data-hint="Questo sito è disponibile anche in italiano." data-go="Leggi in italiano" data-no="No, grazie">Italiano</a><a href="../../zh/docs/spec/ysf.html" lang="zh" hreflang="zh" data-hint="本站也提供简体中文版。" data-go="查看简体中文版" data-no="不用了，谢谢">简体中文</a></nav></details>
+			<button class="theme-toggle" type="button" aria-label="Switch light and dark" title="Switch light and dark">◐</button>
+		</div>
+	</div>
+</header>
+<main id="main">
+<div class="wrap doc-layout">
+	<aside class="doc-side" aria-label="Specifications">
+		<p class="eyebrow"><a href="../../docs/index.html">Documentation</a> / Specifications</p>
+		<ul><li><a href="index.html">Specifications</a></li><li><a href="air-interface.html">Air interface</a></li><li><a href="airband-and-broadcast.html">Air band AM receive and broadcast FM receive</a></li><li><a href="aprs.html">APRS</a></li><li><a href="capabilities.html">Capabilities</a></li><li><a href="channel-modes.html">Channel modes</a></li><li><a href="codec-dm1701.html">DM-1701: hosting the AMBE+2 codec</a></li><li><a href="codec-dm1801pro.html">DM-1801 Pro: the AMBE+2 codec and how it is called</a></li><li><a href="codec-dm32.html">DM-32UV: hosting the AMBE+2 codec</a></li><li><a href="codec-md380.html">MD-380: hosting the AMBE+2 codec</a></li><li><a href="codec-md9600.html">MD-9600: hosting the AMBE+2 codec</a></li><li><a href="codec-mduv380.html">MD-UV380 / MD-UV390: hosting the AMBE+2 codec</a></li><li><a href="codec-placement.html">Codec placement: moving the stock codec to where RadioFoundry wants it</a></li><li><a href="codeplug-native.html">Native codeplug (draft)</a></li><li><a href="codeplug-port.html">Codeplug port: vendor codeplug to RadioFoundry</a></li><li><a href="codeplug-settings.html">Codeplug settings area</a></li><li><a href="codeplug-stock-anytone.html">Stock AnyTone codeplugs</a></li><li><a href="codeplug-stock-tyt.html">Stock TYT-family codeplugs</a></li><li><a href="cps-fast.html">Fast codeplug protocol</a></li><li><a href="cps-protocol.html">CPS protocol</a></li><li><a href="crash-log.html">Crash log</a></li><li><a href="debuglink.html">USB debug link</a></li><li><a href="display-st7789.html">ST7789-class panel on the i8080 bus</a></li><li><a href="dm32-migration.html">DM-32UV flashing and migration from the vendor firmware</a></li><li><a href="dm32-stock-codeplug.html">DM-32UV stock codeplug</a></li><li><a href="dm32-stock-cps.html">DM-32UV vendor programming protocol (interop facts)</a></li><li><a href="dmr-data.html">DMR data services</a></li><li><a href="dmr-emergency.html">DMR emergency</a></li><li><a href="dmr-modem.html">DMR modem behavior and the `dmr_modem` HAL contract</a></li><li><a href="dmr-roaming.html">DMR repeater roaming</a></li><li><a href="dmr-trunking-codeplug.html">DMR Tier III in the codeplug</a></li><li><a href="dmr-trunking.html">DMR Tier III trunking (mobile station)</a></li><li><a href="dmr-voice.html">DMR voice calls</a></li><li><a href="gotchas.html">Gotchas: DMR modem and radio bring-up</a></li><li><a href="ham-trunking.html">Recommended ham trunked systems</a></li><li><a href="hardware-anytone.html">Anytone AT-D868UV / AT-D878UV / AT-D578UV hardware</a></li><li><a href="hardware-db25d.html">Radioddity DB25-D PRO hardware</a></li><li><a href="hardware-dm1701.html">Baofeng DM-1701 hardware (and its STM32 siblings)</a></li><li><a href="hardware-dm1801pro.html">Baofeng DM-1801 Pro hardware</a></li><li><a href="hardware-dm32.html">Baofeng DM-32UV hardware</a></li><li><a href="hardware-dm36.html">Baofeng DM-36 hardware</a></li><li><a href="hardware-md380.html">TYT MD-380 hardware (MD-390, Retevis RT3, and the &quot;G&quot; GPS models)</a></li><li><a href="hardware-md9600.html">TYT MD-9600 / Retevis RT90 hardware (mobile)</a></li><li><a href="hardware-mduv380.html">TYT MD-UV380 hardware (MD-UV390, Retevis RT3S, MD-UV390 Plus 10 W)</a></li><li><a href="hardware-rt10.html">Retevis RT10 hardware</a></li><li><a href="hardware-uv5r-chirp-image.html">CHIRP image of the Baofeng UV-5R</a></li><li><a href="hrc6000-registers.html">HR_C6000 register reference</a></li><li><a href="iddb-compact.html">Compact DMR ID database (format C)</a></li><li><a href="mbe-2400.html">The 2400 bit/s MBE codec</a></li><li><a href="mbe.html">The MBE voice core</a></li><li><a href="md380-migration.html">MD-380 migration from stock firmware</a></li><li><a href="mdns.html">mDNS and DNS-SD on the USB network link</a></li><li><a href="mmdvm-protocol.html">The MMDVM modem protocol, as a DMR-only radio must speak it</a></li><li><a href="modem-hrc6000.html">HR_C6000 as a DMR modem</a></li><li><a href="modem-hrc7000.html">HR_C7000 as a DMR modem</a></li><li><a href="modem-sct.html">SCT DMR basebands</a></li><li><a href="nand-blocks.html">Block-mapped NAND for the ID database</a></li><li><a href="nand-sectors.html">NOR-like sectors over NAND</a></li><li><a href="nxdn-codeplug.html">NXDN in the codeplug</a></li><li><a href="nxdn.html">NXDN</a></li><li><a href="open-firmware-cps.html">Open-firmware CPS interoperability</a></li><li><a href="p25-aes.html">P25 AES-256</a></li><li><a href="p25-codeplug.html">P25 in the codeplug</a></li><li><a href="p25-phase2.html">P25 Phase 2 receive</a></li><li><a href="p25-trunking.html">P25 trunking</a></li><li><a href="p25.html">P25</a></li><li><a href="pa-keyup.html">DMR PA key-up</a></li><li><a href="platform-hrc7000.html">HR_C7000 platform</a></li><li><a href="position.html">Position</a></li><li><a href="ppp.html">PPP on the serial host link</a></li><li><a href="qdmr-yaml.html">qdmr YAML codeplug</a></li><li><a href="radio-features.html">Everyday radio features</a></li><li><a href="radios.html">Radios: hardware survey and port plan</a></li><li><a href="rf-fd6818.html">FD6818 RF transceiver</a></li><li><a href="rf-wx4818n.html">WX4818N-class RF transceiver</a></li><li><a href="rx2-link.html">The second receiver&#x27;s link</a></li><li><a href="satellite.html">Satellite Tracking</a></li><li><a href="settings-store.html">Settings store and safe flash writes</a></li><li><a href="sfr.html">Single frequency repeater (SFR)</a></li><li><a href="snmp.html">SNMP agent</a></li><li><a href="spi-nand-lut.html">The factory block map over an SPI NAND</a></li><li><a href="split-duplex.html">Split duplex repeater (two radios as one duplex MMDVM modem)</a></li><li><a href="stub-at32f43x.html">AT32F43x flash stub</a></li><li><a href="stub-entry.html">Stub entry</a></li><li><a href="stub-gd32f30x.html">GD32F30x flash stub</a></li><li><a href="stub-stm32f4.html">STM32F4 flash stub</a></li><li><a href="support-info.html">Support info</a></li><li><a href="tcp-services.html">TCP services on the USB network link</a></li><li><a href="temperature.html">Temperature sensors and the fan</a></li><li><a href="tftp.html">TFTP codeplug access on the USB network link</a></li><li><a href="ui.html">The user interface</a></li><li><a href="usb-audio.html">Analog and DMR voice over USB: feasibility and design</a></li><li><a href="usb-network.html">USB network personality and the IP gateway</a></li><li><a href="watchdog.html">Hardware watchdog</a></li><li><a href="ysf-air.html">YSF on the air</a></li><li><a href="ysf-app.html">YSF applications: voice codecs, positions, messages, rooms</a></li><li><a href="ysf-codeplug.html">YSF in the codeplug</a></li><li><a href="ysf.html" aria-current="page">YSF (C4FM)</a></li><li><a href="zone-share.html">Zone sharing over DMR data</a></li></ul>
+	</aside>
+	<article class="prose doc-body">
+		
+		<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 The RadioFoundry Authors -->
+<h1 id="ysf-c4fm">YSF (C4FM)</h1>
+<p>YSF's digital voice (C4FM, DN and VW) on the air interface (<a href="air-interface.html">air-interface.md</a>): frames,
+calls, the radio core's YSF mode and the radio ID. Switch: <code>CONFIG_YSF</code>, which also builds the air interface
+(<a href="../build-config.html">build-config.md</a>). Which radios could carry it: <a href="../feature-matrix.html">feature-matrix.md</a>. The
+<abbr class="gl" tabindex="0" title="The radio&#x27;s programming: channels, zones, contacts, talkgroup lists, DMR ID." data-more="../dev/cps-and-codeplug.html">codeplug</abbr>'s records: <a href="ysf-codeplug.html">ysf-codeplug.md</a>.</p>
+<p>Everything on the air, VW and the other modes included, with the published standard, what it leaves out and what was
+measured: <a href="ysf-air.html">ysf-air.md</a>. This page is what RadioFoundry does. Its on-air facts were measured against other
+YSF equipment (a handheld direct and through a repeater) or follow from those measurements; what isn't known says so.</p>
+<p>State:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frame codec: sync, FICH, header and terminator channels, DCH, VCH, VW voice frames, CSD3 (2, 3)</td>
+<td>written, host tested</td>
+</tr>
+<tr>
+<td>Receive, the call layer, the engine (4, 5)</td>
+<td>written, host tested: header and late entry, the DG-ID squelch</td>
+</tr>
+<tr>
+<td>Voice</td>
+<td>through the <abbr class="gl" tabindex="0" title="Digital Mobile Radio, the ETSI digital radio standard (TS 102 361)." data-more="../user/22-glossary.html#t-dmr">DMR</abbr> side's voice path to the <abbr class="gl" tabindex="0" title="DVSI&#x27;s voice codec used by DMR. Not part of RadioFoundry. Taken from each radio&#x27;s stock firmware." data-more="../dev/codec.html">vocoder</abbr> the board hosts (<code>hal_vocoder_t</code>), or to a baseband that plays the voice itself, as NXDN's (5); VW's through the full-rate one (3.5, 5.5). VW isn't checked on a radio</td>
+</tr>
+<tr>
+<td>The radio core: mode, PTT, scan, dual watch, debug link, Home (5)</td>
+<td>written, host tested</td>
+</tr>
+<tr>
+<td>The radio ID (6)</td>
+<td>written, host tested</td>
+</tr>
+<tr>
+<td>Codeplug channels, the site's Codeplug Editor (<a href="ysf-codeplug.html">ysf-codeplug.md</a>)</td>
+<td>written, host tested</td>
+</tr>
+<tr>
+<td>On air</td>
+<td>not checked with this code; see the radio's bring-up record</td>
+</tr>
+<tr>
+<td>Rooms: status, connect, disconnect, room list, search (9)</td>
+<td>written, host tested</td>
+</tr>
+<tr>
+<td>Positions in DN calls (4.2, 5.6)</td>
+<td>written, host tested, not checked on a radio</td>
+</tr>
+<tr>
+<td>V/D mode 1 (3.6)</td>
+<td>received, host tested, not heard on air; never sent</td>
+</tr>
+<tr>
+<td>Group Monitor, news</td>
+<td>not supported in this first version (8)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-on-air">1. On air</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Channel</td>
+<td>12.5 kHz</td>
+</tr>
+<tr>
+<td>Modulation</td>
+<td>4-level <abbr class="gl" tabindex="0" title="Frequency shift keying: data as frequency steps. DMR uses 4-level FSK." data-more="../dev/glossary.html#t-fsk">FSK</abbr>, 4800 symbols/s (9600 bit/s)</td>
+</tr>
+<tr>
+<td>Deviation</td>
+<td>±2700 Hz outer, ±900 Hz inner</td>
+</tr>
+<tr>
+<td>Pulse</td>
+<td>root raised cosine, roll-off 0.2</td>
+</tr>
+<tr>
+<td>Dibits</td>
+<td>the air interface's: <code>01</code> +3, <code>00</code> +1, <code>10</code> -1, <code>11</code> -3</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>continuous, 100 ms frames</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bits are numbered from the most significant bit of a frame's first byte; a symbol is two bits, the first the higher.
+Frame buffers hold the bits as they go on air, which is also the air interface's packed dibits.</p>
+<h2 id="2-the-frame">2. The frame</h2>
+<p>One frame is 480 symbols (960 bits, 120 bytes, 100 ms):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symbols</th>
+<th>Bytes</th>
+<th>Part</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-19</td>
+<td>0-4</td>
+<td>Sync, <code>D4 71 C9 63 4D</code></td>
+</tr>
+<tr>
+<td>20-119</td>
+<td>5-29</td>
+<td>FICH (3.1)</td>
+</tr>
+<tr>
+<td>120-479</td>
+<td>30-119</td>
+<td>Payload: five blocks of 72 symbols (144 bits)</td>
+</tr>
+</tbody>
+</table></div>
+<p>What a payload block holds depends on the FICH:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Frame</th>
+<th>Each block</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Header, terminator</td>
+<td>36 symbols of CSD1, then 36 of CSD2 (3.2)</td>
+</tr>
+<tr>
+<td>Communications, DN (DT 2)</td>
+<td>20 symbols of the DCH (3.2), then 52 of one VCH (3.4)</td>
+</tr>
+<tr>
+<td>Communications, V/D mode 1 (DT 0)</td>
+<td>36 symbols of the DCH (3.6), then 36 of one voice frame</td>
+</tr>
+<tr>
+<td>Communications, VW (DT 3)</td>
+<td>one full-rate voice frame (3.5); in the first one, CSD3 over blocks 0-2 and voice in 3 and 4</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-channels">3. Channels</h2>
+<h3 id="31-fich">3.1 FICH</h3>
+<p>Four octets of fields, a CRC-16 (3.2) over them, as four 12-bit words each in an extended Golay(24,12) code (the
+generator <code>0xC75</code>, systematic, the overall parity bit last: the code <abbr class="gl" tabindex="0" title="Digital Mobile Radio, the ETSI digital radio standard (TS 102 361)." data-more="../user/22-glossary.html#t-dmr">DMR</abbr>'s voice frames use for their first word).
+The 96 bits and four zero tail bits go through the convolutional code (3.2), and the 200 coded bits are interleaved
+as a data channel of 5 columns, into symbols 20-119 in order.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Octet</th>
+<th>Bits</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>7-6</td>
+<td>FI: 0 header, 1 communications, 2 terminator, 3 test</td>
+</tr>
+<tr>
+<td>0</td>
+<td>5-4</td>
+<td>CS: callsign information. Every radio heard sends 2</td>
+</tr>
+<tr>
+<td>0</td>
+<td>3-2</td>
+<td>CM: call mode. 1 with a destination of <code>*****</code> and the radio ID (4.2)</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1-0</td>
+<td>BN: block number (data mode)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>7-6</td>
+<td>BT: block total (data mode)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>5-3</td>
+<td>FN: frame number in the DCH cycle</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2-0</td>
+<td>FT: the cycle's last FN. We send 6 in DN: FN 0-6, or 7 with a position (5.6)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6</td>
+<td>DEV: narrow deviation. 0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5-3</td>
+<td>MR: message route. 0 direct (radios also send it to a repeater), 1 from a repeater with its uplink idle, 2 with it busy</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>VoIP</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1-0</td>
+<td><abbr class="gl" tabindex="0" title="Data type: the field of a burst&#x27;s slot type that says what the burst carries (header, terminator, rate 1/2 block and so on)." data-more="../dev/glossary.html#t-dt">DT</abbr>: 0 V/D mode 1, 1 data at full rate, 2 V/D mode 2 (DN), 3 voice at full rate (VW)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7</td>
+<td>SQL: 0 the squelch code (the DG-ID) is enabled, 1 disabled, by the standard. Every radio heard sends 0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6-0</td>
+<td>DG-ID, 0-127 (radios use 0-99)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A receiver takes a frame only when all four Golay words decode and the <abbr class="gl" tabindex="0" title="Cyclic redundancy check: a checksum that detects damaged data." data-more="../dev/glossary.html#t-crc">CRC</abbr> holds: that also confirms the 20-symbol
+sync, which turns up in noise and payload.</p>
+<h3 id="32-data-channels-crc-code-interleaving">3.2 Data channels: CRC, code, interleaving</h3>
+<p>The header's two long channels (CSD1, CSD2) and the DN data channel (DCH) are coded alike:</p>
+<ol>
+<li>The content (20 bytes for a CSD, 10 for the DCH) is whitened (3.3).</li>
+<li>A CRC-16 over the whitened bytes is appended, high byte first: polynomial x^16 + x^12 + x^5 + 1, the register
+cleared at the start, the result inverted. Its check value over the <abbr class="gl" tabindex="0" title="The 7-bit character set of plain text." data-more="../dev/glossary.html#t-ascii">ASCII</abbr> &quot;123456789&quot; is <code>0xCE3C</code>.</li>
+<li>Four zero tail bits follow, and the whole goes through the convolutional code: rate 1/2, constraint length 5,
+G1 = 1 + D^3 + D^4, G2 = 1 + D + D^2 + D^4 (the code NXDN uses; <code>core/fec/conv.c</code>), G1's bit first.</li>
+<li>The coded bits are interleaved two at a time (a dibit): coded dibit i goes to channel position
+(i mod c) x 20 + i / c, where c is the channel's column count.</li>
+<li>The channel's positions are spread over the five payload blocks, 4 x c symbols in each, at the channel's offset in
+the block.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Content</th>
+<th>Input bits (with CRC and tail)</th>
+<th>Columns</th>
+<th>In each block</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FICH</td>
+<td>4 octets</td>
+<td>48 + 48 Golay parity + 4</td>
+<td>5</td>
+<td>(symbols 20-119 instead)</td>
+</tr>
+<tr>
+<td>CSD1</td>
+<td>destination, source (10 bytes each)</td>
+<td>160 + 16 + 4</td>
+<td>9</td>
+<td>symbols 0-35</td>
+</tr>
+<tr>
+<td>CSD2</td>
+<td>downlink, uplink</td>
+<td>160 + 16 + 4</td>
+<td>9</td>
+<td>symbols 36-71</td>
+</tr>
+<tr>
+<td>DCH</td>
+<td>10 bytes, by FN (4.1)</td>
+<td>80 + 16 + 4</td>
+<td>5</td>
+<td>symbols 0-19</td>
+</tr>
+</tbody>
+</table></div>
+<p>The decoder is the shared soft-decision Viterbi decoder. A received symbol's soft value gives its two bits: the first
+from its sign, the second from its size against the level between inner and outer.</p>
+<h3 id="33-whitening">3.3 Whitening</h3>
+<p>The content of the CSD, the DCH and the VCH is XORed with one sequence, from its first bit for each channel: the
+outputs of x^9 + x^5 + 1, each the <abbr class="gl" tabindex="0" title="Exclusive or: a bit operation that flips bits where the other operand has a 1." data-more="../dev/glossary.html#t-xor">XOR</abbr> of the outputs 5 and 9 before it, the first nine being 1 0 0 1 0 0 1 1 1. Its
+first 160 bits:</p>
+<pre><code>93 D7 51 21 9C 2F 6C D0 EF 0F F8 3D F1 73 20 94 ED 1E 7C D8
+</code></pre>
+<h3 id="34-voice-channel-vch">3.4 Voice channel (VCH)</h3>
+<p>A VCH carries one 20 ms frame of the <abbr class="gl" tabindex="0" title="DVSI&#x27;s voice codec used by DMR. Not part of RadioFoundry. Taken from each radio&#x27;s stock firmware." data-more="../dev/codec.html">AMBE+2</abbr> vocoder at 2450 bit/s: 49 parameter bits, in the order DMR's voice
+frames carry them (parameter bits 0-11 first; <code>core/dmr/ambe/ambeFec.h</code>). The same 49 bits go in both systems: only the
+protection around them differs.</p>
+<ol>
+<li>Parameter bits 0-26, each sent three times in a row (81 bits), then bits 27-48 once (22 bits), then a zero bit:
+104 bits.</li>
+<li>Whitened (3.3).</li>
+<li>Interleaved 26 rows by 4 columns: bit i goes to position (i mod 26) x 4 + i / 26.</li>
+</ol>
+<p>Received, each of the 27 repeated bits is the sign of the sum of its three copies' soft values (the whitening
+undone by turning a copy's sign); bits 27-48 have no protection. The 49 bits then go to the DMR side's voice path in
+its 72-bit frame (<code>ambeFecEncode</code>), which carries them without loss either way.</p>
+<h3 id="35-vw">3.5 VW</h3>
+<p>A VW voice frame is 20 ms of the full-rate vocoder (7200 bit/s with its code, the vocoder of P25 Phase 1): 88 bits, in
+144 on air by P25's code (<a href="p25.html">p25.md</a>, <code>core/fec/imbe_frame.c</code>; the words, scrambling and interleaving are in
+<a href="ysf-air.html">ysf-air.md</a> 8). It is not whitened. The code never refuses a frame: it says how many bits it corrected,
+and the decoder repeats the last good frame where that is too many (<a href="p25.html">p25.md</a> 5).</p>
+<p>CSD3 (the four remarks, 20 bytes: spaces, the radio ID last) is coded as a CSD (3.2), in one piece over symbols 0-179
+of the payload; the next 36 symbols are zero bits.</p>
+<h3 id="36-vd-mode-1">3.6 V/D mode 1</h3>
+<p>Received only: RadioFoundry sends DN (V/D mode 2). The standard (<a href="ysf-air.html">ysf-air.md</a> 9.4) gives each block 72 bits
+of the DCH and one 72-bit voice frame.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DCH</td>
+<td>20 bytes a frame, coded and placed as a header's CSD1 (3.2): symbols 0-35 of each block. By FN: 0 CSD1 (destination, source), 1 CSD2 (downlink, uplink), 2 CSD3 (the remarks, the radio ID last), 3 to 7 data in 20-byte units; FT 2 without data</td>
+</tr>
+<tr>
+<td>Voice</td>
+<td>Symbols 36-71 of each block: the AMBE+2 half-rate frame with the codec's own code (49 bits and 23), taken to be the DMR side's 72-bit frame as it is (<code>core/dmr/ambe/ambeFec.h</code>), not whitened: the standard whitens only DN's voice (3.4). It goes to the DMR side's voice path unchanged; its code is decoded only to count</td>
+</tr>
+</tbody>
+</table></div>
+<p>The standard says no more on the voice frame's layout, and no capture has it yet. <code>ysf.vd1_bits</code> and <code>ysf.vd1_bad</code>
+tell on air: a strong V/D mode 1 signal with many would say the layout differs.</p>
+<h2 id="4-a-dn-or-vw-call">4. A DN or VW call</h2>
+<h3 id="41-the-transmission">4.1 The transmission</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Frames</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preamble</td>
+<td>100 ms</td>
+<td><code>0x77</code> (+3 -3 +3 -3): the receivers' level and timing reference</td>
+</tr>
+<tr>
+<td>Header</td>
+<td>1</td>
+<td>FI 0, FN 0; CSD1 = destination and source, CSD2 = downlink and uplink</td>
+</tr>
+<tr>
+<td>Communications</td>
+<td>as long as PTT is held</td>
+<td>FI 1, <abbr class="gl" tabindex="0" title="Data type: the field of a burst&#x27;s slot type that says what the burst carries (header, terminator, rate 1/2 block and so on)." data-more="../dev/glossary.html#t-dt">DT</abbr> 2, FN 0, 1 ... 6, 0, 1 ... (with a position to 7); the DCH by FN, five VCH</td>
+</tr>
+<tr>
+<td>Terminator</td>
+<td>1</td>
+<td>FI 2; the header's channels again</td>
+</tr>
+</tbody>
+</table></div>
+<p>A communications frame goes on air only once its first voice frame is in; an over that ends before then sends the
+terminator straight after the frame before. A frame still short of voice when the air would run dry is filled with
+silence.</p>
+<p>The DCH cycle:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>FN</th>
+<th>DCH content (10 bytes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>destination</td>
+</tr>
+<tr>
+<td>1</td>
+<td>source: our callsign, space padded</td>
+</tr>
+<tr>
+<td>2</td>
+<td>downlink: spaces</td>
+</tr>
+<tr>
+<td>3</td>
+<td>uplink: spaces</td>
+</tr>
+<tr>
+<td>4</td>
+<td>remarks 1-2: spaces</td>
+</tr>
+<tr>
+<td>5</td>
+<td>remarks 3-4: five spaces and our radio ID</td>
+</tr>
+<tr>
+<td>6</td>
+<td>the fixed block of 4.2 (FT 6)</td>
+</tr>
+<tr>
+<td>6, 7</td>
+<td>with a position: its message, 20 bytes (FT 7)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A VW transmission differs in the frames between header and terminator (which carry DT 3, FN 0, FT 0):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Frame</th>
+<th>FN / FT</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First</td>
+<td>0 / 1</td>
+<td>CSD3, two voice frames</td>
+</tr>
+<tr>
+<td>Second</td>
+<td>1 / 1</td>
+<td>five voice frames</td>
+</tr>
+<tr>
+<td>The rest</td>
+<td>0 / 0</td>
+<td>five voice frames</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42-the-fields-as-one-makers-handheld-sends-them">4.2 The fields as one maker's handheld sends them</h3>
+<p>RadioFoundry fills every field as a commercial portable does (recorded on air), so that repeaters, room nodes and
+other radios take its transmissions as they take that radio's. What the handheld sends that a minimal transmitter
+would leave blank:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What we send, as the handheld</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FICH CM</td>
+<td>1</td>
+<td>Says the destination field holds <code>*****</code> and the radio ID rather than a callsign</td>
+</tr>
+<tr>
+<td>FICH CS</td>
+<td>2</td>
+<td>Every radio heard sends 2</td>
+</tr>
+<tr>
+<td>Destination (header CSD1, DCH FN 0)</td>
+<td><code>*****</code> and our radio ID, e.g. <code>*****K7Q2Z</code></td>
+<td>Carries the radio ID (6) from the header on</td>
+</tr>
+<tr>
+<td>Remarks 3-4 (DCH FN 5)</td>
+<td>five spaces and the radio ID</td>
+<td>Gives the radio ID to a receiver that missed the header (late entry)</td>
+</tr>
+<tr>
+<td>DCH FN 6</td>
+<td><code>01 22 61 5F 2B 03 11 00 00 00</code></td>
+<td>Copied from the handheld byte for byte</td>
+</tr>
+<tr>
+<td>FICH DEV, VoIP, SQL</td>
+<td>0</td>
+<td>As the handheld</td>
+</tr>
+</tbody>
+</table></div>
+<p>The CM and destination layout tell a radio-ID sender from a callsign-only one. The FN 6 block is the radio's data
+message (<a href="ysf-app.html">ysf-app.md</a> 2): sequence 1, in voice, no position, the recorded portable's model byte <code>0x2B</code>,
+the end and the sum. It is sent as recorded, never changed per radio. With a position the message of
+<a href="ysf-app.html">ysf-app.md</a> 3 takes its place (5.6), under the same model byte. A receiver reads none of it except the radio ID and the position.</p>
+<p>Received, the caller's radio ID comes from a destination that starts with <code>*****</code>, or from the last five characters of
+remarks 3-4, whichever arrives first; five characters that aren't all letters (either case) or digits are no radio ID.
+Commercial radios have lower case letters in theirs; ours never does (6.3).</p>
+<h3 id="43-receive">4.3 Receive</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>What the call layer does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Header</td>
+<td>A new call (one already running ends: its terminator was lost); the callsigns from CSD1</td>
+</tr>
+<tr>
+<td>Communications frame, no call</td>
+<td>A late entry: the call starts, its fields come from the DCH as the FNs pass</td>
+</tr>
+<tr>
+<td>Communications frame</td>
+<td>The DG-ID, DT and MR from the FICH; the DCH by FN (DN's or V/D mode 1's: 3.6); five voice frames if DT is 0, 2 or 3, else none (shown as not DN voice). A sender may switch between V/D mode 1 and 2 in a call: the call goes on, each frame read by its own DT. A VW frame with FN 0 and FT 1 is the first: CSD3 and two voice frames</td>
+</tr>
+<tr>
+<td>A frame whose FICH fails</td>
+<td>Taken as the communications frame due, for up to three in a row: its DCH as the next FN, its voice played. In VW it holds CSD3 only straight after the header: its place must not be taken by DN's count</td>
+</tr>
+<tr>
+<td>Terminator</td>
+<td>The callsigns from its CSD1 if none are known (a VW call joined late: nothing between the first frame and the terminator names the caller), then the call ends</td>
+</tr>
+<tr>
+<td>Test frame (FI 3), any DT</td>
+<td>Ignored: no call starts and its payload is not read; whether a frame whose FICH fails is placed stays as before it. Four in a row (400 ms) end a call, as a lost signal does</td>
+</tr>
+<tr>
+<td>400 ms without a sync</td>
+<td>The call ends</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-the-radio-core">5. The radio core</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mode</td>
+<td><code>RADIO_MODE_YSF</code>, a channel's mode only: the board stays in its digital mode, its <abbr class="gl" tabindex="0" title="Digital Mobile Radio, the ETSI digital radio standard (TS 102 361)." data-more="../user/22-glossary.html#t-dmr">DMR</abbr> stack stopped, as for P25 and NXDN. Offered where the board's air interface fits the profile (<code>radio_ysf_fits</code>)</td>
+</tr>
+<tr>
+<td>Channels</td>
+<td>A stored channel of kind 103 runs in YSF with its own DG-IDs (<a href="ysf-codeplug.html">ysf-codeplug.md</a>); the <abbr class="gl" tabindex="0" title="Variable frequency oscillator: tuning any frequency by hand instead of a stored channel." data-more="../user/22-glossary.html#t-vfo">VFO</abbr> and a channel in YSF for now take the <abbr class="gl" tabindex="0" title="Random access memory: working memory that loses its content at power off." data-more="../dev/glossary.html#t-ram">RAM</abbr> settings (DG-ID 0 both ways until the <abbr class="gl" tabindex="0" title="RadioFoundry&#x27;s USB serial protocol for reading state and driving the radio from a computer." data-more="../dev/debug-link.html">debug link</abbr> sets others)</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>The engine runs in P25's memory where P25's isn't lent to the <abbr class="gl" tabindex="0" title="DVSI&#x27;s voice codec used by DMR. Not part of RadioFoundry. Taken from each radio&#x27;s stock firmware." data-more="../dev/codec.html">vocoder</abbr>, else in one block it shares with NXDN (<code>radio_air_mem.c</code>): one air mode runs at a time</td>
+</tr>
+<tr>
+<td>Voice</td>
+<td>The DMR side's voice path, shared with NXDN (<code>radio_air_voice.c</code>, <a href="air-interface.html">air-interface.md</a> 7.1): the vocoder the board hosts, or on a board whose baseband plays the voice (<code>CAP_MODEM_VOICE</code>) the modem's play and record hooks, with the speaker path opened while a call plays, as <a href="nxdn.html">nxdn.md</a> 5 describes (<code>radioCoreTestAirModemVoice</code>)</td>
+</tr>
+<tr>
+<td>PTT</td>
+<td>Refused without a callsign (<code>TXDENY_NO_CALLSIGN</code>, 5.2), without the vocoder where DN is sent (<code>TXDENY_NO_CODEC</code>; VW needs no stock codec), and where the provider can't <abbr class="gl" tabindex="0" title="Transmit." data-more="../user/22-glossary.html#t-tx">transmit</abbr> the profile</td>
+</tr>
+<tr>
+<td>Scan, dual watch</td>
+<td>As NXDN: a stop holds on a call it would play. <abbr class="gl" tabindex="0" title="Listening on two channels, A and B, and talking on the selected one. With one receiver the radio alternates between them." data-more="../user/22-glossary.html#t-dual-watch">Dual watch</abbr> pairs a YSF channel with any other mode's (FM, DMR, P25, NXDN, YSF): one receiver alternates, each look starts that channel's engine or the DMR stack and stops the other first, never two at once (<code>radioCoreTestAir</code>); a radio with a second receiver gives it the FM or DMR channel and alternates the main one only between two air channels</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="51-the-dg-id-squelch">5.1 The DG-ID squelch</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Receive DG-ID</th>
+<th>Played</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>every DN and VW call, whatever its DG-ID</td>
+</tr>
+<tr>
+<td>1-99</td>
+<td>DN and VW calls with that DG-ID only; the rest show as &quot;Other DG-ID: not played&quot;</td>
+</tr>
+</tbody>
+</table></div>
+<p>PTT sends the transmit DG-ID. A channel stores both, and the channel editor and quick settings set
+them apart: a gateway or a parrot may answer on another DG-ID (often 00) than the one it was called on, so the usual
+setting sends a group's DG-ID and hears 00. Quick settings tile 8 sets the one sent, tile 2 the one heard. On a stored
+channel they hold for now: another channel taken (of any mode, the VFO too) drops them, dual watch's looks don't.</p>
+<p>The FM squelch doesn't gate YSF. The soft modem demodulates all the time and a call starts on the frame sync and a good
+FICH, so a weak signal is decoded whatever the squelch level, and noise never plays (no sync, no call). The squelch
+level matters only where the radio has to judge a channel by its noise reading before a call is decoded: scan and dual
+watch stop on a carrier by that reading (or by signal strength), as on P25 and NXDN. The <abbr class="gl" tabindex="0" title="Continuous tone coded squelch system: a sub-audible tone on FM that opens the squelch only for the right signal." data-more="../user/22-glossary.html#t-ctcss">CTCSS</abbr> a repeater sends under
+C4FM isn't a squelch here either, nor a <abbr class="gl" tabindex="0" title="Digital coded squelch: a sub-audible digital code on FM that opens the squelch only for the right signal." data-more="../user/22-glossary.html#t-dcs">DCS</abbr> code: the receiver finds them and takes them out (5.4), and the channel's tone settings
+aren't used on YSF. What decides whether a call plays is the DG-ID above. A data transmission (room data) shows as a call
+from its callsign (&quot;DATA: N0RPT&quot;) and goes into Recent, with nothing to play.</p>
+<h3 id="52-callsign">5.2 Callsign</h3>
+<p>The callsign sent is the <abbr class="gl" tabindex="0" title="The radio&#x27;s programming: channels, zones, contacts, talkgroup lists, DMR ID." data-more="../dev/cps-and-codeplug.html">codeplug</abbr>'s YSF callsign (<a href="ysf-codeplug.html">ysf-codeplug.md</a> 1), and only that: it is never
+taken from the radio name, which is a label, so nothing goes on air under a callsign nobody set. Without one, Home says
+&quot;No callsign&quot;, and PTT and a room command are refused with <code>TXDENY_NO_CALLSIGN</code> (&quot;No callsign set&quot;, &quot;Set callsign in
+My radio&quot;). Settings &gt; My radio &gt; YSF callsign writes the record on the radio (text
+entry, letters, digits, <code>-</code> and <code>/</code>, folded to upper case), over the front of it: what a later version keeps past the
+callsign stays. Saved empty, it removes the record, or clears the callsign of one that holds more. A record written
+takes effect on the running channel at once; during a transmission, when that ends.</p>
+<h3 id="53-debug-link">5.3 Debug link</h3>
+<p>The <code>ysf</code>, <code>ysf_rx</code> and <code>ysf_rooms</code> view sections (<a href="debuglink.html">debuglink.md</a> 3.7): the call heard (<code>ysf.src</code>, <code>ysf.src_rid</code>,
+<code>ysf.dgid</code>, <code>ysf.played</code>, <code>ysf.late</code>, <code>ysf.not_dn</code>), who we are (<code>ysf.callsign</code>, <code>ysf.rid</code>, <code>ysf.rid_weak</code>), the
+DG-IDs set and in force, the provider's fit and the counters (<code>ysf.frames</code>, <code>ysf.fich_fail</code>, <code>ysf.dch_fail</code>,
+<code>ysf.csd_fail</code>, <code>ysf.voice</code>, <code>ysf.fec_bits</code>, <code>ysf.vch_fixed</code>, ...) and the <abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receive</abbr> options (5.4: <code>ysf.rx_eq</code>,
+<code>ysf.rx_tone_on</code>, <code>ysf.rx_tone</code> the tone notched, <code>ysf.rx_eq_center</code>). RADIO op 45 sets the RAM DG-IDs: u8 transmit,
+u8 receive, 0-99 each, and optionally u8 bench: bit 0 turns the equalizer off, bit 1 the tone notch, bit 2 the DCS
+remover, for an A/B (0xFF: as they are), and optionally u8 vw: 1 sends VW, 0 or left out DN. The
+callsign and the radio ID can't be set there.</p>
+<p>The <abbr class="gl" tabindex="0" title="Hardware in the loop: tests that run against a real radio, and a bench radio or SDR for the other side." data-more="../dev/testing.html">HIL</abbr> tests (<code>tests/hil/test_ysf.py</code>, feature <code>ysf</code>) use them: the mode switch, the DG-IDs through op 45, a stored
+channel written over <abbr class="gl" tabindex="0" title="Customer programming software: the program that writes the codeplug. RadioFoundry uses qdmr." data-more="../user/04-programming.html">CPS</abbr> (opt-in), and, opt-in with <code>--ysf-mhz</code>, both directions on air through
+<code>tools/bench/ysftool.py</code>, the firmware's own framer and call layer built for the host. The radio's DN and VW
+transmissions, and DN with its position, are decoded by the bench's 4FSK receiver; the bench sends DN, VW, V/D mode 1
+and DN with a position for the radio to receive. ysftool builds V/D mode 1 from the frame codec's channels as 3.6
+places them, so that test checks the receiver against this spec's layout, not against another maker's radio.</p>
+<h3 id="54-receive-through-a-repeater">5.4 Receive through a repeater</h3>
+<p>A repeater's chain can cut the upper band of the 4FSK (inter-symbol interference; captures of one repeater show no
+more of it than radios direct, <a href="ysf-air.html">ysf-air.md</a> 10) and some repeaters send a CTCSS tone under C4FM, which
+other YSF radios ignore. A DCS code under C4FM is expected to be extremely rare and may not occur on the air at all
+(<a href="air-interface.html">air-interface.md</a> 6.3). YSF's profile asks a soft modem for its equalizer, tone notch and DCS remover
+(<code>AIR_RX_EQ | AIR_RX_TONE | AIR_RX_DCS</code>, <a href="air-interface.html">air-interface.md</a> 6.3), and the engine lends their memory
+for its session. A board whose provider receives with its own demodulator ignores them.</p>
+<p>Measured on a commercial repeater: it sends its CTCSS tone (127.3 Hz) under the C4FM it repeats, also while set to FM
+only, and the tone was in every capture through it and in none direct. Operators of other such repeaters report the
+same as common practice. The likely reason, not confirmed: the tone opens the tone squelch of radios listening in FM,
+and their automatic mode select then finds the C4FM and switches to it. Whatever the reason, a receiver that slices
+the 4FSK from the discriminator sees the tone as a slow error on every symbol's level: the notch takes it out. With
+the equalizer and the notch the voice bit errors through that repeater fell from 5.6 % to about 1.7 % in the
+recordings (measured with the proof of concept's receiver, the same two methods).</p>
+<h3 id="55-dn-and-vw">5.5 DN and VW</h3>
+<p>What is received doesn't depend on a setting: a call's <abbr class="gl" tabindex="0" title="Data type: the field of a burst&#x27;s slot type that says what the burst carries (header, terminator, rate 1/2 block and so on)." data-more="../dev/glossary.html#t-dt">DT</abbr> says which vocoder plays it. What PTT sends does: the
+channel's flag (<a href="ysf-codeplug.html">ysf-codeplug.md</a> 2), quick settings tile 6 or the channel editor's Voice row, kept as
+the DG-IDs are (5.1).</p>
+<p>DN's voice goes through the DMR side's voice path, VW's through the full-rate one (<code>core/imbe/imbeVoice.c</code>, P25's too).
+Each owns the <abbr class="gl" tabindex="0" title="Pulse code modulation: audio as a stream of sample numbers." data-more="../dev/glossary.html#t-pcm">PCM</abbr> stream while it runs, and the full-rate one runs in the memory the DMR vocoder lends
+(<code>hal_vocoder_t.lend</code>), so one is on at a time. The radio task hands the stream over:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>When</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The channel is taken</td>
+<td>DN's path on</td>
+</tr>
+<tr>
+<td>A call's header, or its first frame when joined late, is of the other kind</td>
+<td>The stream moves at the radio task's next tick. The header comes 100 ms before the first voice, so nothing is lost; of a call joined late, the first frame's voice (100 ms) is (<code>ysf.voice_waits</code>)</td>
+</tr>
+<tr>
+<td>PTT</td>
+<td>The stream is with the path of what is sent before the preamble is queued. It is what is set, whatever is being received, which gives way</td>
+</tr>
+<tr>
+<td>While transmitting</td>
+<td>It stays</td>
+</tr>
+</tbody>
+</table></div>
+<p>A call plays once one frame's five voice frames are queued. VW needs only the lent memory, not a codec in flash, and not
+<code>CONFIG_P25</code>: YSF links the full-rate codec without it. Which boards play and send VW: <a href="../feature-matrix.html">the feature
+matrix</a>. On a board whose vocoder has no <code>lend</code> a VW call shows and isn't played, Home shows DN,
+and PTT sends it.</p>
+<p>A VW transmission has 260 ms of air (preamble, header, CSD3) ahead of its first voice, so the encoder's queue holds
+320 ms; what is still queued when PTT is released isn't sent.</p>
+<h3 id="56-positions-in-dn-calls">5.6 Positions in DN calls</h3>
+<p>The message is <a href="ysf-app.html">ysf-app.md</a> 3's (<code>core/ysf/ysf_pos.c</code>). VW has no data channel after its first frame, so
+it carries none. There are no beacons without voice.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sent</td>
+<td>With the setting on and a position known (<code>position_now</code>, its ambiguity applied), read once, at PTT. Else the fixed block and FT 6</td>
+</tr>
+<tr>
+<td>Setting</td>
+<td>One for the radio, On or Off (off by default), saved: Settings &gt; Location &gt; Send in YSF calls, and quick settings tile 5 on a YSF channel (<a href="position.html">position.md</a> 5)</td>
+</tr>
+<tr>
+<td>Speed and course</td>
+<td>Not sent: &quot;standing still&quot;</td>
+</tr>
+<tr>
+<td>Sequence byte</td>
+<td>Counts each message, over the calls on a channel</td>
+</tr>
+<tr>
+<td>Received</td>
+<td>FN 6 and the FN 7 after it, whole by the end and the sum, kinds <code>0x62</code> and <code>0x64</code> in voice, after an FN 1 (whose it is) in the same cycle. Either lost: the next cycle (800 ms). Another callsign inside a call (the last call's end was lost) drops the position</td>
+</tr>
+<tr>
+<td>Distance</td>
+<td>From our position, worked out again every 500 ms during the call, so a fix that comes in meanwhile counts. Without ours nothing is shown, the coordinates neither. A call that isn't played shows none</td>
+</tr>
+<tr>
+<td>Kept</td>
+<td>Recent keeps the caller's last distance; Home shows the last call's own</td>
+</tr>
+<tr>
+<td>APRS</td>
+<td>With <code>CONFIG_APRS_RX</code> the caller goes into Stations heard by its callsign (<code>aprs_ysf_heard</code>, up to 7 characters), played or not, our own call coming back not (our callsign with our radio ID, or with none heard yet: another radio with our callsign is heard, and Recent and Home name it)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Home's talk line says what goes out: <code>DN</code>, <code>DN+GPS</code> or <code>VW</code>. The resolution is 0.01 minute (about 19 m).</p>
+<h2 id="6-the-radio-id-rid">6. The radio ID (RID)</h2>
+<h3 id="61-what-it-is-and-why-it-must-be-unique">6.1 What it is and why it must be unique</h3>
+<p>Every YSF radio sends a radio ID: five characters, each 0-9 or A-Z, in the header's destination and again in
+the DCH (4.2). Repeaters, room nodes and other radios keep it with the callsign, and whatever picks out one radio
+from another goes by it: lists of radios heard, a node's view of who is on it, a repeater's list of the radios it
+lets in. Two radios with the same radio ID look like one radio to all of them: their entries merge, one's calls are
+shown as the other's, and a list that admits one admits both.</p>
+<p><strong>Every radio running RadioFoundry therefore has a radio ID of its own, different from every other radio's</strong>, and
+nothing a user does can make two radios share one. That is the whole design of this section.</p>
+<h3 id="62-where-it-comes-from">6.2 Where it comes from</h3>
+<p>The radio ID is made from the <abbr class="gl" tabindex="0" title="Microcontroller: the processor that runs the firmware." data-more="../dev/glossary.html#t-mcu">MCU</abbr>'s factory-unique ID (<code>hal_chip_t.uid</code>, 96 bits: set when the chip is made and
+different for every chip) and from nothing else:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Made from the MCU's unique ID</td>
+<td>The one value that differs from radio to radio by construction</td>
+</tr>
+<tr>
+<td>Never stored in the codeplug</td>
+<td>A <abbr class="gl" tabindex="0" title="The radio&#x27;s programming: channels, zones, contacts, talkgroup lists, DMR ID." data-more="../dev/cps-and-codeplug.html">codeplug</abbr> is copied from radio to radio (a <abbr class="gl" tabindex="0" title="Customer programming software: the program that writes the codeplug. RadioFoundry uses qdmr." data-more="../user/04-programming.html">CPS</abbr> file, zone sharing, a club's file): a stored ID would be copied with it</td>
+</tr>
+<tr>
+<td>Never typed or set: no menu, no editor field, no debug link command</td>
+<td>A hand-set ID is copied from a radio to another sooner or later</td>
+</tr>
+<tr>
+<td>The same on every start, after every update and codeplug write</td>
+<td>It is a function of the chip alone</td>
+</tr>
+<tr>
+<td>Not carried by zone sharing</td>
+<td>Zone sharing never sends the radio's own IDs (<a href="zone-share.html">zone-share.md</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="63-how-it-is-made">6.3 How it is made</h3>
+<p><code>core/ysf/ysf_id.c</code>, <code>ysf_rid_from_uid</code>:</p>
+<ol>
+<li>h = <code>0x9E3779B9</code>.</li>
+<li>For each of the ID's three 32-bit words, lowest first, then the number 3: h = mix(h, word), where mix(h, w) is
+h ^= w; h x= <code>0x85EBCA6B</code>; h ^= h &gt;&gt; 13; h x= <code>0xC2B2AE35</code>; h ^= h &gt;&gt; 16 (32-bit arithmetic).</li>
+<li>h modulo 36^5 (60,466,176), written as five base-36 digits, the most significant first, with the digits 0-9 then
+A-Z.</li>
+</ol>
+<p>The mixing gives a full avalanche: chips whose IDs differ in one bit (neighbors on a wafer) get unrelated radio IDs,
+and every one of the 60,466,176 values is about as likely as any other (<code>ysfTest</code> checks both).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Radios that hear each other</th>
+<th>Chance that any two of them share a radio ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>1 in 60 million</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.0001 %</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0.008 %</td>
+</tr>
+<tr>
+<td>1,000</td>
+<td>0.8 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Five characters is all the field holds: the chance can't be made smaller without changing the format. It is the same
+for any maker's radios whose IDs are spread evenly over the field.</p>
+<h3 id="64-a-board-without-a-unique-id">6.4 A board without a unique ID</h3>
+<p>A board whose MCU gives no usable unique ID (none, or all zeros or all ones) falls back to a radio ID made the same
+way from its <abbr class="gl" tabindex="0" title="The number that identifies your radio on DMR. Amateur IDs come from RadioID.net." data-more="../user/22-glossary.html#t-dmr-id">DMR ID</abbr> and radio name (<code>ysf_rid_fallback</code>). That one is only as unique as those two, which a copied
+codeplug shares, so it is marked everywhere it shows: a <code>?</code> after it in Settings &gt; My radio, <code>ysf.rid_weak=1</code> on the
+<abbr class="gl" tabindex="0" title="RadioFoundry&#x27;s USB serial protocol for reading state and driving the radio from a computer." data-more="../dev/debug-link.html">debug link</abbr>, <code>RADIO_YSF_RID_WEAK</code> in the radio view. Which boards have a unique ID: their hardware pages.</p>
+<h3 id="65-where-it-shows">6.5 Where it shows</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Place</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Settings &gt; My radio &gt; YSF RID</td>
+<td>The radio ID; OK says it is made from the chip and can't be edited</td>
+</tr>
+<tr>
+<td>Settings &gt; About</td>
+<td><code>YSF RID:</code> and the radio ID</td>
+</tr>
+<tr>
+<td>Debug link</td>
+<td><code>ysf.rid</code>, <code>ysf.rid_weak</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Home and the last-heard list don't show it: it identifies the radio, not the call, and the owner rarely needs it. A
+caller's radio ID shows as <code>ysf.src_rid</code> on the debug link.</p>
+<h2 id="7-choices">7. Choices</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The engine shares NXDN's memory</td>
+<td>One air mode runs at a time; a block of its own cost 1.9 <abbr class="gl" tabindex="0" title="Kilobytes (1024 bytes)." data-more="../dev/glossary.html#t-kb">KB</abbr> of <abbr class="gl" tabindex="0" title="Random access memory: working memory that loses its content at power off." data-more="../dev/glossary.html#t-ram">RAM</abbr></td>
+</tr>
+<tr>
+<td>No transmit level, preamble or field-layout settings</td>
+<td>The values here are the measured ones; a setting would only let a radio drift from them</td>
+</tr>
+<tr>
+<td>Transmit and receive DG-ID set apart, each with its own quick tile (8 and 2)</td>
+<td>One value both ways kept a gateway's answer on 00 from playing; <abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receive</abbr> 00 still hears a group on its own DG-ID</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-scope-what-this-first-version-does-and-doesnt">8. Scope: what this first version does and doesn't</h2>
+<p>This is a first version: it covers the basic use a handheld such as the one in 4.2 gives, DN and VW voice direct and through
+repeaters with callsign, radio ID and DG-ID, and the room basics (9). Not supported yet:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Group Monitor (GM)</td>
+<td>Not written</td>
+</tr>
+<tr>
+<td>News, voice messages and pictures from a repeater or node</td>
+<td>Not written</td>
+</tr>
+<tr>
+<td>Sending V/D mode 1; data at full rate other than the room commands</td>
+<td>Not written. V/D mode 1 is received (3.6)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Planned next, once this is in the main line:</p>
+<ol>
+<li>Group Monitor.</li>
+<li>A repeater's or node's news: voice messages and pictures.</li>
+</ol>
+<h2 id="9-rooms-node-commands">9. Rooms (node commands)</h2>
+<p>A radio controls the room node it hears (a repeater, or a gateway linked to the network) with short data
+transmissions, and the node answers with one. The layout is what nodes accept and send; RadioFoundry's proof of
+concept was checked against a <abbr class="gl" tabindex="0" title="A small DMR modem that connects radios nearby to a DMR network over the internet." data-more="../user/14-hotspot.html">hotspot</abbr> gateway's node (status, connect and their replies). Not checked yet with this
+code: the radio's bring-up record lists the on-air checks.</p>
+<h3 id="91-the-transmission">9.1 The transmission</h3>
+<p>Data at full rate (FICH <abbr class="gl" tabindex="0" title="Data type: the field of a burst&#x27;s slot type that says what the burst carries (header, terminator, rate 1/2 block and so on)." data-more="../dev/glossary.html#t-dt">DT</abbr> 1), the same both ways: a header (FI 0) and FN 0 carry CSD1 and CSD2 as a DN header does
+(destination with the radio ID, source, downlink, uplink); FN 1 carries the remarks in its first channel (spaces, our
+radio ID last) and data bytes 0-19 in its second; each later FN carries 40 bytes, 20 in each channel, space padded.
+The two channels of a frame are coded as CSD1 and CSD2 (3.2). FT is the last FN, at most 7; then the terminator
+(FI 2). A reply longer than a block (FN 1 to 7: 260 bytes) goes on in further blocks, each counted by BN (two bits,
+wrapping), each block's FN 1 starting with a 0x00 before its 19 bytes (259 a block).</p>
+<p>A command is a transmission the radio core keys like a short PTT (about 500 ms: preamble, header, FN 0, FN 1,
+terminator) and the engine ends by itself; it is refused as PTT would be. On a board whose baseband carries the voice
+(<code>CAP_MODEM_VOICE</code>), the baseband's encoder runs for a command too and its frames are discarded: a soft modem that
+<abbr class="gl" tabindex="0" title="Transmit." data-more="../user/22-glossary.html#t-tx">transmits</abbr> through the baseband's record path gets its samples onto the air only while that path runs.</p>
+<h3 id="92-commands">9.2 Commands</h3>
+<p>A sequence byte (a commercial portable counts it; RadioFoundry sends 0x00), three bytes of command, 0x27 (the model
+byte of the radio the layout was recorded from; other radios send their own, <a href="ysf-app.html">ysf-app.md</a> 2), the
+parameters in <abbr class="gl" tabindex="0" title="The 7-bit character set of plain text." data-more="../dev/glossary.html#t-ascii">ASCII</abbr>, space padded as a commercial portable sends them (checked against an off-air recording), 0x03,
+then the byte sum of everything before the sum:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Bytes 1-3</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Status (DX)</td>
+<td><code>5D 71 5F</code></td>
+<td>10 spaces</td>
+</tr>
+<tr>
+<td>Connect</td>
+<td><code>5D 23 5F</code></td>
+<td>the room's 5 digits and 5 spaces</td>
+</tr>
+<tr>
+<td>Disconnect</td>
+<td><code>5D 2A 5F</code></td>
+<td>10 spaces</td>
+</tr>
+<tr>
+<td>Room list</td>
+<td><code>5D 66 5F</code></td>
+<td><code>01</code> and the first entry in 3 digits</td>
+</tr>
+<tr>
+<td>Search</td>
+<td><code>5D 66 5F</code></td>
+<td><code>11</code>, the first entry in 3 digits (3 spaces for the first page), and the text in 16 characters, upper case, space padded</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="93-replies">9.3 Replies</h3>
+<p>A node's reply has 0x26 where a command has 0x27. The end is the last 0x03 followed by the byte sum of everything
+before that sum (the sum may itself be 0x03, and frames are padded past it). A reply with a frame lost is dropped
+whole. Parsed as its bytes come (<code>core/ysf/ysf_wx.c</code>), with no buffer for a whole list; the first 80 bytes are kept
+for the status fields. A node may first send a short transmission without data (a header and a terminator), then its
+reply up to a few seconds later:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Reply</th>
+<th>Bytes 1-4</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Status, connect, disconnect</td>
+<td><code>5D 52 5F 26</code> (status), <code>5D 42 5F 26</code> (connect and disconnect): a commercial repeater's node</td>
+<td>[5..22] not read ([5..16] is the node's position, <a href="ysf-app.html">ysf-app.md</a> 5.2); from [23]: the node's ID (5), its callsign (10), its name (14), the link state, the room's ID (5), its name (16). The state is <code>12</code> with no room, <code>15</code> in a room on a commercial node, <code>13</code> on a hotspot gateway linked to a reflector, and <code>10</code> on a gateway when a connect failed (no such room; it is then out of any room): <code>13</code> and <code>15</code> count as in a room</td>
+</tr>
+<tr>
+<td>The same, shorter</td>
+<td><code>5D 51 5F 26</code>, <code>5D 41 5F 26</code></td>
+<td>the same fields from [5]</td>
+</tr>
+<tr>
+<td>Room list, search</td>
+<td><code>5D 46 5F 26</code></td>
+<td>[7..11] the node's ID, [12..21] its callsign, [22] <code>1</code> for a search's result, [23..24] rooms on the page, [25..27] in all (a search: the matches); from [29], 50 bytes a room: [1..5] its ID, [6..21] its name, [22..24] its users. A node may pad the page to 20 with blank entries: the page ends at the first entry without an ID, and at the count. Whether it is a search's result is taken from the command sent</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="94-on-the-radio">9.4 On the radio</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where</td>
+<td>Tools &gt; Rooms (key 0 there, while no zone offer waits), # on Home and quick settings tile 3 on a YSF channel (Tone's place: YSF has no tones), a key set to Rooms (<code>KEYFN_YSF_ROOMS</code>). Off a YSF channel: &quot;Rooms: on a YSF channel&quot;</td>
+</tr>
+<tr>
+<td>The page</td>
+<td>Refresh (asks for the status, as OK on the next three rows does), Node, Room, Room ID (the room the node is in, as it said), Connect (the room ID to go to: digits type it anywhere on the page, kept while the radio runs; OK connects), Disconnect, Rooms (the list, 20 a page), Search (text entry; its result pages like the list)</td>
+</tr>
+<tr>
+<td>Transmitting</td>
+<td>As PTT: in <abbr class="gl" tabindex="0" title="Listening on two channels, A and B, and talking on the selected one. With one receiver the radio alternates between them." data-more="../user/22-glossary.html#t-dual-watch">dual watch</abbr> on the selected channel, and a scan ends as PTT ends it</td>
+</tr>
+<tr>
+<td>Waiting</td>
+<td>Until the node answers what was asked: &quot;Waiting...&quot;; &quot;No answer&quot; after 8 s</td>
+</tr>
+<tr>
+<td>State</td>
+<td><code>radio_ysf_wx</code>: the last reply's fields, what was asked; <code>radio_ysf_wx_room</code>: the page of rooms. The provider's task writes them, the screens read them under a sequence count. A list shows once it is whole and its end checked: while one comes in over the list held, and after one that broke off, there is none. The list on the screen stays until another is asked for (another station's answer isn't taken); a page asked for and not answered leaves it, so Next page asks for the same page again</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>The reply's parser runs in the engine's memory (about 0.7 <abbr class="gl" tabindex="0" title="Kilobytes (1024 bytes)." data-more="../dev/glossary.html#t-kb">KB</abbr>); the published state and page of rooms in the radio core (about 0.6 KB)</td>
+</tr>
+</tbody>
+</table></div>
+
+		<nav class="prev-next"></nav>
+		<p class="muted small"><a href="https://github.com/radiofoundry/radiofoundry/blob/main/docs/spec/ysf.md">View the source of this page</a></p>
+	</article>
+	<aside class="doc-toc" aria-label="On this page">
+		<p class="eyebrow">On this page</p>
+		<ul><li class="l2"><a href="#1-on-air">1. On air</a></li><li class="l2"><a href="#2-the-frame">2. The frame</a></li><li class="l2"><a href="#3-channels">3. Channels</a></li><li class="l3"><a href="#31-fich">3.1 FICH</a></li><li class="l3"><a href="#32-data-channels-crc-code-interleaving">3.2 Data channels: CRC, code, interleaving</a></li><li class="l3"><a href="#33-whitening">3.3 Whitening</a></li><li class="l3"><a href="#34-voice-channel-vch">3.4 Voice channel (VCH)</a></li><li class="l3"><a href="#35-vw">3.5 VW</a></li><li class="l3"><a href="#36-vd-mode-1">3.6 V/D mode 1</a></li><li class="l2"><a href="#4-a-dn-or-vw-call">4. A DN or VW call</a></li><li class="l3"><a href="#41-the-transmission">4.1 The transmission</a></li><li class="l3"><a href="#42-the-fields-as-one-makers-handheld-sends-them">4.2 The fields as one maker&#x27;s handheld sends them</a></li><li class="l3"><a href="#43-receive">4.3 Receive</a></li><li class="l2"><a href="#5-the-radio-core">5. The radio core</a></li><li class="l3"><a href="#51-the-dg-id-squelch">5.1 The DG-ID squelch</a></li><li class="l3"><a href="#52-callsign">5.2 Callsign</a></li><li class="l3"><a href="#53-debug-link">5.3 Debug link</a></li><li class="l3"><a href="#54-receive-through-a-repeater">5.4 Receive through a repeater</a></li><li class="l3"><a href="#55-dn-and-vw">5.5 DN and VW</a></li><li class="l3"><a href="#56-positions-in-dn-calls">5.6 Positions in DN calls</a></li><li class="l2"><a href="#6-the-radio-id-rid">6. The radio ID (RID)</a></li><li class="l3"><a href="#61-what-it-is-and-why-it-must-be-unique">6.1 What it is and why it must be unique</a></li><li class="l3"><a href="#62-where-it-comes-from">6.2 Where it comes from</a></li><li class="l3"><a href="#63-how-it-is-made">6.3 How it is made</a></li><li class="l3"><a href="#64-a-board-without-a-unique-id">6.4 A board without a unique ID</a></li><li class="l3"><a href="#65-where-it-shows">6.5 Where it shows</a></li><li class="l2"><a href="#7-choices">7. Choices</a></li><li class="l2"><a href="#8-scope-what-this-first-version-does-and-doesnt">8. Scope: what this first version does and doesn&#x27;t</a></li><li class="l2"><a href="#9-rooms-node-commands">9. Rooms (node commands)</a></li><li class="l3"><a href="#91-the-transmission">9.1 The transmission</a></li><li class="l3"><a href="#92-commands">9.2 Commands</a></li><li class="l3"><a href="#93-replies">9.3 Replies</a></li><li class="l3"><a href="#94-on-the-radio">9.4 On the radio</a></li></ul>
+	</aside>
+</div>
+
+</main>
+<footer class="site-footer">
+	<div class="wrap footer-help">
+		<a class="help-card" href="https://discord.gg/V5qZWtJwXk" target="_blank" rel="noopener">
+			<span class="icon icon-discord help-card-icon" aria-hidden="true"></span>
+			<span><strong>Join the RadioFoundry Discord</strong><span class="small muted">Live chat, help with your radio and release news.</span></span>
+		</a>
+		<a class="help-card" href="https://www.facebook.com/groups/radiofoundry/" target="_blank" rel="noopener">
+			<span class="icon icon-facebook help-card-icon" aria-hidden="true"></span>
+			<span><strong>Join the RadioFoundry community</strong><span class="small muted">Questions, help with your radio and news, on Facebook.</span></span>
+		</a>
+		<a class="help-card" href="https://github.com/radiofoundry/radiofoundry/issues/new/choose" target="_blank" rel="noopener">
+			<span class="icon icon-github help-card-icon" aria-hidden="true"></span>
+			<span><strong>Found a bug? Want your radio supported?</strong><span class="small muted">Open an issue on GitHub.</span></span>
+		</a>
+	</div>
+	
+	<div class="wrap footer-row">
+		<p>RadioFoundry is MIT licensed · <a href="https://github.com/radiofoundry/radiofoundry">Source Code</a> · <a href="https://discord.gg/V5qZWtJwXk" target="_blank" rel="noopener">Discord</a> · <a href="https://www.facebook.com/groups/radiofoundry/" target="_blank" rel="noopener">Community</a> · <a href="../../docs/index.html">Docs</a></p>
+		<p class="build-stamp"><a href="https://github.com/radiofoundry/radiofoundry/commits/main">Changelog</a> · <a href="https://github.com/radiofoundry/radiofoundry/commit/">unknown</a> · <time datetime="2026-12-20T00:21Z">2026-12-20 00:21 UTC</time></p>
+	</div>
+</footer>
+<script type="module" src="../../static/js/site.js?v=8084c27feb"></script>
+
+</body>
+</html>

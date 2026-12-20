@@ -1,0 +1,533 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GD32F30x flash stub · RadioFoundry</title>
+<meta name="description" content="Open-source multi-mode firmware for digital radios.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RadioFoundry">
+<meta property="og:title" content="GD32F30x flash stub · RadioFoundry">
+<meta property="og:description" content="Open-source multi-mode firmware for digital radios.">
+<meta property="og:url" content="https://radiofoundry.org/docs/spec/stub-gd32f30x.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://radiofoundry.org/static/img/social.png?v=8084c27feb">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="The radios RadioFoundry runs on, each showing a different screen.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py unknown">
+<link rel="alternate" hreflang="en" href="https://radiofoundry.org/docs/spec/stub-gd32f30x.html">
+<link rel="alternate" hreflang="es" href="https://radiofoundry.org/es/docs/spec/stub-gd32f30x.html">
+<link rel="alternate" hreflang="it" href="https://radiofoundry.org/it/docs/spec/stub-gd32f30x.html">
+<link rel="alternate" hreflang="zh" href="https://radiofoundry.org/zh/docs/spec/stub-gd32f30x.html">
+<link rel="alternate" hreflang="x-default" href="https://radiofoundry.org/docs/spec/stub-gd32f30x.html">
+<link rel="icon" href="../../static/img/icon.svg?v=8084c27feb" type="image/svg+xml">
+<link rel="icon" href="../../static/img/icon-32.png?v=8084c27feb" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../static/img/apple-touch-icon.png?v=8084c27feb">
+<link rel="stylesheet" href="../../static/css/tokens.css?v=8084c27feb">
+<link rel="stylesheet" href="../../static/css/site.css?v=8084c27feb">
+<script>try{var t=localStorage.getItem("rfoundry-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="page-doc" data-root="../../" data-home="../../" data-gl-more="More"><div style="background:#b45309;color:#fff;padding:8px 12px;text-align:center;font:14px/1.4 sans-serif">Test build of the P25 AES branch (feat/p25-aes), not the official RadioFoundry site. Use the Codeplug Editor with firmware built from the same branch.</div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+	<div class="wrap header-row">
+		<a class="brand" href="../../index.html">
+			<img src="../../static/img/icon.svg?v=8084c27feb" alt="" width="28" height="28">
+			<span>Radio<b>Foundry</b></span>
+		</a>
+		<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+		<nav id="site-nav" class="site-nav" aria-label="Main"><a href="../../radios/index.html">Radios</a><a href="../../features/index.html">Features</a><a href="../../flash/index.html">Install</a><a href="../../codeplug/index.html">Codeplug</a><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../screenshots/index.html">Screenshots</a><a href="../../tools/index.html">Tools</a><a href="../../support/index.html">Support</a></nav>
+		<div class="header-tools">
+			<details class="lang-switch"><summary aria-label="Language" title="Language">EN</summary><nav aria-label="Language"><a href="../../docs/spec/stub-gd32f30x.html" aria-current="true" lang="en" hreflang="en" data-hint="This site is also in English." data-go="View in English" data-no="No, thanks">English</a><a href="../../es/docs/spec/stub-gd32f30x.html" lang="es" hreflang="es" data-hint="Este sitio también está en español." data-go="Ver en español" data-no="No, gracias">Español</a><a href="../../it/docs/spec/stub-gd32f30x.html" lang="it" hreflang="it" data-hint="Questo sito è disponibile anche in italiano." data-go="Leggi in italiano" data-no="No, grazie">Italiano</a><a href="../../zh/docs/spec/stub-gd32f30x.html" lang="zh" hreflang="zh" data-hint="本站也提供简体中文版。" data-go="查看简体中文版" data-no="不用了，谢谢">简体中文</a></nav></details>
+			<button class="theme-toggle" type="button" aria-label="Switch light and dark" title="Switch light and dark">◐</button>
+		</div>
+	</div>
+</header>
+<main id="main">
+<div class="wrap doc-layout">
+	<aside class="doc-side" aria-label="Specifications">
+		<p class="eyebrow"><a href="../../docs/index.html">Documentation</a> / Specifications</p>
+		<ul><li><a href="index.html">Specifications</a></li><li><a href="air-interface.html">Air interface</a></li><li><a href="airband-and-broadcast.html">Air band AM receive and broadcast FM receive</a></li><li><a href="aprs.html">APRS</a></li><li><a href="capabilities.html">Capabilities</a></li><li><a href="channel-modes.html">Channel modes</a></li><li><a href="codec-dm1701.html">DM-1701: hosting the AMBE+2 codec</a></li><li><a href="codec-dm1801pro.html">DM-1801 Pro: the AMBE+2 codec and how it is called</a></li><li><a href="codec-dm32.html">DM-32UV: hosting the AMBE+2 codec</a></li><li><a href="codec-md380.html">MD-380: hosting the AMBE+2 codec</a></li><li><a href="codec-md9600.html">MD-9600: hosting the AMBE+2 codec</a></li><li><a href="codec-mduv380.html">MD-UV380 / MD-UV390: hosting the AMBE+2 codec</a></li><li><a href="codec-placement.html">Codec placement: moving the stock codec to where RadioFoundry wants it</a></li><li><a href="codeplug-native.html">Native codeplug (draft)</a></li><li><a href="codeplug-port.html">Codeplug port: vendor codeplug to RadioFoundry</a></li><li><a href="codeplug-settings.html">Codeplug settings area</a></li><li><a href="codeplug-stock-anytone.html">Stock AnyTone codeplugs</a></li><li><a href="codeplug-stock-tyt.html">Stock TYT-family codeplugs</a></li><li><a href="cps-fast.html">Fast codeplug protocol</a></li><li><a href="cps-protocol.html">CPS protocol</a></li><li><a href="crash-log.html">Crash log</a></li><li><a href="debuglink.html">USB debug link</a></li><li><a href="display-st7789.html">ST7789-class panel on the i8080 bus</a></li><li><a href="dm32-migration.html">DM-32UV flashing and migration from the vendor firmware</a></li><li><a href="dm32-stock-codeplug.html">DM-32UV stock codeplug</a></li><li><a href="dm32-stock-cps.html">DM-32UV vendor programming protocol (interop facts)</a></li><li><a href="dmr-data.html">DMR data services</a></li><li><a href="dmr-emergency.html">DMR emergency</a></li><li><a href="dmr-modem.html">DMR modem behavior and the `dmr_modem` HAL contract</a></li><li><a href="dmr-roaming.html">DMR repeater roaming</a></li><li><a href="dmr-trunking-codeplug.html">DMR Tier III in the codeplug</a></li><li><a href="dmr-trunking.html">DMR Tier III trunking (mobile station)</a></li><li><a href="dmr-voice.html">DMR voice calls</a></li><li><a href="gotchas.html">Gotchas: DMR modem and radio bring-up</a></li><li><a href="ham-trunking.html">Recommended ham trunked systems</a></li><li><a href="hardware-anytone.html">Anytone AT-D868UV / AT-D878UV / AT-D578UV hardware</a></li><li><a href="hardware-db25d.html">Radioddity DB25-D PRO hardware</a></li><li><a href="hardware-dm1701.html">Baofeng DM-1701 hardware (and its STM32 siblings)</a></li><li><a href="hardware-dm1801pro.html">Baofeng DM-1801 Pro hardware</a></li><li><a href="hardware-dm32.html">Baofeng DM-32UV hardware</a></li><li><a href="hardware-dm36.html">Baofeng DM-36 hardware</a></li><li><a href="hardware-md380.html">TYT MD-380 hardware (MD-390, Retevis RT3, and the &quot;G&quot; GPS models)</a></li><li><a href="hardware-md9600.html">TYT MD-9600 / Retevis RT90 hardware (mobile)</a></li><li><a href="hardware-mduv380.html">TYT MD-UV380 hardware (MD-UV390, Retevis RT3S, MD-UV390 Plus 10 W)</a></li><li><a href="hardware-rt10.html">Retevis RT10 hardware</a></li><li><a href="hardware-uv5r-chirp-image.html">CHIRP image of the Baofeng UV-5R</a></li><li><a href="hrc6000-registers.html">HR_C6000 register reference</a></li><li><a href="iddb-compact.html">Compact DMR ID database (format C)</a></li><li><a href="mbe-2400.html">The 2400 bit/s MBE codec</a></li><li><a href="mbe.html">The MBE voice core</a></li><li><a href="md380-migration.html">MD-380 migration from stock firmware</a></li><li><a href="mdns.html">mDNS and DNS-SD on the USB network link</a></li><li><a href="mmdvm-protocol.html">The MMDVM modem protocol, as a DMR-only radio must speak it</a></li><li><a href="modem-hrc6000.html">HR_C6000 as a DMR modem</a></li><li><a href="modem-hrc7000.html">HR_C7000 as a DMR modem</a></li><li><a href="modem-sct.html">SCT DMR basebands</a></li><li><a href="nand-blocks.html">Block-mapped NAND for the ID database</a></li><li><a href="nand-sectors.html">NOR-like sectors over NAND</a></li><li><a href="nxdn-codeplug.html">NXDN in the codeplug</a></li><li><a href="nxdn.html">NXDN</a></li><li><a href="open-firmware-cps.html">Open-firmware CPS interoperability</a></li><li><a href="p25-aes.html">P25 AES-256</a></li><li><a href="p25-codeplug.html">P25 in the codeplug</a></li><li><a href="p25-phase2.html">P25 Phase 2 receive</a></li><li><a href="p25-trunking.html">P25 trunking</a></li><li><a href="p25.html">P25</a></li><li><a href="pa-keyup.html">DMR PA key-up</a></li><li><a href="platform-hrc7000.html">HR_C7000 platform</a></li><li><a href="position.html">Position</a></li><li><a href="ppp.html">PPP on the serial host link</a></li><li><a href="qdmr-yaml.html">qdmr YAML codeplug</a></li><li><a href="radio-features.html">Everyday radio features</a></li><li><a href="radios.html">Radios: hardware survey and port plan</a></li><li><a href="rf-fd6818.html">FD6818 RF transceiver</a></li><li><a href="rf-wx4818n.html">WX4818N-class RF transceiver</a></li><li><a href="rx2-link.html">The second receiver&#x27;s link</a></li><li><a href="satellite.html">Satellite Tracking</a></li><li><a href="settings-store.html">Settings store and safe flash writes</a></li><li><a href="sfr.html">Single frequency repeater (SFR)</a></li><li><a href="snmp.html">SNMP agent</a></li><li><a href="spi-nand-lut.html">The factory block map over an SPI NAND</a></li><li><a href="split-duplex.html">Split duplex repeater (two radios as one duplex MMDVM modem)</a></li><li><a href="stub-at32f43x.html">AT32F43x flash stub</a></li><li><a href="stub-entry.html">Stub entry</a></li><li><a href="stub-gd32f30x.html" aria-current="page">GD32F30x flash stub</a></li><li><a href="stub-stm32f4.html">STM32F4 flash stub</a></li><li><a href="support-info.html">Support info</a></li><li><a href="tcp-services.html">TCP services on the USB network link</a></li><li><a href="temperature.html">Temperature sensors and the fan</a></li><li><a href="tftp.html">TFTP codeplug access on the USB network link</a></li><li><a href="ui.html">The user interface</a></li><li><a href="usb-audio.html">Analog and DMR voice over USB: feasibility and design</a></li><li><a href="usb-network.html">USB network personality and the IP gateway</a></li><li><a href="watchdog.html">Hardware watchdog</a></li><li><a href="ysf-air.html">YSF on the air</a></li><li><a href="ysf-app.html">YSF applications: voice codecs, positions, messages, rooms</a></li><li><a href="ysf-codeplug.html">YSF in the codeplug</a></li><li><a href="ysf.html">YSF (C4FM)</a></li><li><a href="zone-share.html">Zone sharing over DMR data</a></li></ul>
+	</aside>
+	<article class="prose doc-body">
+		
+		<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 The RadioFoundry Authors -->
+<h1 id="gd32f30x-flash-stub">GD32F30x flash stub</h1>
+<p>A small <abbr class="gl" tabindex="0" title="Random access memory: working memory that loses its content at power off." data-more="../dev/glossary.html#t-ram">RAM</abbr> monitor that installs, checks and backs up the internal flash of the GD32F30x radios behind a vendor
+bootloader, one image for all of them. It is the GD32F30x counterpart of the <abbr class="gl" tabindex="0" title="STMicroelectronics&#x27; family of ARM microcontrollers. The radios that use it are in the radio survey." data-more="../dev/glossary.html#t-stm32">STM32F4</abbr> <abbr class="gl" tabindex="0" title="A small program that runs on the radio in place of the firmware so the computer can read or write flash without the stock bootloader." data-more="../dev/glossary.html#t-stub">stub</abbr>
+(<a href="stub-stm32f4.html">stub-stm32f4.md</a>) and speaks the same protocol through the same engine (<code>stub/common/stubeng.c</code>). A
+running RadioFoundry loads it through the <abbr class="gl" tabindex="0" title="RadioFoundry&#x27;s USB serial protocol for reading state and driving the radio from a computer." data-more="../dev/debug-link.html">debug link</abbr> (<a href="debuglink.html">debuglink.md</a> 3.18) and jumps to it with no power
+cycle. Which radios are on this platform: <a href="../feature-matrix.html">feature-matrix.md</a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RadioFoundry side: staging in the frame buffer, quiesce, copy, jump</td>
+<td><code>core/stubentry/stub_entry.c</code>, <code>platform/gd32f30x/stub_entry.c</code>, <code>hal_system_t.enter_stub_staged / stub_run_addr / stub_image_ok</code></td>
+</tr>
+<tr>
+<td>The stub</td>
+<td><code>stub/gd32f30x/</code> (<code>make -C stub/gd32f30x</code> writes <code>build/stub-gd32f30x/gd32stub.bin</code>)</td>
+</tr>
+<tr>
+<td>The target's facts and the board record check (portable)</td>
+<td><code>stub/gd32f30x/gd32stub.h</code>, <code>gd32stub_board.c</code>, <code>gd32stub_header.h</code></td>
+</tr>
+<tr>
+<td>Host test</td>
+<td><code>tests/host/gd32stubTest.c</code>: the sector map, the record, the image header, the engine's rules at a bootloader end that is not on an STM32F4 sector</td>
+</tr>
+<tr>
+<td>Host tool</td>
+<td><code>stub/f4stub.py</code> (through <code>stub/stubtool.py</code>) and the web flasher's <code>f4stub.js</code>, shared with the STM32F4 stub; each embeds or serves this image (section 8)</td>
+</tr>
+<tr>
+<td>Host tool test</td>
+<td><code>tests/host/gd32stubSim.c</code> with <code>f4stub_wire_check.py --gd32</code>: the host tool against the real engine; <code>f4stub.py --self-test</code>; <code>site/tests/f4stub.test.mjs</code></td>
+</tr>
+<tr>
+<td>Switch</td>
+<td><code>CONFIG_STUB_ENTRY</code>, on by default (<code>config/features.mk</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Status (2026-10-31): built and host tested, host tools included. Nothing has run on a radio.</p>
+<h2 id="1-differences-from-the-stm32f4-stub">1. Differences from the STM32F4 stub</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><abbr class="gl" tabindex="0" title="STMicroelectronics&#x27; family of ARM microcontrollers. The radios that use it are in the radio survey." data-more="../dev/glossary.html#t-stm32">STM32F4</abbr> <abbr class="gl" tabindex="0" title="A small program that runs on the radio in place of the firmware so the computer can read or write flash without the stock bootloader." data-more="../dev/glossary.html#t-stub">stub</abbr></th>
+<th>GD32F30x stub</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name in HELLO, magic</td>
+<td><code>F4STUB</code>, its own</td>
+<td><code>GDSTUB</code>, <code>0x47445342</code> ('GDSB')</td>
+</tr>
+<tr>
+<td>Sectors the engine sees</td>
+<td>the chip's sectors (16 to 128 <abbr class="gl" tabindex="0" title="Kilobytes (1024 bytes)." data-more="../dev/glossary.html#t-kb">KB</abbr>)</td>
+<td>4 KB logical sectors over the whole flash, up to 3 MB (section 2)</td>
+</tr>
+<tr>
+<td>Program unit</td>
+<td>4 or 8 bytes (the engine's rule)</td>
+<td>32-bit words, the FMC's unit</td>
+</tr>
+<tr>
+<td>SPI flash, security registers</td>
+<td>yes, from the board record</td>
+<td>none: the record holds only the bootloader's end (section 5)</td>
+</tr>
+<tr>
+<td>Watchdog fed</td>
+<td>IWDG</td>
+<td>FWDGT (section 3.3)</td>
+</tr>
+<tr>
+<td>USB core</td>
+<td><abbr class="gl" tabindex="0" title="USB On-The-Go: the controller can act as the host or the device." data-more="../dev/glossary.html#t-otg">OTG_FS</abbr></td>
+<td>USBD, the full-speed device core with its own packet memory (section 4)</td>
+</tr>
+<tr>
+<td>Staging on the RadioFoundry side</td>
+<td>a static 8 KB buffer</td>
+<td>the display's frame buffer (section 3.1)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-flash-map">2. Flash map</h2>
+<p>The GD32F30x FMC has two banks. Bank 0 is the first 512 <abbr class="gl" tabindex="0" title="Kilobytes (1024 bytes)." data-more="../dev/glossary.html#t-kb">KB</abbr> with 2 KB pages; bank 1 follows on larger parts with 4 KB
+pages (GD32F30x user manual, FMC). Each bank has its own key, status, control and address registers.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Engine's view</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sector size</td>
+<td>4 KB everywhere: two 2 KB pages in bank 0, one page in bank 1</td>
+</tr>
+<tr>
+<td>Sectors</td>
+<td>the part's flash (the flash size register), up to the family's largest, 3 MB: at most 768</td>
+</tr>
+<tr>
+<td>Above sector 255</td>
+<td>ERASE carries the sector in two bytes (<code>stub-stm32f4.md</code> 4). A <abbr class="gl" tabindex="0" title="A small program that runs on the radio in place of the firmware so the computer can read or write flash without the stock bootloader." data-more="../dev/glossary.html#t-stub">stub</abbr> before this reported at most 1 MB, so a host never asks it for more. Data sits up there on some radios (a 3 MB part keeps a block at 0x082F5800)</td>
+</tr>
+<tr>
+<td>Sector 0</td>
+<td>never writable: no record may name it as the application base (<code>GD32_MIN_APP_BASE</code>)</td>
+</tr>
+<tr>
+<td>Bootloader</td>
+<td>below the record's application base, never erased or programmed (engine rule)</td>
+</tr>
+<tr>
+<td>Option bytes</td>
+<td>never touched: the stub has no code that unlocks or writes them</td>
+</tr>
+</tbody>
+</table></div>
+<p>A bootloader whose end is on a 2 KB page but not on a 4 KB boundary cannot be described; the record check refuses it.
+Program writes split at the bank boundary, so one request may span both banks.</p>
+<h2 id="3-entry">3. Entry</h2>
+<p>The <abbr class="gl" tabindex="0" title="STMicroelectronics&#x27; family of ARM microcontrollers. The radios that use it are in the radio survey." data-more="../dev/glossary.html#t-stm32">STM32F4</abbr> entry sequence (<a href="stub-stm32f4.html">stub-stm32f4.md</a> 3) with three changes.</p>
+<h3 id="31-staging-in-the-frame-buffer">3.1 Staging in the frame buffer</h3>
+<p>These radios have no 8 <abbr class="gl" tabindex="0" title="Kilobytes (1024 bytes)." data-more="../dev/glossary.html#t-kb">KB</abbr> of <abbr class="gl" tabindex="0" title="Random access memory: working memory that loses its content at power off." data-more="../dev/glossary.html#t-ram">RAM</abbr> to spare. A platform that sets <code>hal_system_t.enter_stub_staged</code> (and leaves
+<code>stub_region</code> and <code>enter_stub</code> NULL) has the core stage the image in the display's frame buffer instead:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Each STUB request</td>
+<td><code>gfx_hold</code> for 5 s from now. The first one waits up to 200 ms for the UI task to finish a frame, then draws the banner. The panel keeps showing it from its own memory while the image overwrites the buffer</td>
+</tr>
+<tr>
+<td>Load</td>
+<td>into the frame buffer (<code>GFX_FB_BYTES</code>, at least the 8 KB image); no display, no <abbr class="gl" tabindex="0" title="A small program that runs on the radio in place of the firmware so the computer can read or write flash without the stock bootloader." data-more="../dev/glossary.html#t-stub">stub</abbr></td>
+</tr>
+<tr>
+<td>ENTER</td>
+<td>the image's <abbr class="gl" tabindex="0" title="Cyclic redundancy check: a checksum that detects damaged data." data-more="../dev/glossary.html#t-crc">CRC</abbr> and header are checked; the core calls <code>enter_stub_staged(image, length, entry)</code></td>
+</tr>
+<tr>
+<td>Host stops part way</td>
+<td>the hold runs out and the UI draws again. The image is then damaged and ENTER's CRC check refuses it</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-copy-and-jump">3.2 Copy and jump</h3>
+<p><code>platform/gd32f30x/stub_entry.c</code>:</p>
+<ol>
+<li>Check the image fits 8 KB, the entry lies in it, the source lies above the run address (a forward word copy is then
+safe) and the calling task's stack lies above the copy.</li>
+<li>Check the image header (3.4).</li>
+<li><code>board_rf_safe()</code>, then stretch the watchdog (3.3).</li>
+<li>Mask interrupts, stop SysTick, disable and clear every NVIC source, stop every <abbr class="gl" tabindex="0" title="Direct memory access: moving data between memory and a peripheral without the processor." data-more="../dev/glossary.html#t-dma">DMA</abbr> channel.</li>
+<li>Copy the image to 0x20000000, its link address. RadioFoundry's <code>.data</code> and <code>.bss</code> are gone from here on; code runs
+from flash and the stack is above the copy.</li>
+<li>CONTROL = 0 (main stack, no FPU context), then jump with the entry registers:</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Register</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>r0</td>
+<td>flags: bit 0 = the USB core is RadioFoundry's configured CDC-ACM device (adopt it)</td>
+</tr>
+<tr>
+<td>r1</td>
+<td>the core clock in Hz (the stub times by the cycle counter, so it needs no crystal fact)</td>
+</tr>
+<tr>
+<td>r2</td>
+<td>where RESET writes the soft-restart mark (RadioFoundry's restart-cause word in the kept RAM, <a href="crash-log.html">crash-log.md</a> 1.3), 0 for none</td>
+</tr>
+</tbody>
+</table></div>
+<p>The stub uses at most 32 KB of RAM from 0x20000000 and accepts a mark address only above its own stack, so the kept
+RAM at the top of <abbr class="gl" tabindex="0" title="Static RAM: the processor&#x27;s fast working memory." data-more="../dev/glossary.html#t-sram">SRAM</abbr> survives.</p>
+<h3 id="33-the-watchdog">3.3 The watchdog</h3>
+<p>The FWDGT cannot be stopped once started. Before the copy RadioFoundry sets its slowest prescaler and longest reload
+(about 26 s) so the copy and the jump can't trip it. The stub feeds it first thing and then in every loop that takes
+time (each read of its millisecond clock). A reset the stub asks for writes the soft mark first, so RadioFoundry reports
+it as a requested restart, not a watchdog reset.</p>
+<h3 id="34-image-header">3.4 Image header</h3>
+<p>16 bytes at offset 0x10, little endian: magic <code>0x48534447</code> (&quot;GDSH&quot;), layout 1, size 16, version, flags (bit 0: feeds
+the FWDGT). Unlike the STM32F4 rule the header is required whether or not the watchdog runs: the image is copied to a
+fixed address, and only an image built for it and this chip may go there. The STM32F4 stub's image is refused.</p>
+<h2 id="4-usb-in-the-stub">4. USB in the stub</h2>
+<p>The <abbr class="gl" tabindex="0" title="A small program that runs on the radio in place of the firmware so the computer can read or write flash without the stock bootloader." data-more="../dev/glossary.html#t-stub">stub</abbr> polls the USBD core; it never enables an interrupt. Its descriptors are the <abbr class="gl" tabindex="0" title="STMicroelectronics&#x27; family of ARM microcontrollers. The radios that use it are in the radio survey." data-more="../dev/glossary.html#t-stm32">STM32F4</abbr> stub's (CDC-ACM, bulk
+0x01 / 0x81, 64 bytes, notification 0x82) with RadioFoundry's serial number (the UID as hex), so the host keeps its port
+name.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Start</th>
+<th>When</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adopt</td>
+<td>r0 bit 0 set and the endpoint registers hold the expected bulk pair and interrupt endpoint, single buffered</td>
+<td>keeps the device address and the configuration; takes the buffer addresses from the BTABLE. HELLO reports it (flag 0x01)</td>
+</tr>
+<tr>
+<td>Cold</td>
+<td>anything else (USB off, network mode, an unexpected layout)</td>
+<td>USBD clock off, D+ driven low 100 ms to make the host see a detach, clock on, core reset, enumerate again</td>
+</tr>
+</tbody>
+</table></div>
+<p>The D+ pull-up is left as RadioFoundry had it: the stub drives no board pin, so it needs no board fact.</p>
+<h2 id="5-protocol-and-the-board-record">5. Protocol and the board record</h2>
+<p>The protocol is the shared engine's (<a href="stub-stm32f4.html">stub-stm32f4.md</a> 5 and 13): HELLO, PEEK, <abbr class="gl" tabindex="0" title="Cyclic redundancy check: a checksum that detects damaged data." data-more="../dev/glossary.html#t-crc">CRC</abbr>, READ, ERASE,
+PROGRAM, CONFIG, RESET, with the interlock on the commit sector (the application's first sector is erased first and its
+first word programmed last).</p>
+<p>The engine is built without its <abbr class="gl" tabindex="0" title="Serial peripheral interface: the 4-wire bus the processor uses to talk to chips such as the modem." data-more="../dev/glossary.html#t-spi">SPI</abbr> <abbr class="gl" tabindex="0" title="The flash chip type that holds code and can run it in place." data-more="../dev/glossary.html#t-nor">NOR</abbr> commands (<code>STUBENG_NO_NOR</code>): XERASE and XPROGRAM answer BADOP, and SREAD and
+SWRITE answer BADARG, as on a target with no SPI flash. That room goes to LZ4 on READ (<code>STUBENG_LZ4</code>, the firmware's
+encoder in <code>core/cps/cps_lz4.c</code>): when the request's compress byte is 1, a block that isn't blank goes out as method 1
+when its LZ4 block is shorter than 4096 bytes, else raw. A <abbr class="gl" tabindex="0" title="The flash chip type that holds large data, such as the codeplug and contacts, in some radios." data-more="../dev/glossary.html#t-nand">NAND</abbr> block that is mostly 0xFF with a few bytes set takes a
+few dozen bytes on the wire. Some hosts handle long runs of 0xFF badly: Chrome's Web Serial on macOS loses the end of
+such a frame.</p>
+<p>The CONFIG record is big endian: layout 1 is 8 bytes, layout 2 adds 8 for an SPI NAND:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Size</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>board id, nonzero (echoed by HELLO)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>layout, 1 or 2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>reserved, 0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4</td>
+<td>application base: the first writable address, the bootloader's end, on a 4 <abbr class="gl" tabindex="0" title="Kilobytes (1024 bytes)." data-more="../dev/glossary.html#t-kb">KB</abbr> sector, above sector 0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>4</td>
+<td>layout 2: the NAND's chip select, clock, data out (IO0) and data in (IO1), each port &lt;&lt; 4 | pin (port 0 = A, at most E), all different</td>
+</tr>
+<tr>
+<td>12</td>
+<td>1</td>
+<td>layout 2: flags, bit 0 dual SPI reads</td>
+</tr>
+<tr>
+<td>13</td>
+<td>1</td>
+<td>layout 2: reserved, 0</td>
+</tr>
+<tr>
+<td>14</td>
+<td>2</td>
+<td>layout 2: the NAND's size in MB, main areas, 1 to 2048</td>
+</tr>
+</tbody>
+</table></div>
+<p>With layout 2 the <abbr class="gl" tabindex="0" title="A small program that runs on the radio in place of the firmware so the computer can read or write flash without the stock bootloader." data-more="../dev/glossary.html#t-stub">stub</abbr> bit-bangs the NAND (<code>stub/common/stubnand.c</code>, shared with the AT32F43x stub; the pins in
+<code>stub/gd32f30x/gd32stub_nand.c</code>) and serves its main areas as the external memory (the
+memory byte 1 of SUMS and READ; HELLO reports its size and its ID, maker and device, which the host sizes the chip by): page reads to the chip's cache, then the cache read, in dual
+SPI with IO0 turned input when the flag says so. A page whose <abbr class="gl" tabindex="0" title="Error correcting code: a code that repairs damaged bits, such as the one a NAND flash needs." data-more="../dev/glossary.html#t-ecc">ECC</abbr> fails is passed on as read. The external memory is
+read only here: XERASE and XPROGRAM answer BADOP. HELLO reports the maker and the first device ID byte as the external
+memory's ID. A NAND that doesn't answer its ID leaves the external memory absent and the rest of the record applied. The pins and size come from the board's <code>[flash.stub] spi_nand</code> and its <code>pins.h</code>
+(<code>PIN_NAND_CS</code>, <code>PIN_NAND_CLK</code>, <code>PIN_NAND_MOSI</code>, <code>PIN_NAND_MISO</code>); <code>stubtool.py --nand FILE</code> reads it.</p>
+<p>PEEK reads the chip's device information (flash size, UID), the option bytes and <abbr class="gl" tabindex="0" title="Static RAM: the processor&#x27;s fast working memory." data-more="../dev/glossary.html#t-sram">SRAM</abbr>.</p>
+<h2 id="6-safety-rules">6. Safety rules</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Below the application base</td>
+<td>never erased or programmed (engine)</td>
+</tr>
+<tr>
+<td>Sector 0</td>
+<td>never writable (record check)</td>
+</tr>
+<tr>
+<td>Option bytes</td>
+<td>never written (no code for it)</td>
+</tr>
+<tr>
+<td>Vendor areas above the application base</td>
+<td>the host's protect list (<code>[[flash.protect]]</code>, <code>tools/rfoundry</code>), as for the other <abbr class="gl" tabindex="0" title="A small program that runs on the radio in place of the firmware so the computer can read or write flash without the stock bootloader." data-more="../dev/glossary.html#t-stub">stubs</abbr></td>
+</tr>
+<tr>
+<td>Kept RAM</td>
+<td>above the stub's 32 <abbr class="gl" tabindex="0" title="Kilobytes (1024 bytes)." data-more="../dev/glossary.html#t-kb">KB</abbr>; the mark address is checked</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-size">7. Size</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Image (at most 8,192)</td>
+<td>about 7,200</td>
+</tr>
+<tr>
+<td>RAM at run time (image, <code>.bss</code>, 4 KB stack)</td>
+<td>about 22 <abbr class="gl" tabindex="0" title="Kilobytes (1024 bytes)." data-more="../dev/glossary.html#t-kb">KB</abbr> of the 32 KB it may use</td>
+</tr>
+<tr>
+<td>RadioFoundry side (<code>CONFIG_STUB_ENTRY</code>)</td>
+<td>about 1.5 KB of flash and 64 bytes of <abbr class="gl" tabindex="0" title="Random access memory: working memory that loses its content at power off." data-more="../dev/glossary.html#t-ram">RAM</abbr> (the loader's state; the frame buffer is borrowed)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-host-tools">8. Host tools</h2>
+<p><code>stub/f4stub.py</code> drives every target of the engine (the AT32F43x <abbr class="gl" tabindex="0" title="A small program that runs on the radio in place of the firmware so the computer can read or write flash without the stock bootloader." data-more="../dev/glossary.html#t-stub">stub</abbr>, <a href="stub-at32f43x.html">stub-at32f43x.md</a>, is
+another). The target is a property of the chip, never of a radio:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Says which target by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An image</td>
+<td>its header's magic (section 3.4)</td>
+</tr>
+<tr>
+<td>A running stub</td>
+<td>HELLO's name, <code>GDSTUB</code></td>
+</tr>
+<tr>
+<td>A board</td>
+<td>its platform's stub (<code>platform.toml</code> <code>stubs</code>, <code>board_stub</code> with <code>tool = &quot;f4stub&quot;</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A board on this platform gets a profile from its <code>board.toml</code> <code>[flash.stub]</code> (the record's board id) and its linker
+script (the application base, the record's last field). The tool refuses an image, a running stub or a board of the
+other target before it sends anything that writes.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What the tool does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hand-over</td>
+<td>sends the image <code>f4stub.py</code> embeds (<code>make -C stub/gd32f30x check</code> fails while it differs from a fresh build), enters it at its run address (section 3.2), checks the stack top its entry code loads</td>
+</tr>
+<tr>
+<td>Configure</td>
+<td>sends the 8-byte record (section 5) and checks the echo in the next HELLO</td>
+</tr>
+<tr>
+<td>Install</td>
+<td>erases the sector at the application base first, then every other changed sector the firmware owns, programs the commit sector except its first word, verifies all by <abbr class="gl" tabindex="0" title="Cyclic redundancy check: a checksum that detects damaged data." data-more="../dev/glossary.html#t-crc">CRC</abbr>, then programs the first word</td>
+</tr>
+<tr>
+<td>Protect list</td>
+<td>every erase and program is checked against the board's <code>[[flash.protect]]</code> before it is sent</td>
+</tr>
+</tbody>
+</table></div>
+<p>The flash after the application (a board's codec slot, if any) is written only from an image merged with it, as on
+the <abbr class="gl" tabindex="0" title="STMicroelectronics&#x27; family of ARM microcontrollers. The radios that use it are in the radio survey." data-more="../dev/glossary.html#t-stm32">STM32F4</abbr> radios. The web flasher's driver (<code>site/static/js/flasher/f4stub.js</code>) has the same target table and
+<code>data/f4-stub.json</code> carries each target's image (<code>targets.&lt;target&gt;</code>), but no flasher route offers the stub on a radio of
+this platform yet.</p>
+<h2 id="9-what-remains">9. What remains</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The bootloader with an erased application</td>
+<td>seen on a radio of this platform: its bootloader doesn't stay in its update mode when it finds the first application word erased. It starts nothing, shows nothing and doesn't come up on USB until the update-mode keys (that radio's hardware page). So an install cut short is finished in one of two ways. While the radio is still on, the <abbr class="gl" tabindex="0" title="A small program that runs on the radio in place of the firmware so the computer can read or write flash without the stock bootloader." data-more="../dev/glossary.html#t-stub">stub</abbr> runs and holds the power latch: the same command again attaches to the stub and carries on, with no reset or power cycle (<a href="stub-stm32f4.html">stub-stm32f4.md</a> 7). Once the radio was switched off: remove all power (supply or battery, and the USB cable) for 15 s, hold the update-mode keys while power is connected, and install in update mode. <code>--boot reset</code> refuses an uncommitted application (<code>--force</code> resets anyway)</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>nothing has run on a radio: the adopt and cold USB starts, the FMC erase and program, the entry itself</td>
+</tr>
+<tr>
+<td>A flasher route</td>
+<td>the web flasher's update backends for these radios use the vendor update mode only</td>
+</tr>
+</tbody>
+</table></div>
+<p>The switch is on: the code is written. What is untested is recorded in each radio's bring-up page.</p>
+
+		<nav class="prev-next"></nav>
+		<p class="muted small"><a href="https://github.com/radiofoundry/radiofoundry/blob/main/docs/spec/stub-gd32f30x.md">View the source of this page</a></p>
+	</article>
+	<aside class="doc-toc" aria-label="On this page">
+		<p class="eyebrow">On this page</p>
+		<ul><li class="l2"><a href="#1-differences-from-the-stm32f4-stub">1. Differences from the STM32F4 stub</a></li><li class="l2"><a href="#2-flash-map">2. Flash map</a></li><li class="l2"><a href="#3-entry">3. Entry</a></li><li class="l3"><a href="#31-staging-in-the-frame-buffer">3.1 Staging in the frame buffer</a></li><li class="l3"><a href="#32-copy-and-jump">3.2 Copy and jump</a></li><li class="l3"><a href="#33-the-watchdog">3.3 The watchdog</a></li><li class="l3"><a href="#34-image-header">3.4 Image header</a></li><li class="l2"><a href="#4-usb-in-the-stub">4. USB in the stub</a></li><li class="l2"><a href="#5-protocol-and-the-board-record">5. Protocol and the board record</a></li><li class="l2"><a href="#6-safety-rules">6. Safety rules</a></li><li class="l2"><a href="#7-size">7. Size</a></li><li class="l2"><a href="#8-host-tools">8. Host tools</a></li><li class="l2"><a href="#9-what-remains">9. What remains</a></li></ul>
+	</aside>
+</div>
+
+</main>
+<footer class="site-footer">
+	<div class="wrap footer-help">
+		<a class="help-card" href="https://discord.gg/V5qZWtJwXk" target="_blank" rel="noopener">
+			<span class="icon icon-discord help-card-icon" aria-hidden="true"></span>
+			<span><strong>Join the RadioFoundry Discord</strong><span class="small muted">Live chat, help with your radio and release news.</span></span>
+		</a>
+		<a class="help-card" href="https://www.facebook.com/groups/radiofoundry/" target="_blank" rel="noopener">
+			<span class="icon icon-facebook help-card-icon" aria-hidden="true"></span>
+			<span><strong>Join the RadioFoundry community</strong><span class="small muted">Questions, help with your radio and news, on Facebook.</span></span>
+		</a>
+		<a class="help-card" href="https://github.com/radiofoundry/radiofoundry/issues/new/choose" target="_blank" rel="noopener">
+			<span class="icon icon-github help-card-icon" aria-hidden="true"></span>
+			<span><strong>Found a bug? Want your radio supported?</strong><span class="small muted">Open an issue on GitHub.</span></span>
+		</a>
+	</div>
+	
+	<div class="wrap footer-row">
+		<p>RadioFoundry is MIT licensed · <a href="https://github.com/radiofoundry/radiofoundry">Source Code</a> · <a href="https://discord.gg/V5qZWtJwXk" target="_blank" rel="noopener">Discord</a> · <a href="https://www.facebook.com/groups/radiofoundry/" target="_blank" rel="noopener">Community</a> · <a href="../../docs/index.html">Docs</a></p>
+		<p class="build-stamp"><a href="https://github.com/radiofoundry/radiofoundry/commits/main">Changelog</a> · <a href="https://github.com/radiofoundry/radiofoundry/commit/">unknown</a> · <time datetime="2026-12-20T00:21Z">2026-12-20 00:21 UTC</time></p>
+	</div>
+</footer>
+<script type="module" src="../../static/js/site.js?v=8084c27feb"></script>
+
+</body>
+</html>

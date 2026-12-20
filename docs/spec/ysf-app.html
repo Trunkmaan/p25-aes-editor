@@ -1,0 +1,520 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YSF applications: voice codecs, positions, messages, rooms · RadioFoundry</title>
+<meta name="description" content="Open-source multi-mode firmware for digital radios.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RadioFoundry">
+<meta property="og:title" content="YSF applications: voice codecs, positions, messages, rooms · RadioFoundry">
+<meta property="og:description" content="Open-source multi-mode firmware for digital radios.">
+<meta property="og:url" content="https://radiofoundry.org/docs/spec/ysf-app.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://radiofoundry.org/static/img/social.png?v=8084c27feb">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="The radios RadioFoundry runs on, each showing a different screen.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py unknown">
+<link rel="alternate" hreflang="en" href="https://radiofoundry.org/docs/spec/ysf-app.html">
+<link rel="alternate" hreflang="es" href="https://radiofoundry.org/es/docs/spec/ysf-app.html">
+<link rel="alternate" hreflang="it" href="https://radiofoundry.org/it/docs/spec/ysf-app.html">
+<link rel="alternate" hreflang="zh" href="https://radiofoundry.org/zh/docs/spec/ysf-app.html">
+<link rel="alternate" hreflang="x-default" href="https://radiofoundry.org/docs/spec/ysf-app.html">
+<link rel="icon" href="../../static/img/icon.svg?v=8084c27feb" type="image/svg+xml">
+<link rel="icon" href="../../static/img/icon-32.png?v=8084c27feb" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../static/img/apple-touch-icon.png?v=8084c27feb">
+<link rel="stylesheet" href="../../static/css/tokens.css?v=8084c27feb">
+<link rel="stylesheet" href="../../static/css/site.css?v=8084c27feb">
+<script>try{var t=localStorage.getItem("rfoundry-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="page-doc" data-root="../../" data-home="../../" data-gl-more="More"><div style="background:#b45309;color:#fff;padding:8px 12px;text-align:center;font:14px/1.4 sans-serif">Test build of the P25 AES branch (feat/p25-aes), not the official RadioFoundry site. Use the Codeplug Editor with firmware built from the same branch.</div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+	<div class="wrap header-row">
+		<a class="brand" href="../../index.html">
+			<img src="../../static/img/icon.svg?v=8084c27feb" alt="" width="28" height="28">
+			<span>Radio<b>Foundry</b></span>
+		</a>
+		<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+		<nav id="site-nav" class="site-nav" aria-label="Main"><a href="../../radios/index.html">Radios</a><a href="../../features/index.html">Features</a><a href="../../flash/index.html">Install</a><a href="../../codeplug/index.html">Codeplug</a><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../screenshots/index.html">Screenshots</a><a href="../../tools/index.html">Tools</a><a href="../../support/index.html">Support</a></nav>
+		<div class="header-tools">
+			<details class="lang-switch"><summary aria-label="Language" title="Language">EN</summary><nav aria-label="Language"><a href="../../docs/spec/ysf-app.html" aria-current="true" lang="en" hreflang="en" data-hint="This site is also in English." data-go="View in English" data-no="No, thanks">English</a><a href="../../es/docs/spec/ysf-app.html" lang="es" hreflang="es" data-hint="Este sitio también está en español." data-go="Ver en español" data-no="No, gracias">Español</a><a href="../../it/docs/spec/ysf-app.html" lang="it" hreflang="it" data-hint="Questo sito è disponibile anche in italiano." data-go="Leggi in italiano" data-no="No, grazie">Italiano</a><a href="../../zh/docs/spec/ysf-app.html" lang="zh" hreflang="zh" data-hint="本站也提供简体中文版。" data-go="查看简体中文版" data-no="不用了，谢谢">简体中文</a></nav></details>
+			<button class="theme-toggle" type="button" aria-label="Switch light and dark" title="Switch light and dark">◐</button>
+		</div>
+	</div>
+</header>
+<main id="main">
+<div class="wrap doc-layout">
+	<aside class="doc-side" aria-label="Specifications">
+		<p class="eyebrow"><a href="../../docs/index.html">Documentation</a> / Specifications</p>
+		<ul><li><a href="index.html">Specifications</a></li><li><a href="air-interface.html">Air interface</a></li><li><a href="airband-and-broadcast.html">Air band AM receive and broadcast FM receive</a></li><li><a href="aprs.html">APRS</a></li><li><a href="capabilities.html">Capabilities</a></li><li><a href="channel-modes.html">Channel modes</a></li><li><a href="codec-dm1701.html">DM-1701: hosting the AMBE+2 codec</a></li><li><a href="codec-dm1801pro.html">DM-1801 Pro: the AMBE+2 codec and how it is called</a></li><li><a href="codec-dm32.html">DM-32UV: hosting the AMBE+2 codec</a></li><li><a href="codec-md380.html">MD-380: hosting the AMBE+2 codec</a></li><li><a href="codec-md9600.html">MD-9600: hosting the AMBE+2 codec</a></li><li><a href="codec-mduv380.html">MD-UV380 / MD-UV390: hosting the AMBE+2 codec</a></li><li><a href="codec-placement.html">Codec placement: moving the stock codec to where RadioFoundry wants it</a></li><li><a href="codeplug-native.html">Native codeplug (draft)</a></li><li><a href="codeplug-port.html">Codeplug port: vendor codeplug to RadioFoundry</a></li><li><a href="codeplug-settings.html">Codeplug settings area</a></li><li><a href="codeplug-stock-anytone.html">Stock AnyTone codeplugs</a></li><li><a href="codeplug-stock-tyt.html">Stock TYT-family codeplugs</a></li><li><a href="cps-fast.html">Fast codeplug protocol</a></li><li><a href="cps-protocol.html">CPS protocol</a></li><li><a href="crash-log.html">Crash log</a></li><li><a href="debuglink.html">USB debug link</a></li><li><a href="display-st7789.html">ST7789-class panel on the i8080 bus</a></li><li><a href="dm32-migration.html">DM-32UV flashing and migration from the vendor firmware</a></li><li><a href="dm32-stock-codeplug.html">DM-32UV stock codeplug</a></li><li><a href="dm32-stock-cps.html">DM-32UV vendor programming protocol (interop facts)</a></li><li><a href="dmr-data.html">DMR data services</a></li><li><a href="dmr-emergency.html">DMR emergency</a></li><li><a href="dmr-modem.html">DMR modem behavior and the `dmr_modem` HAL contract</a></li><li><a href="dmr-roaming.html">DMR repeater roaming</a></li><li><a href="dmr-trunking-codeplug.html">DMR Tier III in the codeplug</a></li><li><a href="dmr-trunking.html">DMR Tier III trunking (mobile station)</a></li><li><a href="dmr-voice.html">DMR voice calls</a></li><li><a href="gotchas.html">Gotchas: DMR modem and radio bring-up</a></li><li><a href="ham-trunking.html">Recommended ham trunked systems</a></li><li><a href="hardware-anytone.html">Anytone AT-D868UV / AT-D878UV / AT-D578UV hardware</a></li><li><a href="hardware-db25d.html">Radioddity DB25-D PRO hardware</a></li><li><a href="hardware-dm1701.html">Baofeng DM-1701 hardware (and its STM32 siblings)</a></li><li><a href="hardware-dm1801pro.html">Baofeng DM-1801 Pro hardware</a></li><li><a href="hardware-dm32.html">Baofeng DM-32UV hardware</a></li><li><a href="hardware-dm36.html">Baofeng DM-36 hardware</a></li><li><a href="hardware-md380.html">TYT MD-380 hardware (MD-390, Retevis RT3, and the &quot;G&quot; GPS models)</a></li><li><a href="hardware-md9600.html">TYT MD-9600 / Retevis RT90 hardware (mobile)</a></li><li><a href="hardware-mduv380.html">TYT MD-UV380 hardware (MD-UV390, Retevis RT3S, MD-UV390 Plus 10 W)</a></li><li><a href="hardware-rt10.html">Retevis RT10 hardware</a></li><li><a href="hardware-uv5r-chirp-image.html">CHIRP image of the Baofeng UV-5R</a></li><li><a href="hrc6000-registers.html">HR_C6000 register reference</a></li><li><a href="iddb-compact.html">Compact DMR ID database (format C)</a></li><li><a href="mbe-2400.html">The 2400 bit/s MBE codec</a></li><li><a href="mbe.html">The MBE voice core</a></li><li><a href="md380-migration.html">MD-380 migration from stock firmware</a></li><li><a href="mdns.html">mDNS and DNS-SD on the USB network link</a></li><li><a href="mmdvm-protocol.html">The MMDVM modem protocol, as a DMR-only radio must speak it</a></li><li><a href="modem-hrc6000.html">HR_C6000 as a DMR modem</a></li><li><a href="modem-hrc7000.html">HR_C7000 as a DMR modem</a></li><li><a href="modem-sct.html">SCT DMR basebands</a></li><li><a href="nand-blocks.html">Block-mapped NAND for the ID database</a></li><li><a href="nand-sectors.html">NOR-like sectors over NAND</a></li><li><a href="nxdn-codeplug.html">NXDN in the codeplug</a></li><li><a href="nxdn.html">NXDN</a></li><li><a href="open-firmware-cps.html">Open-firmware CPS interoperability</a></li><li><a href="p25-aes.html">P25 AES-256</a></li><li><a href="p25-codeplug.html">P25 in the codeplug</a></li><li><a href="p25-phase2.html">P25 Phase 2 receive</a></li><li><a href="p25-trunking.html">P25 trunking</a></li><li><a href="p25.html">P25</a></li><li><a href="pa-keyup.html">DMR PA key-up</a></li><li><a href="platform-hrc7000.html">HR_C7000 platform</a></li><li><a href="position.html">Position</a></li><li><a href="ppp.html">PPP on the serial host link</a></li><li><a href="qdmr-yaml.html">qdmr YAML codeplug</a></li><li><a href="radio-features.html">Everyday radio features</a></li><li><a href="radios.html">Radios: hardware survey and port plan</a></li><li><a href="rf-fd6818.html">FD6818 RF transceiver</a></li><li><a href="rf-wx4818n.html">WX4818N-class RF transceiver</a></li><li><a href="rx2-link.html">The second receiver&#x27;s link</a></li><li><a href="satellite.html">Satellite Tracking</a></li><li><a href="settings-store.html">Settings store and safe flash writes</a></li><li><a href="sfr.html">Single frequency repeater (SFR)</a></li><li><a href="snmp.html">SNMP agent</a></li><li><a href="spi-nand-lut.html">The factory block map over an SPI NAND</a></li><li><a href="split-duplex.html">Split duplex repeater (two radios as one duplex MMDVM modem)</a></li><li><a href="stub-at32f43x.html">AT32F43x flash stub</a></li><li><a href="stub-entry.html">Stub entry</a></li><li><a href="stub-gd32f30x.html">GD32F30x flash stub</a></li><li><a href="stub-stm32f4.html">STM32F4 flash stub</a></li><li><a href="support-info.html">Support info</a></li><li><a href="tcp-services.html">TCP services on the USB network link</a></li><li><a href="temperature.html">Temperature sensors and the fan</a></li><li><a href="tftp.html">TFTP codeplug access on the USB network link</a></li><li><a href="ui.html">The user interface</a></li><li><a href="usb-audio.html">Analog and DMR voice over USB: feasibility and design</a></li><li><a href="usb-network.html">USB network personality and the IP gateway</a></li><li><a href="watchdog.html">Hardware watchdog</a></li><li><a href="ysf-air.html">YSF on the air</a></li><li><a href="ysf-app.html" aria-current="page">YSF applications: voice codecs, positions, messages, rooms</a></li><li><a href="ysf-codeplug.html">YSF in the codeplug</a></li><li><a href="ysf.html">YSF (C4FM)</a></li><li><a href="zone-share.html">Zone sharing over DMR data</a></li></ul>
+	</aside>
+	<article class="prose doc-body">
+		
+		<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 The RadioFoundry Authors -->
+<h1 id="ysf-applications-voice-codecs-positions-messages-rooms">YSF applications: voice codecs, positions, messages, rooms</h1>
+<p>What YSF carries on top of the link layer of <a href="ysf-air.html">ysf-air.md</a>. The marks (S, M, E, B, ?) and the names of the
+radios are that page's section 1. What the firmware does with it is in <a href="ysf.html">ysf.md</a>. The published standard (S)
+describes none of sections 2 to 5: they come from captures.</p>
+<h2 id="1-voice-codecs">1. Voice codecs</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Data type</th>
+<th>Codec</th>
+<th>Bits each 20 ms</th>
+<th>Protection</th>
+<th>Frames</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DN (DT 2)</td>
+<td><abbr class="gl" tabindex="0" title="DVSI&#x27;s voice codec used by DMR. Not part of RadioFoundry. Taken from each radio&#x27;s stock firmware." data-more="../dev/codec.html">AMBE+2</abbr> half rate, 2450 bit/s</td>
+<td>49</td>
+<td>three copies of bits 0-26, none for 27-48 (<a href="ysf-air.html">ysf-air.md</a> 7.1)</td>
+<td>5 a frame</td>
+</tr>
+<tr>
+<td>V/D mode 1 (DT 0)</td>
+<td>the same</td>
+<td>49</td>
+<td>23 bits of the codec's own <abbr class="gl" tabindex="0" title="Forward error correction: extra bits that let the receiver repair errors without a resend." data-more="../dev/glossary.html#t-fec">FEC</abbr>, 72 in all (<a href="ysf.html">ysf.md</a> 3.6)</td>
+<td>5 a frame</td>
+</tr>
+<tr>
+<td>VW (DT 3)</td>
+<td>full rate, 4400 bit/s (S: AMBE+2 Enhanced Full-Rate)</td>
+<td>88</td>
+<td>56 bits of P25's FEC, 144 in all (<a href="ysf-air.html">ysf-air.md</a> 8.1)</td>
+<td>5 a frame, 2 in the CSD3 frame</td>
+</tr>
+<tr>
+<td>Data (DT 1)</td>
+<td>none</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>The DN parameter bits are those of <abbr class="gl" tabindex="0" title="Digital Mobile Radio, the ETSI digital radio standard (TS 102 361)." data-more="../user/22-glossary.html#t-dmr">DMR</abbr>'s voice frames, so a DMR vocoder serves. VW's are those of P25 Phase 1, so a P25
+full-rate decoder serves. A VW silence frame has pitch code 216 to 219 (P).</p>
+<p>Support:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>RadioFoundry (<a href="ysf.html">ysf.md</a>)</th>
+<th>PR #833</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DN voice</td>
+<td><abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receive</abbr> and <abbr class="gl" tabindex="0" title="Transmit." data-more="../user/22-glossary.html#t-tx">transmit</abbr>, the board's vocoder</td>
+<td>receive and transmit, the board's vocoder</td>
+</tr>
+<tr>
+<td>VW voice</td>
+<td>receive and transmit with <code>core/mbe</code>, checked direct between two radios with this firmware (on a computer it decoded recorded VW, and encoded a VW call that other radios received)</td>
+<td>receive and transmit with <code>core/mbe</code>, its own on-air pass pending</td>
+</tr>
+<tr>
+<td>V/D mode 1 voice</td>
+<td>receive (<a href="ysf.html">ysf.md</a> 3.6), not heard on air yet</td>
+<td>receive, untested on air</td>
+</tr>
+<tr>
+<td>Positions in DN calls</td>
+<td>receive and transmit (<a href="ysf.html">ysf.md</a> 5.6); received from a commercial radio, sending not yet checked on a radio. Without one a fixed message is sent</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Group Monitor, text messages</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Rooms</td>
+<td>status, connect, disconnect, list, search</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-the-data-message">2. The data message</h2>
+<p>DN carries it in FN 6 and 7, data at full rate (<abbr class="gl" tabindex="0" title="Data type: the field of a burst&#x27;s slot type that says what the burst carries (header, terminator, rate 1/2 block and so on)." data-more="../dev/glossary.html#t-dt">DT</abbr> 1) after the remarks of FN 1. One layout for all uses (E, M):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Byte</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>sequence number (below)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>kind: <code>0x22</code> in voice, <code>0x47</code> Group Monitor, <code>0x5D</code> rooms, <code>0x4E</code> a node's news (E, not decoded)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>type (per kind)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>0x5F</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>the sender's model: <code>0x27</code> the base radio, <code>0x2B</code> portable 2, <code>0x33</code> portable 1, <code>0x26</code> the repeater's node</td>
+</tr>
+<tr>
+<td>5..</td>
+<td>body, by type</td>
+</tr>
+<tr>
+<td>n</td>
+<td><code>0x03</code></td>
+</tr>
+<tr>
+<td>n + 1</td>
+<td>the sum of every byte before it, modulo 256; zeros after</td>
+</tr>
+</tbody>
+</table></div>
+<p>The end is the last <code>0x03</code> whose next byte is the sum. The sequence counts +1 a message, within one over too (M); B saw
+it change by 2 from over to over.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type, in voice and Group Monitor</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x61</code>, <code>0x63</code></td>
+<td>no position</td>
+</tr>
+<tr>
+<td><code>0x62</code>, <code>0x64</code></td>
+<td>position (3) and extra bytes</td>
+</tr>
+<tr>
+<td><code>0x65</code> (Group Monitor)</td>
+<td>text message (4)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Example without a position: <code>01 22 61 5F 2B 03 11</code>, sequence 1, model <code>0x2B</code>, sum <code>0x11</code>.</p>
+<h2 id="3-position-gps">3. Position (GPS)</h2>
+<p>DN only: VW has no data channel after its first frame (<a href="ysf-air.html">ysf-air.md</a> 8). With a position FT is 7 and the
+message fills FN 6 and FN 7 exactly (20 bytes). The body is 12 bytes in the Mic-E layout of <abbr class="gl" tabindex="0" title="Automatic Packet Reporting System: positions and short messages shared between amateur stations." data-more="../user/13-aprs.html">APRS</abbr>, then one extra byte
+in voice (<code>0x20</code>, M):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bytes</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5-10</td>
+<td>latitude: six digits, degrees 2, minutes 2, hundredths of a minute 2 (dd mm hh). A digit is <code>0</code>-<code>9</code>, or <code>P</code>-<code>Y</code> with its flag set</td>
+</tr>
+<tr>
+<td>flag on 8</td>
+<td>north</td>
+</tr>
+<tr>
+<td>flag on 9</td>
+<td>longitude offset of 100 degrees</td>
+</tr>
+<tr>
+<td>flag on 10</td>
+<td>west</td>
+</tr>
+<tr>
+<td>flags on 5, 6, 7</td>
+<td>Mic-E message bits; 1 0 1 in the base radio's captured message</td>
+</tr>
+<tr>
+<td>11</td>
+<td>longitude degrees + 28, below</td>
+</tr>
+<tr>
+<td>12</td>
+<td>minutes + 28, with 60 added under 10</td>
+</tr>
+<tr>
+<td>13</td>
+<td>hundredths of a minute + 28</td>
+</tr>
+<tr>
+<td>14-16</td>
+<td>speed and course as Mic-E has them, 28 added to each. <code>6C 20 1C</code> is standing still</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Longitude degrees d</th>
+<th>Offset flag</th>
+<th>Byte 11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-9</td>
+<td>set</td>
+<td>d + 90 + 28</td>
+</tr>
+<tr>
+<td>10-99</td>
+<td>clear</td>
+<td>d + 28</td>
+</tr>
+<tr>
+<td>100-109</td>
+<td>set</td>
+<td>d - 20 + 28</td>
+</tr>
+<tr>
+<td>110-179</td>
+<td>set</td>
+<td>d - 100 + 28</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reading: take 28 off, add 100 if the offset flag is set, and then take off 80 for 180-189 and 190 for 190-199. Two
+bytes <code>YY</code> and more follow in Group Monitor (<code>YY    0</code> from the base radio, <code>0</code> with no position): not known (?).</p>
+<p>Made-up example, 52.2345 N, 0.5 W, standing still: <code>01 22 62 5F 27 55 32 51 54 50 57 76 3A 1C 6C 20 1C 20 03 75</code>. A
+message like it sent from a computer in DN gave the receiving base radio a distance to display.</p>
+<h2 id="4-group-monitor-and-text-messages">4. Group Monitor and text messages</h2>
+<p>Group Monitor is a short <abbr class="gl" tabindex="0" title="Data type: the field of a burst&#x27;s slot type that says what the burst carries (header, terminator, rate 1/2 block and so on)." data-more="../dev/glossary.html#t-dt">DT</abbr> 1 transmission (0.5 to 0.9 s): header, FN 0 with the callsigns, FN 1 and later the message
+of 2 with kind <code>0x47</code>, terminator (E).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Sender</th>
+<th>Beacon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the base radio</td>
+<td>every 15.0 s, with its position</td>
+</tr>
+<tr>
+<td>portable 1</td>
+<td>every 6 to 17 s, without one while it had no fix</td>
+</tr>
+</tbody>
+</table></div>
+<p>The base radio keyed 80 ms after portable 1 twice, outside its 15 s cycle: an answer, it seems (?).</p>
+<p>A text message (type <code>0x65</code>) is 6 digits (<code>000010</code> seen), two time stamps <code>YYMMDDHHMMSS</code> in UTC, the addressee's radio
+ID (5) and callsign (10), and 80 characters, space padded. One was captured, from portable 1 to the base radio, which
+doesn't take messages: the sender reported a failure and did not repeat it. The acknowledgment is not known (?).</p>
+<h2 id="5-rooms">5. Rooms</h2>
+<p>A radio asks a node (a repeater, or a gateway linked to a network) with a <abbr class="gl" tabindex="0" title="Data type: the field of a burst&#x27;s slot type that says what the burst carries (header, terminator, rate 1/2 block and so on)." data-more="../dev/glossary.html#t-dt">DT</abbr> 1 transmission, the message of 2 with
+kind <code>0x5D</code>; the node answers the same way with its own model byte. The transmission, RadioFoundry's commands and how
+it reads the replies: <a href="ysf.html">ysf.md</a> 9. This section is the rest.</p>
+<h3 id="51-requests">5.1 Requests</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bytes 1-3</th>
+<th>Request</th>
+<th>Body</th>
+<th>Seen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>5D 71 5F</code></td>
+<td>status</td>
+<td>10 spaces; DG-ID 127 (break out) in its FICH, 0 in the others'</td>
+<td>E</td>
+</tr>
+<tr>
+<td><code>5D 23 5F</code></td>
+<td>connect</td>
+<td>room ID (5), 5 spaces</td>
+<td>E</td>
+</tr>
+<tr>
+<td><code>5D 2A 5F</code></td>
+<td>disconnect</td>
+<td>10 spaces</td>
+<td>E</td>
+</tr>
+<tr>
+<td><code>5D 67 5F</code></td>
+<td>favorites</td>
+<td><code>00</code>, 3 spaces, <code>02</code> (the count), then the rooms' IDs (5 each)</td>
+<td>E</td>
+</tr>
+<tr>
+<td><code>5D 66 5F</code></td>
+<td>room list, search</td>
+<td><code>01</code> or <code>11</code>, the first entry (3), the text (16) for a search</td>
+<td>E, <a href="ysf.html">ysf.md</a> 9.2</td>
+</tr>
+<tr>
+<td><code>5D 63</code>, <code>6C</code>, <code>72 5F</code></td>
+<td>news: a station, its list, an entry</td>
+<td>IDs of 5 digits, then <code>120     0</code> (list) or the entry's number (5)</td>
+<td>E; the meanings are inferred (?)</td>
+</tr>
+<tr>
+<td><code>5D 66 5F</code>, <code>A1...</code></td>
+<td>not known</td>
+<td><code>A1</code>, or <code>A1001</code>, space padded</td>
+<td>E (?)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="52-status-connect-and-disconnect-replies">5.2 Status, connect and disconnect replies</h3>
+<p>The long form (<code>5D 52 5F</code> status, <code>5D 42 5F</code> the other two; model <code>0x26</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bytes</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5-16</td>
+<td>the node's position, as in 3 (E: it decodes as one, standing still)</td>
+</tr>
+<tr>
+<td>17-22</td>
+<td><code>0W</code> and spaces (?)</td>
+</tr>
+<tr>
+<td>23-27</td>
+<td>the node's ID</td>
+</tr>
+<tr>
+<td>28-37</td>
+<td>its callsign</td>
+</tr>
+<tr>
+<td>38-51</td>
+<td>its name</td>
+</tr>
+<tr>
+<td>52-53</td>
+<td>link state: <code>12</code> no room, <code>15</code> in a room; gateways use others (<a href="ysf.html">ysf.md</a> 9.3)</td>
+</tr>
+<tr>
+<td>54-58</td>
+<td>the room's ID</td>
+</tr>
+<tr>
+<td>59-74</td>
+<td>its name</td>
+</tr>
+<tr>
+<td>75-77</td>
+<td>its users, three digits</td>
+</tr>
+<tr>
+<td>88-101</td>
+<td>a place name</td>
+</tr>
+<tr>
+<td>102 on, status only</td>
+<td>the node's frequency in MHz, then its shift with sign. The connect reply has <code>00000</code> there</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="53-list-and-search-replies">5.3 List and search replies</h3>
+<p><code>5D 46 5F</code>: bytes 5-6 <code>03</code> for favorites and <code>04</code> for a search, 7-11 the node's ID, 12-21 its callsign, 22 <code>1</code> for a
+search, 23-24 rooms on the page, 25-27 in all, 28 <code>0x0D</code>. Then 50 bytes a room:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bytes of the entry</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td>1-5</td>
+<td>room ID</td>
+</tr>
+<tr>
+<td>6-21</td>
+<td>name</td>
+</tr>
+<tr>
+<td>22-24</td>
+<td>users</td>
+</tr>
+<tr>
+<td>25-34</td>
+<td>spaces</td>
+</tr>
+<tr>
+<td>35-48</td>
+<td>a place name</td>
+</tr>
+<tr>
+<td>49</td>
+<td><code>0x0D</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A node may send a header and terminator without data first, and its reply 0.6 to 4.5 s after the request (E).</p>
+
+		<nav class="prev-next"></nav>
+		<p class="muted small"><a href="https://github.com/radiofoundry/radiofoundry/blob/main/docs/spec/ysf-app.md">View the source of this page</a></p>
+	</article>
+	<aside class="doc-toc" aria-label="On this page">
+		<p class="eyebrow">On this page</p>
+		<ul><li class="l2"><a href="#1-voice-codecs">1. Voice codecs</a></li><li class="l2"><a href="#2-the-data-message">2. The data message</a></li><li class="l2"><a href="#3-position-gps">3. Position (GPS)</a></li><li class="l2"><a href="#4-group-monitor-and-text-messages">4. Group Monitor and text messages</a></li><li class="l2"><a href="#5-rooms">5. Rooms</a></li><li class="l3"><a href="#51-requests">5.1 Requests</a></li><li class="l3"><a href="#52-status-connect-and-disconnect-replies">5.2 Status, connect and disconnect replies</a></li><li class="l3"><a href="#53-list-and-search-replies">5.3 List and search replies</a></li></ul>
+	</aside>
+</div>
+
+</main>
+<footer class="site-footer">
+	<div class="wrap footer-help">
+		<a class="help-card" href="https://discord.gg/V5qZWtJwXk" target="_blank" rel="noopener">
+			<span class="icon icon-discord help-card-icon" aria-hidden="true"></span>
+			<span><strong>Join the RadioFoundry Discord</strong><span class="small muted">Live chat, help with your radio and release news.</span></span>
+		</a>
+		<a class="help-card" href="https://www.facebook.com/groups/radiofoundry/" target="_blank" rel="noopener">
+			<span class="icon icon-facebook help-card-icon" aria-hidden="true"></span>
+			<span><strong>Join the RadioFoundry community</strong><span class="small muted">Questions, help with your radio and news, on Facebook.</span></span>
+		</a>
+		<a class="help-card" href="https://github.com/radiofoundry/radiofoundry/issues/new/choose" target="_blank" rel="noopener">
+			<span class="icon icon-github help-card-icon" aria-hidden="true"></span>
+			<span><strong>Found a bug? Want your radio supported?</strong><span class="small muted">Open an issue on GitHub.</span></span>
+		</a>
+	</div>
+	
+	<div class="wrap footer-row">
+		<p>RadioFoundry is MIT licensed · <a href="https://github.com/radiofoundry/radiofoundry">Source Code</a> · <a href="https://discord.gg/V5qZWtJwXk" target="_blank" rel="noopener">Discord</a> · <a href="https://www.facebook.com/groups/radiofoundry/" target="_blank" rel="noopener">Community</a> · <a href="../../docs/index.html">Docs</a></p>
+		<p class="build-stamp"><a href="https://github.com/radiofoundry/radiofoundry/commits/main">Changelog</a> · <a href="https://github.com/radiofoundry/radiofoundry/commit/">unknown</a> · <time datetime="2026-12-20T00:21Z">2026-12-20 00:21 UTC</time></p>
+	</div>
+</footer>
+<script type="module" src="../../static/js/site.js?v=8084c27feb"></script>
+
+</body>
+</html>

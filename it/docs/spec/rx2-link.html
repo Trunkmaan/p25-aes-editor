@@ -1,0 +1,564 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="it" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The second receiver&#x27;s link · RadioFoundry</title>
+<meta name="description" content="Firmware multimodo open source per radio digitali.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RadioFoundry">
+<meta property="og:title" content="The second receiver&#x27;s link · RadioFoundry">
+<meta property="og:description" content="Firmware multimodo open source per radio digitali.">
+<meta property="og:url" content="https://radiofoundry.org/it/docs/spec/rx2-link.html">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://radiofoundry.org/static/img/social.png?v=8084c27feb">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Le radio su cui gira RadioFoundry, ognuna con una schermata diversa.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py unknown">
+<link rel="alternate" hreflang="en" href="https://radiofoundry.org/docs/spec/rx2-link.html">
+<link rel="alternate" hreflang="es" href="https://radiofoundry.org/es/docs/spec/rx2-link.html">
+<link rel="alternate" hreflang="it" href="https://radiofoundry.org/it/docs/spec/rx2-link.html">
+<link rel="alternate" hreflang="zh" href="https://radiofoundry.org/zh/docs/spec/rx2-link.html">
+<link rel="alternate" hreflang="x-default" href="https://radiofoundry.org/docs/spec/rx2-link.html">
+<link rel="icon" href="../../../static/img/icon.svg?v=8084c27feb" type="image/svg+xml">
+<link rel="icon" href="../../../static/img/icon-32.png?v=8084c27feb" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../static/img/apple-touch-icon.png?v=8084c27feb">
+<link rel="stylesheet" href="../../../static/css/tokens.css?v=8084c27feb">
+<link rel="stylesheet" href="../../../static/css/site.css?v=8084c27feb">
+<script>try{var t=localStorage.getItem("rfoundry-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="page-doc" data-root="../../../" data-home="../../../it/" data-gl-more="Altro"><div style="background:#b45309;color:#fff;padding:8px 12px;text-align:center;font:14px/1.4 sans-serif">Test build of the P25 AES branch (feat/p25-aes), not the official RadioFoundry site. Use the Codeplug Editor with firmware built from the same branch.</div>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-header">
+	<div class="wrap header-row">
+		<a class="brand" href="../../../it/index.html">
+			<img src="../../../static/img/icon.svg?v=8084c27feb" alt="" width="28" height="28">
+			<span>Radio<b>Foundry</b></span>
+		</a>
+		<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+		<nav id="site-nav" class="site-nav" aria-label="Principale"><a href="../../../it/radios/index.html">Radio</a><a href="../../../it/features/index.html">Funzioni</a><a href="../../../it/flash/index.html">Installa</a><a href="../../../it/codeplug/index.html">Codeplug</a><a href="../../../it/docs/index.html" aria-current="page">Documenti</a><a href="../../../it/screenshots/index.html">Schermate</a><a href="../../../it/tools/index.html">Strumenti</a><a href="../../../it/support/index.html">Supporto</a></nav>
+		<div class="header-tools">
+			<details class="lang-switch"><summary aria-label="Lingua" title="Lingua">IT</summary><nav aria-label="Lingua"><a href="../../../docs/spec/rx2-link.html" lang="en" hreflang="en" data-hint="This site is also in English." data-go="View in English" data-no="No, thanks">English</a><a href="../../../es/docs/spec/rx2-link.html" lang="es" hreflang="es" data-hint="Este sitio también está en español." data-go="Ver en español" data-no="No, gracias">Español</a><a href="../../../it/docs/spec/rx2-link.html" aria-current="true" lang="it" hreflang="it" data-hint="Questo sito è disponibile anche in italiano." data-go="Leggi in italiano" data-no="No, grazie">Italiano</a><a href="../../../zh/docs/spec/rx2-link.html" lang="zh" hreflang="zh" data-hint="本站也提供简体中文版。" data-go="查看简体中文版" data-no="不用了，谢谢">简体中文</a></nav></details>
+			<button class="theme-toggle" type="button" aria-label="Passa da chiaro a scuro" title="Passa da chiaro a scuro">◐</button>
+		</div>
+	</div>
+</header>
+<main id="main">
+<div class="wrap doc-layout">
+	<aside class="doc-side" aria-label="Specifiche">
+		<p class="eyebrow"><a href="../../../it/docs/index.html">Documentazione</a> / Specifiche</p>
+		<ul><li><a href="index.html">Specifications</a></li><li><a href="air-interface.html">Air interface</a></li><li><a href="airband-and-broadcast.html">Air band AM receive and broadcast FM receive</a></li><li><a href="aprs.html">APRS</a></li><li><a href="capabilities.html">Capabilities</a></li><li><a href="channel-modes.html">Channel modes</a></li><li><a href="codec-dm1701.html">DM-1701: hosting the AMBE+2 codec</a></li><li><a href="codec-dm1801pro.html">DM-1801 Pro: the AMBE+2 codec and how it is called</a></li><li><a href="codec-dm32.html">DM-32UV: hosting the AMBE+2 codec</a></li><li><a href="codec-md380.html">MD-380: hosting the AMBE+2 codec</a></li><li><a href="codec-md9600.html">MD-9600: hosting the AMBE+2 codec</a></li><li><a href="codec-mduv380.html">MD-UV380 / MD-UV390: hosting the AMBE+2 codec</a></li><li><a href="codec-placement.html">Codec placement: moving the stock codec to where RadioFoundry wants it</a></li><li><a href="codeplug-native.html">Native codeplug (draft)</a></li><li><a href="codeplug-port.html">Codeplug port: vendor codeplug to RadioFoundry</a></li><li><a href="codeplug-settings.html">Codeplug settings area</a></li><li><a href="codeplug-stock-anytone.html">Stock AnyTone codeplugs</a></li><li><a href="codeplug-stock-tyt.html">Stock TYT-family codeplugs</a></li><li><a href="cps-fast.html">Fast codeplug protocol</a></li><li><a href="cps-protocol.html">CPS protocol</a></li><li><a href="crash-log.html">Crash log</a></li><li><a href="debuglink.html">USB debug link</a></li><li><a href="display-st7789.html">ST7789-class panel on the i8080 bus</a></li><li><a href="dm32-migration.html">DM-32UV flashing and migration from the vendor firmware</a></li><li><a href="dm32-stock-codeplug.html">DM-32UV stock codeplug</a></li><li><a href="dm32-stock-cps.html">DM-32UV vendor programming protocol (interop facts)</a></li><li><a href="dmr-data.html">DMR data services</a></li><li><a href="dmr-emergency.html">DMR emergency</a></li><li><a href="dmr-modem.html">DMR modem behavior and the `dmr_modem` HAL contract</a></li><li><a href="dmr-roaming.html">DMR repeater roaming</a></li><li><a href="dmr-trunking-codeplug.html">DMR Tier III in the codeplug</a></li><li><a href="dmr-trunking.html">DMR Tier III trunking (mobile station)</a></li><li><a href="dmr-voice.html">DMR voice calls</a></li><li><a href="gotchas.html">Gotchas: DMR modem and radio bring-up</a></li><li><a href="ham-trunking.html">Recommended ham trunked systems</a></li><li><a href="hardware-anytone.html">Anytone AT-D868UV / AT-D878UV / AT-D578UV hardware</a></li><li><a href="hardware-db25d.html">Radioddity DB25-D PRO hardware</a></li><li><a href="hardware-dm1701.html">Baofeng DM-1701 hardware (and its STM32 siblings)</a></li><li><a href="hardware-dm1801pro.html">Baofeng DM-1801 Pro hardware</a></li><li><a href="hardware-dm32.html">Baofeng DM-32UV hardware</a></li><li><a href="hardware-dm36.html">Baofeng DM-36 hardware</a></li><li><a href="hardware-md380.html">TYT MD-380 hardware (MD-390, Retevis RT3, and the &quot;G&quot; GPS models)</a></li><li><a href="hardware-md9600.html">TYT MD-9600 / Retevis RT90 hardware (mobile)</a></li><li><a href="hardware-mduv380.html">TYT MD-UV380 hardware (MD-UV390, Retevis RT3S, MD-UV390 Plus 10 W)</a></li><li><a href="hardware-rt10.html">Retevis RT10 hardware</a></li><li><a href="hardware-uv5r-chirp-image.html">CHIRP image of the Baofeng UV-5R</a></li><li><a href="hrc6000-registers.html">HR_C6000 register reference</a></li><li><a href="iddb-compact.html">Compact DMR ID database (format C)</a></li><li><a href="mbe-2400.html">The 2400 bit/s MBE codec</a></li><li><a href="mbe.html">The MBE voice core</a></li><li><a href="md380-migration.html">MD-380 migration from stock firmware</a></li><li><a href="mdns.html">mDNS and DNS-SD on the USB network link</a></li><li><a href="mmdvm-protocol.html">The MMDVM modem protocol, as a DMR-only radio must speak it</a></li><li><a href="modem-hrc6000.html">HR_C6000 as a DMR modem</a></li><li><a href="modem-hrc7000.html">HR_C7000 as a DMR modem</a></li><li><a href="modem-sct.html">SCT DMR basebands</a></li><li><a href="nand-blocks.html">Block-mapped NAND for the ID database</a></li><li><a href="nand-sectors.html">NOR-like sectors over NAND</a></li><li><a href="nxdn-codeplug.html">NXDN in the codeplug</a></li><li><a href="nxdn.html">NXDN</a></li><li><a href="open-firmware-cps.html">Open-firmware CPS interoperability</a></li><li><a href="p25-aes.html">P25 AES-256</a></li><li><a href="p25-codeplug.html">P25 in the codeplug</a></li><li><a href="p25-phase2.html">P25 Phase 2 receive</a></li><li><a href="p25-trunking.html">P25 trunking</a></li><li><a href="p25.html">P25</a></li><li><a href="pa-keyup.html">DMR PA key-up</a></li><li><a href="platform-hrc7000.html">HR_C7000 platform</a></li><li><a href="position.html">Position</a></li><li><a href="ppp.html">PPP on the serial host link</a></li><li><a href="qdmr-yaml.html">qdmr YAML codeplug</a></li><li><a href="radio-features.html">Everyday radio features</a></li><li><a href="radios.html">Radios: hardware survey and port plan</a></li><li><a href="rf-fd6818.html">FD6818 RF transceiver</a></li><li><a href="rf-wx4818n.html">WX4818N-class RF transceiver</a></li><li><a href="rx2-link.html" aria-current="page">The second receiver&#x27;s link</a></li><li><a href="satellite.html">Satellite Tracking</a></li><li><a href="settings-store.html">Settings store and safe flash writes</a></li><li><a href="sfr.html">Single frequency repeater (SFR)</a></li><li><a href="snmp.html">SNMP agent</a></li><li><a href="spi-nand-lut.html">The factory block map over an SPI NAND</a></li><li><a href="split-duplex.html">Split duplex repeater (two radios as one duplex MMDVM modem)</a></li><li><a href="stub-at32f43x.html">AT32F43x flash stub</a></li><li><a href="stub-entry.html">Stub entry</a></li><li><a href="stub-gd32f30x.html">GD32F30x flash stub</a></li><li><a href="stub-stm32f4.html">STM32F4 flash stub</a></li><li><a href="support-info.html">Support info</a></li><li><a href="tcp-services.html">TCP services on the USB network link</a></li><li><a href="temperature.html">Temperature sensors and the fan</a></li><li><a href="tftp.html">TFTP codeplug access on the USB network link</a></li><li><a href="ui.html">The user interface</a></li><li><a href="usb-audio.html">Analog and DMR voice over USB: feasibility and design</a></li><li><a href="usb-network.html">USB network personality and the IP gateway</a></li><li><a href="watchdog.html">Hardware watchdog</a></li><li><a href="ysf-air.html">YSF on the air</a></li><li><a href="ysf-app.html">YSF applications: voice codecs, positions, messages, rooms</a></li><li><a href="ysf-codeplug.html">YSF in the codeplug</a></li><li><a href="ysf.html">YSF (C4FM)</a></li><li><a href="zone-share.html">Zone sharing over DMR data</a></li></ul>
+	</aside>
+	<article class="prose doc-body">
+		<p class="notice">Questa pagina non è ancora tradotta; è mostrata in inglese.</p>
+		<div lang="en"><h1 id="the-second-receivers-link">The second receiver's link</h1>
+<p>A radio with two SoCs, each with its own receiver, runs RadioFoundry on both. The main <abbr class="gl" tabindex="0" title="System on chip: the processor and its on-chip peripherals." data-more="../dev/glossary.html#t-soc">SoC</abbr> (A) has the UI, PTT and
+the transmitter; the other (B) is a second receiver. They talk over a <abbr class="gl" tabindex="0" title="Universal asynchronous receiver transmitter: a serial port." data-more="../dev/glossary.html#t-uart">UART</abbr> with this protocol (<code>core/rx2/rx2_link.c</code>).
+The radio core sees B as <code>board.rx2</code> (<a href="radio-features.html#22-a-second-receiver">radio-features.md 2.2</a>).</p>
+<h2 id="1-frames">1. Frames</h2>
+<pre><code>A5 5A  len  type  seq  payload[len]  crc_hi crc_lo
+</code></pre>
+<ul>
+<li><code>len</code> is 0 to 96.</li>
+<li><code>seq</code> counts each side's frames. B's <code>ACK</code> names the <code>seq</code> of the <code>TUNE</code> it answers.</li>
+<li>The <abbr class="gl" tabindex="0" title="Cyclic redundancy check: a checksum that detects damaged data." data-more="../dev/glossary.html#t-crc">CRC</abbr> is CRC-16/CCITT-FALSE (poly 0x1021, init 0xFFFF) over <code>len</code>, <code>type</code>, <code>seq</code> and the payload. It is sent
+big endian.</li>
+<li>A bad frame is dropped and counted. The parser looks for the next <code>A5 5A</code>.</li>
+<li>Payload numbers are little endian.</li>
+</ul>
+<h2 id="2-messages">2. Messages</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Name</th>
+<th>From</th>
+<th>Payload</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x01</td>
+<td><code>HELLO_REQ</code></td>
+<td>A</td>
+<td>none. B answers <code>HELLO</code>, then stops and mutes: A has just started or lost it</td>
+</tr>
+<tr>
+<td>0x02</td>
+<td><code>TUNE</code></td>
+<td>A</td>
+<td>the settings (2.1). B answers <code>ACK</code> and a <code>STATUS</code></td>
+</tr>
+<tr>
+<td>0x03</td>
+<td><code>STOP</code></td>
+<td>A</td>
+<td>none. B stops receiving and mutes</td>
+</tr>
+<tr>
+<td>0x04</td>
+<td><code>AUDIO</code></td>
+<td>A</td>
+<td>u8 on, u8 volume (percent). Sent when either changes: a turn of the knob reaches B while its audio plays</td>
+</tr>
+<tr>
+<td>0x05</td>
+<td><code>STUB</code></td>
+<td>A</td>
+<td>u32 0x53545542. B enters the flash <abbr class="gl" tabindex="0" title="A small program that runs on the radio in place of the firmware so the computer can read or write flash without the stock bootloader." data-more="../dev/glossary.html#t-stub">stub</abbr> on the link <abbr class="gl" tabindex="0" title="Universal asynchronous receiver transmitter: a serial port." data-more="../dev/glossary.html#t-uart">UART</abbr></td>
+</tr>
+<tr>
+<td>0x06</td>
+<td><code>RESET</code></td>
+<td>A</td>
+<td>u32 0x53545542. B restarts</td>
+</tr>
+<tr>
+<td>0x07</td>
+<td><code>LED</code></td>
+<td>A</td>
+<td>u8: the LEDs on B's <abbr class="gl" tabindex="0" title="System on chip: the processor and its on-chip peripherals." data-more="../dev/glossary.html#t-soc">SoC</abbr> that are on (bit 0 <abbr class="gl" tabindex="0" title="Light-emitting diode: the radio&#x27;s status light." data-more="../user/22-glossary.html#t-led">LED</abbr> 1, bit 1 LED 2), on a board whose status LEDs are wired to B. A sends it on a change and again when B comes back; B turns them off at <code>HELLO_REQ</code>. Bit 7 (<code>RX2_LED_STUB</code>): A is jumping to its flash stub, which has no link; B blinks its LEDs until the next <code>HELLO_REQ</code> or <code>LED</code></td>
+</tr>
+<tr>
+<td>0x08</td>
+<td><code>DL</code></td>
+<td>A</td>
+<td>u8 tag, u8 part, then a <abbr class="gl" tabindex="0" title="RadioFoundry&#x27;s USB serial protocol for reading state and driving the radio from a computer." data-more="../dev/debug-link.html">debug link</abbr> request: u8 command, its payload (2.3)</td>
+</tr>
+<tr>
+<td>0x09</td>
+<td><code>PATH</code></td>
+<td>A</td>
+<td>u8 on, u32 Hz: where A's own receiver is, on a board whose <abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receive</abbr> path for A runs through B's pins. A sends it on a change and again when B comes back; B turns A's path off at <code>HELLO_REQ</code></td>
+</tr>
+<tr>
+<td>0x0A</td>
+<td><code>TX</code></td>
+<td>A</td>
+<td>u32 Hz (0 = disarm), u16 <abbr class="gl" tabindex="0" title="Power amplifier: the stage that boosts the transmit signal to the output power." data-more="../dev/glossary.html#t-pa">PA</abbr> drive (0-4095), u16 TX-on delay (us), u16 TX-off delay (us): on a board whose PA for A's transmitter is wired to B. A sends it before every transmission and waits for the <code>ACK</code>; it doesn't <abbr class="gl" tabindex="0" title="Transmit." data-more="../user/22-glossary.html#t-tx">transmit</abbr> without one. While armed, B keys the PA on the edges of A's TX line, with this drive and these delays. Optional, after them, the drive's points for a transmission A keys by the key-up rule (<a href="pa-keyup.html">pa-keyup.md</a>): u16 boost drive (0 = none), u16 boost time, u16 drive time, both in us after the TX line's rising edge. B then steps the drive at these times instead of ramping it. Drive time 0, or no points: the ramp. A <code>TX</code> on the frequency B keys now, while keyed, sets the PA's drive at once, with no ramp and no new delays (the PA drive sweep, <code>hal_radio_t.tx_drive_now</code>); A sends one only to a B that takes it (<code>HELLO</code> flag bit 4). A sends points only to a B that times them (<code>HELLO</code> flag bit 3), and doesn't transmit otherwise. A disarms after the transmission; B also disarms at <code>HELLO_REQ</code>, and a disarm while keyed ramps the PA down at once</td>
+</tr>
+<tr>
+<td>0x0B</td>
+<td><code>DMR</code></td>
+<td>A</td>
+<td>u8 op, then its fields: a request to B's transmitter as A's second <abbr class="gl" tabindex="0" title="Digital Mobile Radio, the ETSI digital radio standard (TS 102 361)." data-more="../user/22-glossary.html#t-dmr">DMR</abbr> transmitter (2.4), on a board whose B can transmit (<code>HELLO</code> flag bit 2). No <code>ACK</code>: B's state comes back in <code>DMR_EV</code></td>
+</tr>
+<tr>
+<td>0x0C</td>
+<td><code>SPEAKER</code></td>
+<td>A</td>
+<td>u8 on: A's loudspeaker is in use (squelch open, a beep, DMR voice), on a board whose speaker path has a switch on B (<code>rx2_ops_t.speaker</code>). Sent on a change, and again after <code>HELLO</code> while on; A holds it on 1 s after the last sound, so a beep doesn't wait for the link. No <code>ACK</code>. B opens the switch at <code>HELLO_REQ</code></td>
+</tr>
+<tr>
+<td>0x81</td>
+<td><code>HELLO</code></td>
+<td>B</td>
+<td>u8 protocol version (1), u8 flags (bit 0: B decodes DMR; bit 1: <code>STUB</code> reaches B's first stage, 4; bit 2: B transmits DMR for A, 2.4; bit 3: B times <code>TX</code>'s drive points; bit 4: B sets the drive of a <code>TX</code> while keyed), then B's firmware version as text</td>
+</tr>
+<tr>
+<td>0x82</td>
+<td><code>STATUS</code></td>
+<td>B</td>
+<td>13 bytes (2.2)</td>
+</tr>
+<tr>
+<td>0x83</td>
+<td><code>ACK</code></td>
+<td>B</td>
+<td>u8 the <code>TUNE</code>'s or <code>TX</code>'s seq, u8 result (0 = on it, else refused)</td>
+</tr>
+<tr>
+<td>0x84</td>
+<td><code>LOG</code></td>
+<td>B</td>
+<td>text for A's log</td>
+</tr>
+<tr>
+<td>0x85</td>
+<td><code>DL_REPLY</code></td>
+<td>B</td>
+<td>u8 tag, u8 part, then a piece of the debug link reply (2.3)</td>
+</tr>
+<tr>
+<td>0x86</td>
+<td><code>DMR_EV</code></td>
+<td>B</td>
+<td>5 bytes: an event or the state of B's transmitter (2.4)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="21-tune">2.1 TUNE</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Size</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>4</td>
+<td>RX frequency (Hz)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>mode (<code>radio_mode_t</code>)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1</td>
+<td>bandwidth (<code>radio_bw_t</code>)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1</td>
+<td>squelch level, 0 = open to 9 = tight. B opens at the radio core's noise threshold for the level, with its hysteresis (<code>radio/radio_squelch.h</code>), so both receivers open on the same signal</td>
+</tr>
+<tr>
+<td>7</td>
+<td>1</td>
+<td>RX tone type (<code>tone_type_t</code>)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>2</td>
+<td>RX tone value (<code>subtone_t.value</code>)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1</td>
+<td>DMR <abbr class="gl" tabindex="0" title="A number from 0 to 15 a DMR channel uses. Radios only hear calls with their color code." data-more="../user/22-glossary.html#t-color-code">color code</abbr></td>
+</tr>
+<tr>
+<td>11</td>
+<td>1</td>
+<td>DMR <abbr class="gl" tabindex="0" title="One of the two time slots of a DMR channel, TS1 and TS2." data-more="../user/22-glossary.html#t-timeslot">timeslot</abbr> (1, 2)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>4</td>
+<td>our <abbr class="gl" tabindex="0" title="The number that identifies your radio on DMR. Amateur IDs come from RadioID.net." data-more="../user/22-glossary.html#t-dmr-id">DMR ID</abbr></td>
+</tr>
+<tr>
+<td>16</td>
+<td>4</td>
+<td>the channel's talk group, 0 = none</td>
+</tr>
+<tr>
+<td>20</td>
+<td>1</td>
+<td>n, the <abbr class="gl" tabindex="0" title="The talkgroups a channel listens to. The codeplug calls it the RX group list." data-more="../user/22-glossary.html#t-listen-list">RX group list</abbr>'s groups (0 to 16)</td>
+</tr>
+<tr>
+<td>21</td>
+<td>4</td>
+<td>reserved, 0</td>
+</tr>
+<tr>
+<td>25</td>
+<td>4 n</td>
+<td>the groups</td>
+</tr>
+</tbody>
+</table></div>
+<p>On DMR, B decodes the calls itself. It plays a call to one of the groups, to the talk group, or a <abbr class="gl" tabindex="0" title="A DMR call to one radio." data-more="../user/22-glossary.html#t-private-call">private call</abbr> to our ID.</p>
+<h3 id="22-status">2.2 STATUS</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Size</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>bit 0 on its settings, 1 active (FM: squelch open with the right tone; DMR: a call for us), 2 DMR, 3 a group call, 4 heard (active and its audio on)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td><abbr class="gl" tabindex="0" title="Received signal strength indicator: how strong the received signal is, in dBm." data-more="../user/22-glossary.html#t-rssi">RSSI</abbr> (dBm, signed)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>noise</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4</td>
+<td>DMR source ID</td>
+</tr>
+<tr>
+<td>8</td>
+<td>4</td>
+<td>DMR destination ID</td>
+</tr>
+<tr>
+<td>12</td>
+<td>1</td>
+<td>reserved</td>
+</tr>
+</tbody>
+</table></div>
+<p>B sends one on every change, and at least every 500 ms.</p>
+<h3 id="23-the-debug-link-through-a">2.3 The debug link, through A</h3>
+<p>B serves debug link commands (<a href="debuglink.html">debuglink.md</a> 3) with the same command numbers and reply formats as A,
+for what it has: no display, keys, radio core or storage. The host reaches it through A's <code>DL_CMD_RX2</code> FORWARD
+(<a href="debuglink.html">debuglink.md</a> 3.22), one command at a time, while both SoCs run on.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tag</td>
+<td>chosen by A for each request; B's reply parts carry it. A drops parts with another tag</td>
+</tr>
+<tr>
+<td>part</td>
+<td>bits 0-6 the part's index from 0, bit 7 the last part</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A request is one part: the command byte and its payload, at most 94 bytes. Through A's <code>FORWARD</code> the payload is at
+most 62 bytes (debuglink.md 3.22).</li>
+<li>B's reply is the reply payload, status byte first, at most 1023 bytes (A's reply adds its own status), cut into parts
+of up to 94 bytes, sent in order. B answers one request at a time, in its link task, between its <code>STATUS</code> frames.</li>
+<li>A waits up to 1 s for the last part. A missing part, a wrong index or the timeout ends the request: A answers the
+host <code>DL_ST_UNAVAILABLE</code> (4).</li>
+<li>What B serves (<code>core/rx2/rx2_dl.c</code>): PING, VERSION, GET_DIAG, RESET_COUNTERS, GET_LOG, GET_VIEW (B's own sections),
+INFO_CHIP, READ_MEM, REBOOT (normal only), CRASH and CHIP_REG (its own <abbr class="gl" tabindex="0" title="Radio frequency: the signal in the air, as opposed to audio or data inside the radio." data-more="../user/22-glossary.html#t-rf">RF</abbr> chips, as A numbers
+them, and peek and poke). Anything else is <code>DL_ST_UNKNOWN_CMD</code> (1) from B.</li>
+<li>REBOOT takes the chip UID's low word as its token, as on A. When B can't read its UID (INFO_CHIP answers
+<code>DL_ST_UNAVAILABLE</code>), it takes the bridge's token <code>0x47445242</code> instead. While B keys A's PA or transmits for A
+(2.4), REBOOT is refused (<code>DL_REBOOT_TX</code>), as A refuses while it transmits, and so are CHIP_REG writes.</li>
+<li>A restart or crash test runs 50 ms after its reply has gone out.</li>
+<li>B's log (<code>dlog</code>) is its own ring, read with GET_LOG. The <code>LOG</code> frames B sends at start-up go to A's log as before.</li>
+<li>B's server is built in unless the board's build turns it off; without it, B answers every command
+<code>DL_ST_UNKNOWN_CMD</code>, and A's <code>FORWARD</code> passes that status on.</li>
+</ul>
+<h3 id="24-b-as-as-second-dmr-transmitter">2.4 B as A's second DMR transmitter</h3>
+<p>On a board where B has a transmitter of its own, A can send DMR on it while its own modem goes on receiving: a single
+frequency repeater's repeat (<a href="sfr.html">sfr.md</a> 3 item 7). The modem A's core gets is A's own with the transmit calls
+(<code>tx_begin</code>, <code>tx_queue</code>, <code>tx_listen</code>, <code>tx_end</code>, <code>tx_abort</code>, <code>set_embedded_lc</code>) sent to B while the split is on, and
+B's transmit events passed back to the core's callback (<code>core/rx2/rx2_dmr.c</code>, both ends).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Op</th>
+<th>Name</th>
+<th>Fields</th>
+<th>B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x01</td>
+<td><code>SPLIT</code></td>
+<td>u8 on, i8 color code</td>
+<td>on: stops its own receiving and takes the role; off: back to A's last <code>TUNE</code></td>
+</tr>
+<tr>
+<td>0x02</td>
+<td><code>ARM</code></td>
+<td>u32 Hz (0 = disarm), u8 power level</td>
+<td>receives there in DMR (the modem's slot timing comes from the inbound bursts) and keys its PA per burst there, with its own calibration</td>
+</tr>
+<tr>
+<td>0x03</td>
+<td><code>BEGIN</code></td>
+<td>u8 timing, i8 slot, u8 access</td>
+<td><code>tx_begin</code>; refused: a <code>TX_REJECTED</code> event</td>
+</tr>
+<tr>
+<td>0x04</td>
+<td><code>BURST</code></td>
+<td>u8 kind, u8 voice index, u8 flags (bit 0 host <abbr class="gl" tabindex="0" title="Cyclic redundancy check: a checksum that detects damaged data." data-more="../dev/glossary.html#t-crc">CRC</abbr>), u8 sync override, u8 length, the payload</td>
+<td><code>tx_queue</code></td>
+</tr>
+<tr>
+<td>0x05</td>
+<td><code>END</code></td>
+<td>none</td>
+<td><code>tx_end</code></td>
+</tr>
+<tr>
+<td>0x06</td>
+<td><code>ABORT</code></td>
+<td>none</td>
+<td><code>tx_abort</code></td>
+</tr>
+<tr>
+<td>0x07</td>
+<td><code>EMB</code></td>
+<td>9 bytes</td>
+<td><code>set_embedded_lc</code></td>
+</tr>
+<tr>
+<td>0x08</td>
+<td><code>LISTEN</code></td>
+<td>none</td>
+<td><code>tx_listen</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>DMR_EV</code>: u8 kind, i8 slot, u8 queue space, u8 state (bit 0 ready: split and armed; bit 1 transmitting), u8 bursts
+taken. Kind is the modem's event for <code>TX_SLOT_STARTED</code>, <code>TX_DONE</code> and <code>TX_REJECTED</code>, or 0x80 for the state alone,
+which B sends on a change and every 200 ms while split. Bursts taken counts every <code>BURST</code> B received (mod 256): A
+counts the bursts still on the link against the space B reported.</p>
+<ul>
+<li>No <code>tx_fill</code>: its answer can't wait for the link, so A's caller queues the burst instead.</li>
+<li>A's <code>tx_begin</code> waits (returns false) until B reports ready. Not ready 1.5 s after the split, or the link down, and A
+turns the split off and transmits itself.</li>
+<li>A transmission B goes quiet on for 600 ms, or the link down, ends at A with <code>TX_DONE</code> (after <code>tx_end</code>) or
+<code>TX_REJECTED</code>, so the core never waits for an event that won't come.</li>
+<li><code>HELLO_REQ</code> ends the role at B (A restarted).</li>
+<li>A's radio keys B's transmitter instead of its own while the split is on (<code>ARM</code> from its <code>tx()</code>). Its <code>tx_off()</code>
+leaves B armed: B goes on receiving there for the slot timing and keys nothing without a <code>BEGIN</code>. The split's end
+disarms it.</li>
+<li>At the split A arms B at once on its receive frequency (the board's <code>listen</code>), so B's modem has the inbound slot
+timing before the first repeat is begun. An aligned <code>BEGIN</code> with nothing heard takes the modem's own timing (the
+repeat landed 12 ms off the grid).</li>
+<li>A's <code>set_cc_filter</code> goes to B too (<code>SPLIT</code> with the new code, then <code>ARM</code> again): with a stale code B heard nothing
+and fell back to its own timing.</li>
+<li>A's <abbr class="gl" tabindex="0" title="Single frequency repeater. It repeats a call from one timeslot on the other timeslot of the same frequency. In MMDVM SFR the hotspot repeats, turned on by its host. In standalone SFR a channel set up in the codeplug repeats on its own, or talks through one." data-more="sfr.html">SFR</abbr> doesn't check its inbound bursts for its own echo while split: A's chip sends nothing, and the repeat runs
+about 180 ms behind (no <code>tx_fill</code>), close enough that a call of silence matched its own copy from the superframe
+before (gotchas 14.2).</li>
+<li>One <code>BURST</code> frame is 40 bytes, about 3.5 ms at 115200: well inside a repeat's 90 ms.</li>
+</ul>
+<h2 id="3-timing">3. Timing</h2>
+<ul>
+<li>A sends <code>HELLO_REQ</code> every second until B answers.</li>
+<li>A counts B as down after 1.5 s without a frame. The core then alternates A's receiver.</li>
+<li>A sends a <code>TUNE</code> again when it has no good <code>ACK</code> after 300 ms.</li>
+<li>When B comes back, A sends its settings and audio state again.</li>
+<li>A drops a <code>TUNE</code> with the same settings as the last one.</li>
+</ul>
+<h2 id="4-updating-b">4. Updating B</h2>
+<p>B has no USB or PC connector of its own. Its first install goes through its IAP loader. Later ones go through A, by
+one of two routes. Both send B to its first stage with <code>STUB</code> and end with the same exit sequence (4.1).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>A runs</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stub pass-through (4.2)</td>
+<td>its <abbr class="gl" tabindex="0" title="A small program that runs on the radio in place of the firmware so the computer can read or write flash without the stock bootloader." data-more="../dev/glossary.html#t-stub">stub</abbr>, after <code>--rfoundry-enter</code></td>
+<td><code>stubtool.py --board &lt;the second SoC's board&gt;</code>, the web flasher</td>
+</tr>
+<tr>
+<td>Bridge (below)</td>
+<td>RadioFoundry</td>
+<td><code>stubtool.py --via-bridge</code>: a debug route to load B again and again without restarting A</td>
+</tr>
+</tbody>
+</table></div>
+<p>The bridge:</p>
+<ol>
+<li>The host asks A's <abbr class="gl" tabindex="0" title="RadioFoundry&#x27;s USB serial protocol for reading state and driving the radio from a computer." data-more="../dev/debug-link.html">debug link</abbr> for the bridge (<code>DL_CMD_RX2</code> BRIDGE, <a href="debuglink.html">debuglink.md</a> 3.22).</li>
+<li>After the reply, A sends <code>STUB</code>. B writes <code>STAY</code> (0x53544159) at 0x0004FFF8, goes back to the loader's clock, sets
+UART3 to the first stage's divisor (20, 4.2 step 3) and jumps to its first stage at 0x0300C000 (<a href="https://github.com/radiofoundry/radiofoundry/blob/main/boot/README.md">boot/README.md</a>). A sends <code>RESET</code> instead when B's
+<code>HELLO</code> lacks flag bit 1: a B application from before the flag kept its own <abbr class="gl" tabindex="0" title="Universal asynchronous receiver transmitter: a serial port." data-more="../dev/glossary.html#t-uart">UART</abbr> divisor, wrong at the loader's
+clock. B then restarts, and its first stage makes its ten start-up offers.</li>
+<li>A copies bytes between the PC cable (UART1) and the link (UART3) both ways. Its transmitter stays off, and it feeds
+its watchdog.</li>
+<li>B's first stage sees <code>STAY</code> and offers the boot <abbr class="gl" tabindex="0" title="Read-only memory: code fixed in the chip." data-more="../dev/glossary.html#t-rom">ROM</abbr>'s handshake on the link for up to a minute. The host answers
+through A and loads the stub, which is told to stay on UART3.</li>
+<li>The host writes B's image and restarts B (<code>--boot reset</code>).</li>
+<li>The host ends the bridge with the exit sequence (4.1): A restarts at once. Without it, A restarts 10 s after the
+host's last byte, or after 90 s if the host never sends one. It finds B again with <code>HELLO_REQ</code>. Bytes from B don't
+count: its handshake offers go on until the host answers.</li>
+</ol>
+<p>The link runs at 115200 baud on the bridge. On the pass-through the host moves the cable to the UARTs' real rate
+while A's stub passes (4.2, step 3).</p>
+<h3 id="41-the-exit-sequence">4.1 The exit sequence</h3>
+<p>The host sends <code>7E E7 81 18</code> with quiet on the cable before and after it (at least 2 ms for the bridge, the guard the
+host gave for the pass-through), and nothing else. A sees those 4 bytes as a burst of their own and does not pass them
+to B. The bridge then restarts A after what is still on its way out has gone; the pass-through gives the cable back to
+A's stub (4.2). The bytes match no frame either route carries (the boot ROM's start <code>02</code> or <code>00</code>, the debug link's
+<code>A5 5A</code>, the stub's frames), and a burst of exactly these 4 bytes between two quiet gaps is not part of a longer
+message. A serial break does not end either route: the cable's <abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">RX</abbr> line is also the PTT line, and a press or a loose
+plug must not end a write half done. <code>stubtool.py</code> and the web flasher send the sequence when they are done with B.
+Without a host, B's first stage starts B's application again after the minute; A restarts after the bridge's timeout,
+and stays in its stub on the pass-through until the radio is switched off.</p>
+<h3 id="42-the-stub-pass-through">4.2 The stub pass-through</h3>
+<p>A's stub passes the cable through to the link (stub protocol 8, request <code>0F</code> PASS, <code>stub/PROTOCOL.md</code>). A's
+RadioFoundry plays no part, so this route works whatever runs on A, as long as the stub loads.</p>
+<ol>
+<li>The host loads A's stub as for any A update (<code>--rfoundry-enter</code>) and configures it.</li>
+<li>It gives UART3 its pins: bits 13 and 14 of IO_DIPLEX0 (0x11000034) set, by a read and a write of the word.</li>
+<li>It sends PASS with UART3's base (0x14090000), no time-out and its guard (10 ms). A's stub replies <code>05</code> and from
+then on copies bytes both ways. It has no buffer of its own: a byte from B goes to the cable when the cable can take
+it, and a byte from the host waits until UART3 can send it. Each side's UART <abbr class="gl" tabindex="0" title="First in, first out: a queue of data between a producer and a consumer." data-more="../dev/glossary.html#t-fifo">FIFO</abbr> (16 bytes) takes the slack, so the
+host must send no faster than UART3 sends. The UARTs have whole divisors only: at the stub's 36 MHz clock the
+nearest to 115200 is 112500 (36 MHz / (16 x 20)), and a 4 <abbr class="gl" tabindex="0" title="Kilobytes (1024 bytes)." data-more="../dev/glossary.html#t-kb">KB</abbr> write request sent at 115200 overflows A's FIFO part way.
+So after the <code>05</code> the host sets the cable to the clock over 16 times the nearest whole divisor (the clock measured
+when it configured the stub), when that differs from 115200 by more than 0.5 %, and back to 115200 after the exit
+sequence (step 6). Some cable drivers accept 112500 but keep sending at 115200, so the host also paces: while A
+passes, it sends a request longer than 128 bytes in 128-byte writes at no more than 96 % of UART3's rate on
+average, and never catches up after a late write. B's application (before its jump) and B's first stage set UART3
+to the same divisor, 20, and B's stub keeps that divisor. At 19 (118421 baud) B would send 5.3 % fast, and A's
+stub would read bit 7 of B's bytes wrong. A B image from before divisor 20 still sets 19: its first stage's acks
+arrive as <code>82 05 80 03</code>, which the host takes as the ack, and the host asks for its stub's damaged replies again
+until the new image is in.</li>
+<li>The host sends <code>STUB</code> through it. B goes to its first stage as in step 2 of the bridge. A B still in a stub from an
+earlier run says nothing; the host then sends <code>HELLO</code>, and uses that stub if it answers.</li>
+<li>The host loads B's stub, writes B's image and restarts B (<code>--boot reset</code>), as in steps 4 and 5 of the bridge.</li>
+<li>It sends the exit sequence (4.1). A's stub sends what B still had, replies <code>05</code> with why = 1, and answers requests
+again with the configuration it had before PASS. The host then restarts A.</li>
+</ol>
+</div>
+		<nav class="prev-next"></nav>
+		<p class="muted small"><a href="https://github.com/radiofoundry/radiofoundry/blob/main/docs/spec/rx2-link.md">Vedi il sorgente di questa pagina</a></p>
+	</article>
+	<aside class="doc-toc" aria-label="In questa pagina">
+		<p class="eyebrow">In questa pagina</p>
+		<ul><li class="l2"><a href="#1-frames">1. Frames</a></li><li class="l2"><a href="#2-messages">2. Messages</a></li><li class="l3"><a href="#21-tune">2.1 TUNE</a></li><li class="l3"><a href="#22-status">2.2 STATUS</a></li><li class="l3"><a href="#23-the-debug-link-through-a">2.3 The debug link, through A</a></li><li class="l3"><a href="#24-b-as-as-second-dmr-transmitter">2.4 B as A&#x27;s second DMR transmitter</a></li><li class="l2"><a href="#3-timing">3. Timing</a></li><li class="l2"><a href="#4-updating-b">4. Updating B</a></li><li class="l3"><a href="#41-the-exit-sequence">4.1 The exit sequence</a></li><li class="l3"><a href="#42-the-stub-pass-through">4.2 The stub pass-through</a></li></ul>
+	</aside>
+</div>
+
+</main>
+<footer class="site-footer">
+	<div class="wrap footer-help">
+		<a class="help-card" href="https://discord.gg/V5qZWtJwXk" target="_blank" rel="noopener">
+			<span class="icon icon-discord help-card-icon" aria-hidden="true"></span>
+			<span><strong>Unisciti al Discord di RadioFoundry</strong><span class="small muted">Chat dal vivo, aiuto con la tua radio e novità sui rilasci.</span></span>
+		</a>
+		<a class="help-card" href="https://www.facebook.com/groups/radiofoundry/" target="_blank" rel="noopener">
+			<span class="icon icon-facebook help-card-icon" aria-hidden="true"></span>
+			<span><strong>Unisciti alla comunità RadioFoundry</strong><span class="small muted">Domande, aiuto con la tua radio e novità, su Facebook.</span></span>
+		</a>
+		<a class="help-card" href="https://github.com/radiofoundry/radiofoundry/issues/new/choose" target="_blank" rel="noopener">
+			<span class="icon icon-github help-card-icon" aria-hidden="true"></span>
+			<span><strong>Hai trovato un bug? Vuoi che la tua radio sia supportata?</strong><span class="small muted">Apri una segnalazione su GitHub.</span></span>
+		</a>
+	</div>
+	
+	<div class="wrap footer-row">
+		<p>RadioFoundry ha licenza MIT · <a href="https://github.com/radiofoundry/radiofoundry">Codice sorgente</a> · <a href="https://discord.gg/V5qZWtJwXk" target="_blank" rel="noopener">Discord</a> · <a href="https://www.facebook.com/groups/radiofoundry/" target="_blank" rel="noopener">Comunità</a> · <a href="../../../it/docs/index.html">Documenti</a></p>
+		<p class="build-stamp"><a href="https://github.com/radiofoundry/radiofoundry/commits/main">Novità</a> · <a href="https://github.com/radiofoundry/radiofoundry/commit/">unknown</a> · <time datetime="2026-12-20T00:21Z">2026-12-20 00:21 UTC</time></p>
+	</div>
+</footer>
+<script type="module" src="../../../static/js/site.js?v=8084c27feb"></script>
+
+</body>
+</html>

@@ -1,0 +1,1091 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YSF on the air · RadioFoundry</title>
+<meta name="description" content="Open-source multi-mode firmware for digital radios.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RadioFoundry">
+<meta property="og:title" content="YSF on the air · RadioFoundry">
+<meta property="og:description" content="Open-source multi-mode firmware for digital radios.">
+<meta property="og:url" content="https://radiofoundry.org/docs/spec/ysf-air.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://radiofoundry.org/static/img/social.png?v=8084c27feb">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="The radios RadioFoundry runs on, each showing a different screen.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py unknown">
+<link rel="alternate" hreflang="en" href="https://radiofoundry.org/docs/spec/ysf-air.html">
+<link rel="alternate" hreflang="es" href="https://radiofoundry.org/es/docs/spec/ysf-air.html">
+<link rel="alternate" hreflang="it" href="https://radiofoundry.org/it/docs/spec/ysf-air.html">
+<link rel="alternate" hreflang="zh" href="https://radiofoundry.org/zh/docs/spec/ysf-air.html">
+<link rel="alternate" hreflang="x-default" href="https://radiofoundry.org/docs/spec/ysf-air.html">
+<link rel="icon" href="../../static/img/icon.svg?v=8084c27feb" type="image/svg+xml">
+<link rel="icon" href="../../static/img/icon-32.png?v=8084c27feb" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../static/img/apple-touch-icon.png?v=8084c27feb">
+<link rel="stylesheet" href="../../static/css/tokens.css?v=8084c27feb">
+<link rel="stylesheet" href="../../static/css/site.css?v=8084c27feb">
+<script>try{var t=localStorage.getItem("rfoundry-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="page-doc" data-root="../../" data-home="../../" data-gl-more="More"><div style="background:#b45309;color:#fff;padding:8px 12px;text-align:center;font:14px/1.4 sans-serif">Test build of the P25 AES branch (feat/p25-aes), not the official RadioFoundry site. Use the Codeplug Editor with firmware built from the same branch.</div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+	<div class="wrap header-row">
+		<a class="brand" href="../../index.html">
+			<img src="../../static/img/icon.svg?v=8084c27feb" alt="" width="28" height="28">
+			<span>Radio<b>Foundry</b></span>
+		</a>
+		<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+		<nav id="site-nav" class="site-nav" aria-label="Main"><a href="../../radios/index.html">Radios</a><a href="../../features/index.html">Features</a><a href="../../flash/index.html">Install</a><a href="../../codeplug/index.html">Codeplug</a><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../screenshots/index.html">Screenshots</a><a href="../../tools/index.html">Tools</a><a href="../../support/index.html">Support</a></nav>
+		<div class="header-tools">
+			<details class="lang-switch"><summary aria-label="Language" title="Language">EN</summary><nav aria-label="Language"><a href="../../docs/spec/ysf-air.html" aria-current="true" lang="en" hreflang="en" data-hint="This site is also in English." data-go="View in English" data-no="No, thanks">English</a><a href="../../es/docs/spec/ysf-air.html" lang="es" hreflang="es" data-hint="Este sitio también está en español." data-go="Ver en español" data-no="No, gracias">Español</a><a href="../../it/docs/spec/ysf-air.html" lang="it" hreflang="it" data-hint="Questo sito è disponibile anche in italiano." data-go="Leggi in italiano" data-no="No, grazie">Italiano</a><a href="../../zh/docs/spec/ysf-air.html" lang="zh" hreflang="zh" data-hint="本站也提供简体中文版。" data-go="查看简体中文版" data-no="不用了，谢谢">简体中文</a></nav></details>
+			<button class="theme-toggle" type="button" aria-label="Switch light and dark" title="Switch light and dark">◐</button>
+		</div>
+	</div>
+</header>
+<main id="main">
+<div class="wrap doc-layout">
+	<aside class="doc-side" aria-label="Specifications">
+		<p class="eyebrow"><a href="../../docs/index.html">Documentation</a> / Specifications</p>
+		<ul><li><a href="index.html">Specifications</a></li><li><a href="air-interface.html">Air interface</a></li><li><a href="airband-and-broadcast.html">Air band AM receive and broadcast FM receive</a></li><li><a href="aprs.html">APRS</a></li><li><a href="capabilities.html">Capabilities</a></li><li><a href="channel-modes.html">Channel modes</a></li><li><a href="codec-dm1701.html">DM-1701: hosting the AMBE+2 codec</a></li><li><a href="codec-dm1801pro.html">DM-1801 Pro: the AMBE+2 codec and how it is called</a></li><li><a href="codec-dm32.html">DM-32UV: hosting the AMBE+2 codec</a></li><li><a href="codec-md380.html">MD-380: hosting the AMBE+2 codec</a></li><li><a href="codec-md9600.html">MD-9600: hosting the AMBE+2 codec</a></li><li><a href="codec-mduv380.html">MD-UV380 / MD-UV390: hosting the AMBE+2 codec</a></li><li><a href="codec-placement.html">Codec placement: moving the stock codec to where RadioFoundry wants it</a></li><li><a href="codeplug-native.html">Native codeplug (draft)</a></li><li><a href="codeplug-port.html">Codeplug port: vendor codeplug to RadioFoundry</a></li><li><a href="codeplug-settings.html">Codeplug settings area</a></li><li><a href="codeplug-stock-anytone.html">Stock AnyTone codeplugs</a></li><li><a href="codeplug-stock-tyt.html">Stock TYT-family codeplugs</a></li><li><a href="cps-fast.html">Fast codeplug protocol</a></li><li><a href="cps-protocol.html">CPS protocol</a></li><li><a href="crash-log.html">Crash log</a></li><li><a href="debuglink.html">USB debug link</a></li><li><a href="display-st7789.html">ST7789-class panel on the i8080 bus</a></li><li><a href="dm32-migration.html">DM-32UV flashing and migration from the vendor firmware</a></li><li><a href="dm32-stock-codeplug.html">DM-32UV stock codeplug</a></li><li><a href="dm32-stock-cps.html">DM-32UV vendor programming protocol (interop facts)</a></li><li><a href="dmr-data.html">DMR data services</a></li><li><a href="dmr-emergency.html">DMR emergency</a></li><li><a href="dmr-modem.html">DMR modem behavior and the `dmr_modem` HAL contract</a></li><li><a href="dmr-roaming.html">DMR repeater roaming</a></li><li><a href="dmr-trunking-codeplug.html">DMR Tier III in the codeplug</a></li><li><a href="dmr-trunking.html">DMR Tier III trunking (mobile station)</a></li><li><a href="dmr-voice.html">DMR voice calls</a></li><li><a href="gotchas.html">Gotchas: DMR modem and radio bring-up</a></li><li><a href="ham-trunking.html">Recommended ham trunked systems</a></li><li><a href="hardware-anytone.html">Anytone AT-D868UV / AT-D878UV / AT-D578UV hardware</a></li><li><a href="hardware-db25d.html">Radioddity DB25-D PRO hardware</a></li><li><a href="hardware-dm1701.html">Baofeng DM-1701 hardware (and its STM32 siblings)</a></li><li><a href="hardware-dm1801pro.html">Baofeng DM-1801 Pro hardware</a></li><li><a href="hardware-dm32.html">Baofeng DM-32UV hardware</a></li><li><a href="hardware-dm36.html">Baofeng DM-36 hardware</a></li><li><a href="hardware-md380.html">TYT MD-380 hardware (MD-390, Retevis RT3, and the &quot;G&quot; GPS models)</a></li><li><a href="hardware-md9600.html">TYT MD-9600 / Retevis RT90 hardware (mobile)</a></li><li><a href="hardware-mduv380.html">TYT MD-UV380 hardware (MD-UV390, Retevis RT3S, MD-UV390 Plus 10 W)</a></li><li><a href="hardware-rt10.html">Retevis RT10 hardware</a></li><li><a href="hardware-uv5r-chirp-image.html">CHIRP image of the Baofeng UV-5R</a></li><li><a href="hrc6000-registers.html">HR_C6000 register reference</a></li><li><a href="iddb-compact.html">Compact DMR ID database (format C)</a></li><li><a href="mbe-2400.html">The 2400 bit/s MBE codec</a></li><li><a href="mbe.html">The MBE voice core</a></li><li><a href="md380-migration.html">MD-380 migration from stock firmware</a></li><li><a href="mdns.html">mDNS and DNS-SD on the USB network link</a></li><li><a href="mmdvm-protocol.html">The MMDVM modem protocol, as a DMR-only radio must speak it</a></li><li><a href="modem-hrc6000.html">HR_C6000 as a DMR modem</a></li><li><a href="modem-hrc7000.html">HR_C7000 as a DMR modem</a></li><li><a href="modem-sct.html">SCT DMR basebands</a></li><li><a href="nand-blocks.html">Block-mapped NAND for the ID database</a></li><li><a href="nand-sectors.html">NOR-like sectors over NAND</a></li><li><a href="nxdn-codeplug.html">NXDN in the codeplug</a></li><li><a href="nxdn.html">NXDN</a></li><li><a href="open-firmware-cps.html">Open-firmware CPS interoperability</a></li><li><a href="p25-aes.html">P25 AES-256</a></li><li><a href="p25-codeplug.html">P25 in the codeplug</a></li><li><a href="p25-phase2.html">P25 Phase 2 receive</a></li><li><a href="p25-trunking.html">P25 trunking</a></li><li><a href="p25.html">P25</a></li><li><a href="pa-keyup.html">DMR PA key-up</a></li><li><a href="platform-hrc7000.html">HR_C7000 platform</a></li><li><a href="position.html">Position</a></li><li><a href="ppp.html">PPP on the serial host link</a></li><li><a href="qdmr-yaml.html">qdmr YAML codeplug</a></li><li><a href="radio-features.html">Everyday radio features</a></li><li><a href="radios.html">Radios: hardware survey and port plan</a></li><li><a href="rf-fd6818.html">FD6818 RF transceiver</a></li><li><a href="rf-wx4818n.html">WX4818N-class RF transceiver</a></li><li><a href="rx2-link.html">The second receiver&#x27;s link</a></li><li><a href="satellite.html">Satellite Tracking</a></li><li><a href="settings-store.html">Settings store and safe flash writes</a></li><li><a href="sfr.html">Single frequency repeater (SFR)</a></li><li><a href="snmp.html">SNMP agent</a></li><li><a href="spi-nand-lut.html">The factory block map over an SPI NAND</a></li><li><a href="split-duplex.html">Split duplex repeater (two radios as one duplex MMDVM modem)</a></li><li><a href="stub-at32f43x.html">AT32F43x flash stub</a></li><li><a href="stub-entry.html">Stub entry</a></li><li><a href="stub-gd32f30x.html">GD32F30x flash stub</a></li><li><a href="stub-stm32f4.html">STM32F4 flash stub</a></li><li><a href="support-info.html">Support info</a></li><li><a href="tcp-services.html">TCP services on the USB network link</a></li><li><a href="temperature.html">Temperature sensors and the fan</a></li><li><a href="tftp.html">TFTP codeplug access on the USB network link</a></li><li><a href="ui.html">The user interface</a></li><li><a href="usb-audio.html">Analog and DMR voice over USB: feasibility and design</a></li><li><a href="usb-network.html">USB network personality and the IP gateway</a></li><li><a href="watchdog.html">Hardware watchdog</a></li><li><a href="ysf-air.html" aria-current="page">YSF on the air</a></li><li><a href="ysf-app.html">YSF applications: voice codecs, positions, messages, rooms</a></li><li><a href="ysf-codeplug.html">YSF in the codeplug</a></li><li><a href="ysf.html">YSF (C4FM)</a></li><li><a href="zone-share.html">Zone sharing over DMR data</a></li></ul>
+	</aside>
+	<article class="prose doc-body">
+		
+		<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 The RadioFoundry Authors -->
+<h1 id="ysf-on-the-air">YSF on the air</h1>
+<p>YSF (C4FM) as it is sent: modulation, frame, channels, and every data type (DN, VW, V/D mode 1, data at full rate),
+whatever RadioFoundry sends or <abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receives</abbr> of it today. The voice codecs, positions, messages and rooms are in
+<a href="ysf-app.html">ysf-app.md</a>. What the firmware does is in <a href="ysf.html">ysf.md</a>; the <abbr class="gl" tabindex="0" title="The radio&#x27;s programming: channels, zones, contacts, talkgroup lists, DMR ID." data-more="../dev/cps-and-codeplug.html">codeplug</abbr> records are in
+<a href="ysf-codeplug.html">ysf-codeplug.md</a>.</p>
+<h2 id="1-sources-and-evidence">1. Sources and evidence</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mark</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S</strong></td>
+<td>The maker's published standard, &quot;Amateur Radio Digital Standards&quot;, rev. 1.02 (2015, 38 pages), read for this document; section numbers as S 4.4. No copy was found on the maker's own site, and no later revision</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>TIA-102.BAAA (P25 full-rate voice frame) and TIA-102.BABA (its <abbr class="gl" tabindex="0" title="DVSI&#x27;s voice codec used by DMR. Not part of RadioFoundry. Taken from each radio&#x27;s stock firmware." data-more="../dev/codec.html">vocoder</abbr>)</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>Measured by PR #833 (MIT), which found VW's voice frame: one commercial portable, 2 m, 511 VW and 619 DN frames</td>
+</tr>
+<tr>
+<td><strong>M</strong></td>
+<td>Measured for this document, 1.1</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>Earlier off-air captures: the radios of 1.1, portable 2, one commercial repeater and its node</td>
+</tr>
+<tr>
+<td><strong>?</strong></td>
+<td>Unknown or unconfirmed</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="11-the-captures-for-this-document">1.1 The captures for this document</h3>
+<p>HackRF at 2 <abbr class="gl" tabindex="0" title="Mobile station: the radio, as opposed to the base station (BS)." data-more="../dev/glossary.html#t-ms">MS</abbr>/s, 100 kHz off the channel, 70 cm simplex, no clipped samples. They hold a station's callsign, voice
+and (some) position and are not committed. The test vectors (12) use made-up content. The radios are numbered, not
+named; the model byte each sends (<a href="ysf-app.html">ysf-app.md</a> 2) tells them apart.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Radio</th>
+<th>Overs</th>
+<th>Frames synced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>portable 1, DN</td>
+<td>1</td>
+<td>88</td>
+</tr>
+<tr>
+<td>portable 1, VW</td>
+<td>3 (the first begun before the capture) and 2</td>
+<td>86 and 122</td>
+</tr>
+<tr>
+<td>base radio, DN</td>
+<td>2</td>
+<td>49 and 97</td>
+</tr>
+<tr>
+<td>base radio, VW</td>
+<td>1</td>
+<td>74, and one more the capture tool missed, recovered by hand</td>
+</tr>
+</tbody>
+</table></div>
+<p>Portable 1 sends model byte <code>0x33</code>, the base radio <code>0x27</code>, portable 2 <code>0x2B</code>. Every FICH of the synced frames decoded.</p>
+<h3 id="12-relation-to-pr-833">1.2 Relation to PR #833</h3>
+<p>This page and <a href="ysf-app.html">ysf-app.md</a> add to PR #833's specification (<code>ysf-modem.md</code>), which covers one implementation.
+The captures here, from other radios, confirm:</p>
+<ul>
+<li>VW's voice frame: words, <abbr class="gl" tabindex="0" title="Forward error correction: extra bits that let the receiver repair errors without a resend." data-more="../dev/glossary.html#t-fec">FEC</abbr>, scrambling, interleave, no whitening.</li>
+<li>VW's frame numbers, the place of CSD3 and the zero pad, from two models.</li>
+<li>The FICH fields, CSD contents and <abbr class="gl" tabindex="0" title="Cyclic redundancy check: a checksum that detects damaged data." data-more="../dev/glossary.html#t-crc">CRC</abbr> order it gives.</li>
+</ul>
+<p>They extend it with the standard's own VW layout, the message in DN's FN 6 and 7 (there unexplained), positions, FT 7,
+lower case radio IDs, the rooms and Group Monitor. Where the two disagree (the portable's deviation, the carrier
+after the terminator, the preamble's phase), both values are given.</p>
+<h2 id="2-modulation">2. Modulation</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modulation</td>
+<td>four-level FM, 4800 symbols/s (9600 bit/s)</td>
+<td>S, M</td>
+</tr>
+<tr>
+<td>Dibit to level</td>
+<td><code>01</code> +3, <code>00</code> +1, <code>10</code> -1, <code>11</code> -3; +3 is the higher frequency</td>
+<td>S, M</td>
+</tr>
+<tr>
+<td>Deviation, wide (FICH DEV 0)</td>
+<td>±900 / ±2700 Hz nominal</td>
+<td>S</td>
+</tr>
+<tr>
+<td>Deviation, narrow (FICH DEV 1)</td>
+<td>±450 / ±1350 Hz</td>
+<td>S; not captured</td>
+</tr>
+<tr>
+<td>Pulse</td>
+<td>root raised cosine, roll-off 0.2, at both ends</td>
+<td>S</td>
+</tr>
+</tbody>
+</table></div>
+<p>Outer deviation as measured:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Radio</th>
+<th>M</th>
+<th>B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>portable 1</td>
+<td>2.75 kHz</td>
+<td>2.50 kHz</td>
+</tr>
+<tr>
+<td>base radio</td>
+<td>2.63 kHz</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>M is a least-squares fit of the matched-filter output to the decided symbols, scaled by a 2700 Hz reference signal
+that the same fit reads as 2753 Hz. Why M and B differ for portable 1 is not known (?). S 3.3 allows a transmitter at
+most ±4950 Hz of deviation, 5 <abbr class="gl" tabindex="0" title="Parts per million: a frequency error as a fraction of the frequency. At 450 MHz, 1 ppm is 450 Hz." data-more="../dev/glossary.html#t-ppm">ppm</abbr> of symbol rate error and a modulation accuracy of 10 % (how measured, it doesn't
+say).</p>
+<h2 id="3-frame">3. Frame</h2>
+<p>480 symbols, 960 bits, 100 ms, continuous. Bits go most significant first. In VW portable 1 and the base radio hold
+100 ms between syncs through each over.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symbols</th>
+<th>Bits</th>
+<th>Part</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-19</td>
+<td>0-39</td>
+<td>Sync <code>D4 71 C9 63 4D</code></td>
+</tr>
+<tr>
+<td>20-119</td>
+<td>40-239</td>
+<td>FICH (4)</td>
+</tr>
+<tr>
+<td>120-479</td>
+<td>240-959</td>
+<td>Payload: five subframes of 72 symbols (144 bits)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Payload by frame type:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Frame</th>
+<th>Each subframe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Header, terminator (FI 0, 2)</td>
+<td>72 bits of CSD1, 72 bits of CSD2</td>
+</tr>
+<tr>
+<td>V/D mode 1 (DT 0)</td>
+<td>72 bits of one DCH unit, 72 bits of voice</td>
+</tr>
+<tr>
+<td>Data at full rate (DT 1)</td>
+<td>72 bits of each of two DCH units</td>
+</tr>
+<tr>
+<td>V/D mode 2, &quot;DN&quot; (DT 2)</td>
+<td>40 bits of the DCH, 104 bits of voice</td>
+</tr>
+<tr>
+<td>Voice at full rate, &quot;VW&quot; (DT 3)</td>
+<td>one 144-bit voice frame (8); the first communications frame differs (8.3)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-fich">4. FICH</h2>
+<p>32 bits of fields and a CRC-16, as four Golay (24,12) words; four zero tail bits; the convolutional code (5.2); 100
+dibits interleaved in 5 columns (5.3). Not whitened.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bits (31 first)</th>
+<th>Field</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>31-30</td>
+<td>FI</td>
+<td>0 header, 1 communications, 2 terminator, 3 test</td>
+</tr>
+<tr>
+<td>29-28</td>
+<td>CS</td>
+<td>2 in every frame heard (M, B)</td>
+</tr>
+<tr>
+<td>27-26</td>
+<td>CM</td>
+<td>0 group, 1 radio ID, 3 individual</td>
+</tr>
+<tr>
+<td>25-24, 23-22</td>
+<td>BN, BT</td>
+<td>block number and total (data)</td>
+</tr>
+<tr>
+<td>21-19, 18-16</td>
+<td>FN, FT</td>
+<td>frame number; the last one of the pattern</td>
+</tr>
+<tr>
+<td>15</td>
+<td></td>
+<td>reserved, 0</td>
+</tr>
+<tr>
+<td>14</td>
+<td>DEV</td>
+<td>0 wide, 1 narrow</td>
+</tr>
+<tr>
+<td>13-11</td>
+<td>MR</td>
+<td>S: 0 direct, 1 <strong>downlink</strong> (uplink not busy), 2 <strong>downlink</strong> (uplink busy). E: portable 1 sent 0 toward a repeater in its data; the repeater's and its node's frames carried 2. 1 never seen.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>VoIP</td>
+<td></td>
+</tr>
+<tr>
+<td>9-8</td>
+<td><abbr class="gl" tabindex="0" title="Data type: the field of a burst&#x27;s slot type that says what the burst carries (header, terminator, rate 1/2 block and so on)." data-more="../dev/glossary.html#t-dt">DT</abbr></td>
+<td>0 V/D mode 1, 1 data, 2 DN, 3 VW</td>
+</tr>
+<tr>
+<td>7</td>
+<td>SQL</td>
+<td>S 4.2.1: 0 squelch code enabled, 1 disabled. Radios with DG-ID 0 send SQL 0 and code 0, &quot;no value&quot; (M): that agrees with S. E: portable 1's room request carries DG-ID 127 (break out) with SQL 0, so the code is in use with SQL 0, as S says</td>
+</tr>
+<tr>
+<td>6-0</td>
+<td>DG-ID</td>
+<td>S: squelch code, 0 no value, 1-126, 127 break out. Radios use 0-99 as the DG-ID; S predates the name</td>
+</tr>
+</tbody>
+</table></div>
+<p>Golay (24,12): systematic, parity rows <code>C75 63B F68 7B4 3DA D99 6CD 367 DC6 A97 93E 8EB</code>. The (23,12) code of 8.1 is
+the same without the last parity bit.</p>
+<p>Values seen in voice calls (M): CS 2, CM 1, BN 0, BT 0, DEV 0, MR 0, VoIP 0, SQL 0, DG-ID 0 in every frame of both
+radios. FN and FT are in 7 and 8. The FICH's text in S 4.5 gives an interleave depth of 10; its figure 4-26 and every
+radio use 5 dibits by 20 (B).</p>
+<h2 id="5-coding-shared-by-the-data-channels">5. Coding shared by the data channels</h2>
+<h3 id="51-whitening-and-crc">5.1 Whitening and CRC</h3>
+<p>PN(9,5): the <abbr class="gl" tabindex="0" title="Exclusive or: a bit operation that flips bits where the other operand has a 1." data-more="../dev/glossary.html#t-xor">XOR</abbr> of the outputs 5 and 9 before, starting 1 0 0 1 0 0 1 1 1; it begins <code>93 D7 51 21 9C 2F 6C D0 EF 0F</code>.
+The content is whitened first and the <abbr class="gl" tabindex="0" title="Cyclic redundancy check: a checksum that detects damaged data." data-more="../dev/glossary.html#t-crc">CRC</abbr> taken over the whitened bytes (S figure 4-27; its figures 4-30 and 4-31
+leave the whitening out; B, M agree with 4-27). The CRC is x^16 + x^12 + x^5 + 1, register from zero, result inverted,
+high byte first; &quot;123456789&quot; gives <code>0xCE3C</code>.</p>
+<h3 id="52-convolutional-code">5.2 Convolutional code</h3>
+<p>Rate 1/2, constraint length 5, G1 = 1 + D^3 + D^4, G2 = 1 + D + D^2 + D^4, G1's bit first, four zero tail bits.</p>
+<h3 id="53-interleaving">5.3 Interleaving</h3>
+<p>Coded dibit i goes to channel position (i mod c) x 20 + floor(i / c).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Content</th>
+<th>Coded bits</th>
+<th>Columns c</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FICH</td>
+<td>4 bytes</td>
+<td>200</td>
+<td>5</td>
+</tr>
+<tr>
+<td>DCH, 80-bit</td>
+<td>10 bytes</td>
+<td>200</td>
+<td>5</td>
+</tr>
+<tr>
+<td>CSD, DCH, 160-bit</td>
+<td>20 bytes</td>
+<td>360</td>
+<td>9</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-callsign-data">6. Callsign data</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Content (<abbr class="gl" tabindex="0" title="The 7-bit character set of plain text." data-more="../dev/glossary.html#t-ascii">ASCII</abbr>, space padded)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSD1</td>
+<td>destination 10, source callsign 10</td>
+</tr>
+<tr>
+<td>CSD2</td>
+<td>downlink 10, uplink 10 (spaces when direct)</td>
+</tr>
+<tr>
+<td>CSD3</td>
+<td>four radio IDs of 5: Rem1 downlink, Rem2 uplink, Rem3 VoIP station, Rem4 source</td>
+</tr>
+</tbody>
+</table></div>
+<p>Through a repeater (E, one repeater, relayed data): CSD2 is the repeater's callsign twice, Rem1 and Rem2 its radio ID
+(lower case letters too), Rem3 spaces, Rem4 the sender's; CM 1, MR 2, VoIP 0. The node's own messages: destination
+<code>**********</code>, CM 0, MR 2, VoIP 1, CSD2 downlink only, Rem1 and Rem4 the node's number, Rem2 and Rem3 spaces (S has
+Rem3 as the VoIP station's number: not seen used). Relayed voice from the network is not captured (?).</p>
+<p>With CM 1 the destination is <code>*****</code> (everyone) and the sender's own radio ID. A radio ID is five characters and <strong>its
+letters can be lower case</strong>: portable 1 and the base radio captured have IDs with both cases (M). A receiver must not
+fold or reject them.</p>
+<h2 id="7-dn-vd-mode-2">7. DN (V/D mode 2)</h2>
+<h3 id="71-voice">7.1 Voice</h3>
+<p>Five 20 ms <abbr class="gl" tabindex="0" title="DVSI&#x27;s voice codec used by DMR. Not part of RadioFoundry. Taken from each radio&#x27;s stock firmware." data-more="../dev/codec.html">AMBE+2</abbr> frames (49 bits) a frame, each coded to 104 bits: bits 0-26 three times each, bits 27-48 once, a
+zero (104 bits); whitened; interleaved 26 rows by 4 columns (bit i goes to position (i mod 26) x 4 + floor(i / 26)). The
+first 72 bits of S's drawing are its VCH, the last 32 its VeCH.</p>
+<h3 id="72-data-channel-by-fn">7.2 Data channel by FN</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>FN</th>
+<th>Ten bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>destination</td>
+</tr>
+<tr>
+<td>1</td>
+<td>source callsign</td>
+</tr>
+<tr>
+<td>2</td>
+<td>downlink</td>
+</tr>
+<tr>
+<td>3</td>
+<td>uplink</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Rem1, Rem2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Rem3, Rem4 (the sender's radio ID last)</td>
+</tr>
+<tr>
+<td>6, 7</td>
+<td>data (<a href="ysf-app.html">ysf-app.md</a> 2)</td>
+</tr>
+</tbody>
+</table></div>
+<p>FT is the last FN of the cycle, and <strong>it varies</strong>. A receiver takes it from the FICH, also to place a frame whose FICH
+was lost.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Sender</th>
+<th>FT</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S, table 4-4</td>
+<td>5</td>
+<td>none</td>
+</tr>
+<tr>
+<td>S, table 4-4</td>
+<td>6</td>
+<td>1-10 bytes (DT1)</td>
+</tr>
+<tr>
+<td>S, table 4-4</td>
+<td>7</td>
+<td>11-20 bytes (DT1, DT2)</td>
+</tr>
+<tr>
+<td>portable 1 without a position</td>
+<td>6</td>
+<td>10 bytes (M, B)</td>
+</tr>
+<tr>
+<td>base radio with a position</td>
+<td>7</td>
+<td>20 bytes (M)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Header and terminator carry the over's FT as well: 0/6 (portable 1), 0/7 (base radio) (M).</p>
+<h2 id="8-vw-voice-fr">8. VW (Voice FR)</h2>
+<h3 id="80-what-the-standard-says">8.0 What the standard says</h3>
+<p>S 4.4 gives the frame layout but not the coding of the 144 bits:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>S 4.4</th>
+<th>Captures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Right after the header, one frame with FT 1, FN 0 (&quot;sub header&quot;, CC0): five DCH parts of 72 bits (360, CSD3), 72 &quot;reserved&quot; bits, VCH(3) and VCH(4)</td>
+<td>as said; the reserved bits are zeros (M, B)</td>
+</tr>
+<tr>
+<td>FN 1 (FT 1), then FN 0: five VCH of 144 bits</td>
+<td>FT 0 in the FN 0 frames (M, B)</td>
+</tr>
+<tr>
+<td>Without the header and CC0, no callsign data: there is no CSD3 elsewhere</td>
+<td>as said</td>
+</tr>
+<tr>
+<td>Voice: 88 bits and 56 of FEC per 20 ms, AMBE+2 Enhanced Full-Rate, 7200 bit/s</td>
+<td>the P25 frame of 8.1 decodes it (M, B)</td>
+</tr>
+<tr>
+<td>Nothing on the FEC, scrambling, interleave or the vocoder's bit order</td>
+<td>8.1, 8.2: by measurement</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="81-voice-frame">8.1 Voice frame</h3>
+<p>A VW subframe is a P25 Phase 1 full-rate voice frame (P): 88 <abbr class="gl" tabindex="0" title="DVSI&#x27;s voice codec used by DMR. Not part of RadioFoundry. Taken from each radio&#x27;s stock firmware." data-more="../dev/codec.html">vocoder</abbr> bits to 144.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Words</td>
+<td>u0-u3 12 bits each, u4-u6 11 each, u7 7, in order</td>
+</tr>
+<tr>
+<td>FEC</td>
+<td>c0-c3: Golay (23,12) of u0-u3. c4-c6: Hamming (15,11) of u4-u6, the parity of each data bit from the top <code>F E D C B A 9 7 6 5 3</code>. c7: u7, bare</td>
+</tr>
+<tr>
+<td>Scrambling</td>
+<td>c1-c6 <abbr class="gl" tabindex="0" title="Exclusive or: a bit operation that flips bits where the other operand has a 1." data-more="../dev/glossary.html#t-xor">XOR</abbr> a sequence from u0: p0 = 16 u0, p(n) = 173 p(n-1) + 13849 mod 65536, the top bit of p(1), p(2) ..., 23 bits for each Golay word and then 15 for each Hamming word. c0 and c7 are not scrambled</td>
+</tr>
+<tr>
+<td>Interleave</td>
+<td>8.2</td>
+</tr>
+<tr>
+<td>Whitening</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
+<p>Decode c0 first: the other words' scrambling depends on u0.</p>
+<h3 id="82-voice-interleave">8.2 Voice interleave</h3>
+<p>On-air bit i (row + column) is <code>word.bit</code>, bit 0 a word's last. This is TIA-102.BAAA table 5-1, the same table as
+<code>VOICE_MAP</code> in <code>core/p25/p25_unit.c</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bit</th>
+<th>+0</th>
+<th>+1</th>
+<th>+2</th>
+<th>+3</th>
+<th>+4</th>
+<th>+5</th>
+<th>+6</th>
+<th>+7</th>
+<th>+8</th>
+<th>+9</th>
+<th>+10</th>
+<th>+11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.22</td>
+<td>1.21</td>
+<td>2.20</td>
+<td>3.19</td>
+<td>4.10</td>
+<td>5.1</td>
+<td>1.20</td>
+<td>0.21</td>
+<td>3.18</td>
+<td>2.19</td>
+<td>5.0</td>
+<td>4.9</td>
+</tr>
+<tr>
+<td>12</td>
+<td>0.20</td>
+<td>1.19</td>
+<td>2.18</td>
+<td>3.17</td>
+<td>4.8</td>
+<td>6.14</td>
+<td>1.18</td>
+<td>0.19</td>
+<td>3.16</td>
+<td>2.17</td>
+<td>6.13</td>
+<td>4.7</td>
+</tr>
+<tr>
+<td>24</td>
+<td>0.18</td>
+<td>1.17</td>
+<td>2.16</td>
+<td>3.15</td>
+<td>4.6</td>
+<td>6.12</td>
+<td>1.16</td>
+<td>0.17</td>
+<td>3.14</td>
+<td>2.15</td>
+<td>6.11</td>
+<td>4.5</td>
+</tr>
+<tr>
+<td>36</td>
+<td>0.16</td>
+<td>1.15</td>
+<td>2.14</td>
+<td>3.13</td>
+<td>4.4</td>
+<td>6.10</td>
+<td>1.14</td>
+<td>0.15</td>
+<td>3.12</td>
+<td>2.13</td>
+<td>6.9</td>
+<td>4.3</td>
+</tr>
+<tr>
+<td>48</td>
+<td>0.14</td>
+<td>1.13</td>
+<td>2.12</td>
+<td>3.11</td>
+<td>4.2</td>
+<td>6.8</td>
+<td>1.12</td>
+<td>0.13</td>
+<td>3.10</td>
+<td>2.11</td>
+<td>6.7</td>
+<td>4.1</td>
+</tr>
+<tr>
+<td>60</td>
+<td>0.12</td>
+<td>1.11</td>
+<td>2.10</td>
+<td>3.9</td>
+<td>4.0</td>
+<td>6.6</td>
+<td>1.10</td>
+<td>0.11</td>
+<td>3.8</td>
+<td>2.9</td>
+<td>6.5</td>
+<td>5.14</td>
+</tr>
+<tr>
+<td>72</td>
+<td>0.10</td>
+<td>1.9</td>
+<td>2.8</td>
+<td>3.7</td>
+<td>5.13</td>
+<td>6.4</td>
+<td>1.8</td>
+<td>0.9</td>
+<td>3.6</td>
+<td>2.7</td>
+<td>6.3</td>
+<td>5.12</td>
+</tr>
+<tr>
+<td>84</td>
+<td>0.8</td>
+<td>1.7</td>
+<td>2.6</td>
+<td>3.5</td>
+<td>5.11</td>
+<td>6.2</td>
+<td>1.6</td>
+<td>0.7</td>
+<td>3.4</td>
+<td>2.5</td>
+<td>6.1</td>
+<td>5.10</td>
+</tr>
+<tr>
+<td>96</td>
+<td>0.6</td>
+<td>1.5</td>
+<td>2.4</td>
+<td>3.3</td>
+<td>5.9</td>
+<td>6.0</td>
+<td>1.4</td>
+<td>0.5</td>
+<td>3.2</td>
+<td>2.3</td>
+<td>7.6</td>
+<td>5.8</td>
+</tr>
+<tr>
+<td>108</td>
+<td>0.4</td>
+<td>1.3</td>
+<td>2.2</td>
+<td>3.1</td>
+<td>5.7</td>
+<td>7.5</td>
+<td>1.2</td>
+<td>0.3</td>
+<td>3.0</td>
+<td>2.1</td>
+<td>7.4</td>
+<td>5.6</td>
+</tr>
+<tr>
+<td>120</td>
+<td>0.2</td>
+<td>1.1</td>
+<td>2.0</td>
+<td>4.14</td>
+<td>5.5</td>
+<td>7.3</td>
+<td>1.0</td>
+<td>0.1</td>
+<td>4.13</td>
+<td>3.22</td>
+<td>7.2</td>
+<td>5.4</td>
+</tr>
+<tr>
+<td>132</td>
+<td>0.0</td>
+<td>2.22</td>
+<td>3.21</td>
+<td>4.12</td>
+<td>5.3</td>
+<td>7.1</td>
+<td>2.21</td>
+<td>1.22</td>
+<td>4.11</td>
+<td>3.20</td>
+<td>7.0</td>
+<td>5.2</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="83-transmission">8.3 Transmission</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>FI</th>
+<th>FN / FT</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preamble</td>
+<td></td>
+<td></td>
+<td>9.1</td>
+</tr>
+<tr>
+<td>Header</td>
+<td>0</td>
+<td>0 / 0</td>
+<td>CSD1, CSD2</td>
+</tr>
+<tr>
+<td>Frame 1</td>
+<td>1</td>
+<td>0 / 1</td>
+<td>CSD3 in payload bits 0-359, 72 zero bits (360-431), voice in subframes 3 and 4</td>
+</tr>
+<tr>
+<td>Frame 2</td>
+<td>1</td>
+<td>1 / 1</td>
+<td>five voice frames</td>
+</tr>
+<tr>
+<td>Frame 3 to the end</td>
+<td>1</td>
+<td>0 / 0</td>
+<td>five voice frames</td>
+</tr>
+<tr>
+<td>Terminator</td>
+<td>2</td>
+<td>0 / 0</td>
+<td>CSD1, CSD2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Seen in both radios: four portable 1 overs and one base radio over show it from header to terminator, and a further
+portable 1 over from a later point (M). CSD3 is one 160-bit unit coded as any other, but <strong>contiguous</strong> in bits 0-359,
+not spread over the subframes as CSD1 and CSD2 are. Rem1-Rem3 are spaces, Rem4 the sender's radio ID.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Consequence</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Late entry has no callsign until the terminator</td>
+<td>CSD3 goes once and VW voice frames carry no data</td>
+</tr>
+<tr>
+<td>A lost FICH must not be placed by DN's cycle</td>
+<td>It would read voice as CSD3. After the header comes 0/1, then 1/1, then 0/0 for good</td>
+</tr>
+<tr>
+<td>A receiver must accept voice subframes that are not valid</td>
+<td>8.4</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="84-what-the-captures-show">8.4 What the captures show</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result (M)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Voice frames with zero corrections</td>
+<td>1,343 of 1,345</td>
+</tr>
+<tr>
+<td>The other two</td>
+<td>Subframes 3 and 4 of one portable 1 over's first communications frame (the CSD3 frame). Every Golay word at three corrections and every Hamming word at one: random content, not channel errors (the sync and CSD3 of that frame are exact). The first VW over recorded after DN, so perhaps stale encoder data (?). The codec's rule drops them</td>
+</tr>
+<tr>
+<td>CSD3</td>
+<td>5 of 5 with a good <abbr class="gl" tabindex="0" title="Cyclic redundancy check: a checksum that detects damaged data." data-more="../dev/glossary.html#t-crc">CRC</abbr> and no Viterbi errors; the pad 72 zeros each</td>
+</tr>
+<tr>
+<td>Control: whitening applied</td>
+<td>14.4-15.0 corrections a frame: not used</td>
+</tr>
+<tr>
+<td>Control: no descrambling</td>
+<td>11.0-11.3 corrections a frame: needed</td>
+</tr>
+<tr>
+<td>Pitch codes not in use (208-215, 220-255)</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only about two seconds of one portable 1 over hold clear speech: the captures check the frame, not the sound.</p>
+<h3 id="85-vocoder">8.5 Vocoder</h3>
+<p>RadioFoundry's full-rate codec <code>core/mbe</code> (MIT, shared with P25) decodes the 88 bits. The half-rate AMBE+2 codec of DN
+does not apply to VW.</p>
+<h3 id="86-transmit-check">8.6 Transmit check</h3>
+<p>A VW transmission built from 8.1-8.3 (HackRF, RadioFoundry's <code>core/mbe</code> encoder) was received by portable 1 and a base
+radio. At a low <abbr class="gl" tabindex="0" title="Transmit." data-more="../user/22-glossary.html#t-tx">transmit</abbr> level portable 1 played the voice but showed no callsign; 30 dB more gain, both radios were
+reported to <abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receive</abbr> it. The level is the likely cause, not proven.</p>
+<h2 id="9-key-up-messages-and-the-other-modes">9. Key-up, messages and the other modes</h2>
+<p>S 4.6, 4.7 (recommended values): one header before the communications frames; the sync counts as found after one,
+lost after four missing. A transmission that lost its header resyncs by itself.</p>
+<h3 id="91-key-up-and-key-down">9.1 Key-up and key-down</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>portable 1</th>
+<th>base radio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unmodulated carrier before the preamble</td>
+<td>about 55 ms</td>
+<td>about 105 ms</td>
+</tr>
+<tr>
+<td>Preamble</td>
+<td>240 symbols, -3 +3 ..., the last +3</td>
+<td>240 symbols, +3 -3 ..., the last -3</td>
+</tr>
+<tr>
+<td>Headers</td>
+<td>one</td>
+<td>one</td>
+</tr>
+<tr>
+<td>After the terminator</td>
+<td>unmodulated, 18-20 ms (B: 35-45 ms)</td>
+<td>the terminator's last 48 symbols repeated with period 48 (10 ms), 48-70 ms in all</td>
+</tr>
+</tbody>
+</table></div>
+<p>One capture each, so the times are indications. The preamble's phase is not fixed: a receiver must not rely on it. The
+base radio's tail must not be taken for a frame: it has no sync.</p>
+<h3 id="92-the-radios-data-message-dn-fn-6-and-7-also-in-dt-1">9.2 The radio's data message (DN FN 6 and 7; also in DT 1)</h3>
+<p>Its layout, positions, Group Monitor, text messages and rooms: <a href="ysf-app.html">ysf-app.md</a>.</p>
+<h3 id="93-data-at-full-rate-dt-1-and-rooms">9.3 Data at full rate (DT 1) and rooms</h3>
+<p>S 4.3: up to eight frames a block (FT 1-7, the last FN), up to four blocks (BT 0-3, BN); FN 0 carries CSD1 and CSD2,
+FN 1 CSD3 and DT1 (20 bytes), each later FN 40 bytes: FT 1 to 7 hold 20, 60, 100, 140, 180, 220, 260 bytes. Data is
+not repeated. A reply over 260 bytes goes on in further blocks as <a href="ysf.html">ysf.md</a> 9.1 has them, where BN wraps; S
+allows four.</p>
+<p>The header carries CSD1 and CSD2 too. The room commands and the replies: <a href="ysf.html">ysf.md</a> 9 and
+<a href="ysf-app.html">ysf-app.md</a> 5.</p>
+<h3 id="94-vd-mode-1-dt-0">9.4 V/D mode 1 (DT 0)</h3>
+<p>S 4.2.1: one 160-bit DCH unit a frame (FN 0 CSD1, 1 CSD2, 2 CSD3, then up to five 20-byte data units; FT 2-7) and five
+72-bit voice frames, <abbr class="gl" tabindex="0" title="DVSI&#x27;s voice codec used by DMR. Not part of RadioFoundry. Taken from each radio&#x27;s stock firmware." data-more="../dev/codec.html">AMBE+2</abbr> half rate, 49 bits and 23 of <abbr class="gl" tabindex="0" title="Forward error correction: extra bits that let the receiver repair errors without a resend." data-more="../dev/glossary.html#t-fec">FEC</abbr>, &quot;as the codec's Enhanced Half-Rate (3600 bit/s)
+standard&quot; (S 4.2.1 (7), the Japanese edition the same). S gives the frame no layout of its own and whitens only V/D mode
+2's voice (S 4.5 (3)), so it is taken to be <abbr class="gl" tabindex="0" title="Digital Mobile Radio, the ETSI digital radio standard (TS 102 361)." data-more="../user/22-glossary.html#t-dmr">DMR</abbr>'s 72-bit frame, not whitened (?). Not captured by us. The DCH units are
+coded as the header's CSD1 (S figure 4-30). S 4.2.3: a sender may switch between V/D mode 1 and 2 within a call, by
+how much data it has to send.</p>
+<h2 id="10-repeaters-and-tones">10. Repeaters and tones</h2>
+<p>S doesn't mention <abbr class="gl" tabindex="0" title="Continuous tone coded squelch system: a sub-audible tone on FM that opens the squelch only for the right signal." data-more="../user/22-glossary.html#t-ctcss">CTCSS</abbr>, <abbr class="gl" tabindex="0" title="Digital coded squelch: a sub-audible digital code on FM that opens the squelch only for the right signal." data-more="../user/22-glossary.html#t-dcs">DCS</abbr> or any tone under the signal, or rooms and their commands. Its own squelch is the FICH's
+SQL and code. Its VoIP part is the FICH bit, CSD2's and CSD3's callsigns and IDs (6) and the drawing of a one-to-many
+call through access points.</p>
+<p>One commercial repeater sends a 127.3 Hz tone under the C4FM (E). Measured as in 2, the medians per frame:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Outer deviation as read</th>
+<th>Symbol residual (rms over the levels' rms)</th>
+<th>Tone</th>
+<th>Residual without the tone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>portable 1, direct</td>
+<td>2.80 kHz</td>
+<td>3 to 7 %</td>
+<td>none</td>
+<td>3 to 7 %</td>
+</tr>
+<tr>
+<td>base radio, direct</td>
+<td>2.68 kHz</td>
+<td>7 %</td>
+<td>none</td>
+<td>7 %</td>
+</tr>
+<tr>
+<td>The repeater, four captures at 20 dB over the noise or more</td>
+<td>3.08 to 3.10 kHz</td>
+<td>21 to 22 %</td>
+<td>638 to 657 Hz</td>
+<td>7 to 9 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Readings are not corrected by the 2 % of 2. So that repeater's outer levels are about 12 % over nominal, and nearly all
+of its residual is the tone. A 9-tap channel fit shows about the same neighboring-symbol interference from the repeater
+(0.10 to 0.12 of the main tap) as from the radios direct (0.05 to 0.14).</p>
+<h2 id="11-open-points">11. Open points</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>What settles it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>portable 2's VW pattern</td>
+<td>a capture</td>
+</tr>
+<tr>
+<td>VW through a repeater and through a gateway</td>
+<td>captures on both sides</td>
+</tr>
+<tr>
+<td>SQL with an ordinary DG-ID; MR 1; Rem3 in relayed network voice</td>
+<td>a call with a DG-ID set; a room's voice</td>
+</tr>
+<tr>
+<td>portable 1 deviation, M against B</td>
+<td>the same radio with both methods</td>
+</tr>
+<tr>
+<td>The two invalid voice subframes</td>
+<td>several first VW overs after DN</td>
+</tr>
+<tr>
+<td>The extra bytes after a position; Group Monitor answering rules; text message acknowledgment</td>
+<td>captures</td>
+</tr>
+<tr>
+<td>Narrow deviation, V/D mode 1 on air</td>
+<td>a radio set to them</td>
+</tr>
+<tr>
+<td>VW header loss at a weak signal (the only frame that names the caller until the terminator)</td>
+<td>an A/B at stepped levels</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="12-test-vectors-made-up">12. Test vectors (made up)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Vector</th>
+<th>Input</th>
+<th>Coded bits (hex, first bit on air first)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VW voice A</td>
+<td><code>101112131415161718191a</code></td>
+<td><code>4e60b648e04434367ee14e3a7f97bbdd8ce9</code></td>
+</tr>
+<tr>
+<td>VW voice B</td>
+<td><code>5a3c96f00f69c3a5817e42</code></td>
+<td><code>0b8114f8cc43667db22fb6de15e4818b147d</code></td>
+</tr>
+<tr>
+<td>CSD3</td>
+<td>15 spaces and <code>ABCDE</code> (<abbr class="gl" tabindex="0" title="Cyclic redundancy check: a checksum that detects damaged data." data-more="../dev/glossary.html#t-crc">CRC</abbr> <code>b2f6</code>)</td>
+<td><code>df2363cd11607f1c859da85aba435f1014be7c5ff77fb821fbf2c63dc0ab84251e4439641373c273fbd5891330</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Each was encoded and decoded back with the analysis code, and a flipped bit in a voice vector is corrected. The encoder
+that made the voice vectors also reproduces the five voice frames of PR #833's <code>tests/vectors/ysf-vw.txt</code>; it
+shares their interleave table.</p>
+
+		<nav class="prev-next"></nav>
+		<p class="muted small"><a href="https://github.com/radiofoundry/radiofoundry/blob/main/docs/spec/ysf-air.md">View the source of this page</a></p>
+	</article>
+	<aside class="doc-toc" aria-label="On this page">
+		<p class="eyebrow">On this page</p>
+		<ul><li class="l2"><a href="#1-sources-and-evidence">1. Sources and evidence</a></li><li class="l3"><a href="#11-the-captures-for-this-document">1.1 The captures for this document</a></li><li class="l3"><a href="#12-relation-to-pr-833">1.2 Relation to PR #833</a></li><li class="l2"><a href="#2-modulation">2. Modulation</a></li><li class="l2"><a href="#3-frame">3. Frame</a></li><li class="l2"><a href="#4-fich">4. FICH</a></li><li class="l2"><a href="#5-coding-shared-by-the-data-channels">5. Coding shared by the data channels</a></li><li class="l3"><a href="#51-whitening-and-crc">5.1 Whitening and CRC</a></li><li class="l3"><a href="#52-convolutional-code">5.2 Convolutional code</a></li><li class="l3"><a href="#53-interleaving">5.3 Interleaving</a></li><li class="l2"><a href="#6-callsign-data">6. Callsign data</a></li><li class="l2"><a href="#7-dn-vd-mode-2">7. DN (V/D mode 2)</a></li><li class="l3"><a href="#71-voice">7.1 Voice</a></li><li class="l3"><a href="#72-data-channel-by-fn">7.2 Data channel by FN</a></li><li class="l2"><a href="#8-vw-voice-fr">8. VW (Voice FR)</a></li><li class="l3"><a href="#80-what-the-standard-says">8.0 What the standard says</a></li><li class="l3"><a href="#81-voice-frame">8.1 Voice frame</a></li><li class="l3"><a href="#82-voice-interleave">8.2 Voice interleave</a></li><li class="l3"><a href="#83-transmission">8.3 Transmission</a></li><li class="l3"><a href="#84-what-the-captures-show">8.4 What the captures show</a></li><li class="l3"><a href="#85-vocoder">8.5 Vocoder</a></li><li class="l3"><a href="#86-transmit-check">8.6 Transmit check</a></li><li class="l2"><a href="#9-key-up-messages-and-the-other-modes">9. Key-up, messages and the other modes</a></li><li class="l3"><a href="#91-key-up-and-key-down">9.1 Key-up and key-down</a></li><li class="l3"><a href="#92-the-radios-data-message-dn-fn-6-and-7-also-in-dt-1">9.2 The radio&#x27;s data message (DN FN 6 and 7; also in DT 1)</a></li><li class="l3"><a href="#93-data-at-full-rate-dt-1-and-rooms">9.3 Data at full rate (DT 1) and rooms</a></li><li class="l3"><a href="#94-vd-mode-1-dt-0">9.4 V/D mode 1 (DT 0)</a></li><li class="l2"><a href="#10-repeaters-and-tones">10. Repeaters and tones</a></li><li class="l2"><a href="#11-open-points">11. Open points</a></li><li class="l2"><a href="#12-test-vectors-made-up">12. Test vectors (made up)</a></li></ul>
+	</aside>
+</div>
+
+</main>
+<footer class="site-footer">
+	<div class="wrap footer-help">
+		<a class="help-card" href="https://discord.gg/V5qZWtJwXk" target="_blank" rel="noopener">
+			<span class="icon icon-discord help-card-icon" aria-hidden="true"></span>
+			<span><strong>Join the RadioFoundry Discord</strong><span class="small muted">Live chat, help with your radio and release news.</span></span>
+		</a>
+		<a class="help-card" href="https://www.facebook.com/groups/radiofoundry/" target="_blank" rel="noopener">
+			<span class="icon icon-facebook help-card-icon" aria-hidden="true"></span>
+			<span><strong>Join the RadioFoundry community</strong><span class="small muted">Questions, help with your radio and news, on Facebook.</span></span>
+		</a>
+		<a class="help-card" href="https://github.com/radiofoundry/radiofoundry/issues/new/choose" target="_blank" rel="noopener">
+			<span class="icon icon-github help-card-icon" aria-hidden="true"></span>
+			<span><strong>Found a bug? Want your radio supported?</strong><span class="small muted">Open an issue on GitHub.</span></span>
+		</a>
+	</div>
+	
+	<div class="wrap footer-row">
+		<p>RadioFoundry is MIT licensed · <a href="https://github.com/radiofoundry/radiofoundry">Source Code</a> · <a href="https://discord.gg/V5qZWtJwXk" target="_blank" rel="noopener">Discord</a> · <a href="https://www.facebook.com/groups/radiofoundry/" target="_blank" rel="noopener">Community</a> · <a href="../../docs/index.html">Docs</a></p>
+		<p class="build-stamp"><a href="https://github.com/radiofoundry/radiofoundry/commits/main">Changelog</a> · <a href="https://github.com/radiofoundry/radiofoundry/commit/">unknown</a> · <time datetime="2026-12-20T00:21Z">2026-12-20 00:21 UTC</time></p>
+	</div>
+</footer>
+<script type="module" src="../../static/js/site.js?v=8084c27feb"></script>
+
+</body>
+</html>

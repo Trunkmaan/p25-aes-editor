@@ -1,0 +1,1156 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="zh" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCT DMR basebands · RadioFoundry</title>
+<meta name="description" content="适用于数字电台的开源多模固件。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RadioFoundry">
+<meta property="og:title" content="SCT DMR basebands · RadioFoundry">
+<meta property="og:description" content="适用于数字电台的开源多模固件。">
+<meta property="og:url" content="https://radiofoundry.org/zh/docs/spec/modem-sct.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://radiofoundry.org/static/img/social.png?v=8084c27feb">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="运行 RadioFoundry 的各款电台，每台显示不同的屏幕。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py unknown">
+<link rel="alternate" hreflang="en" href="https://radiofoundry.org/docs/spec/modem-sct.html">
+<link rel="alternate" hreflang="es" href="https://radiofoundry.org/es/docs/spec/modem-sct.html">
+<link rel="alternate" hreflang="it" href="https://radiofoundry.org/it/docs/spec/modem-sct.html">
+<link rel="alternate" hreflang="zh" href="https://radiofoundry.org/zh/docs/spec/modem-sct.html">
+<link rel="alternate" hreflang="x-default" href="https://radiofoundry.org/docs/spec/modem-sct.html">
+<link rel="icon" href="../../../static/img/icon.svg?v=8084c27feb" type="image/svg+xml">
+<link rel="icon" href="../../../static/img/icon-32.png?v=8084c27feb" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../static/img/apple-touch-icon.png?v=8084c27feb">
+<link rel="stylesheet" href="../../../static/css/tokens.css?v=8084c27feb">
+<link rel="stylesheet" href="../../../static/css/site.css?v=8084c27feb">
+<script>try{var t=localStorage.getItem("rfoundry-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="page-doc" data-root="../../../" data-home="../../../zh/" data-gl-more="更多"><div style="background:#b45309;color:#fff;padding:8px 12px;text-align:center;font:14px/1.4 sans-serif">Test build of the P25 AES branch (feat/p25-aes), not the official RadioFoundry site. Use the Codeplug Editor with firmware built from the same branch.</div>
+<a class="skip" href="#main">跳到内容</a>
+<header class="site-header">
+	<div class="wrap header-row">
+		<a class="brand" href="../../../zh/index.html">
+			<img src="../../../static/img/icon.svg?v=8084c27feb" alt="" width="28" height="28">
+			<span>Radio<b>Foundry</b></span>
+		</a>
+		<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">菜单</button>
+		<nav id="site-nav" class="site-nav" aria-label="主导航"><a href="../../../zh/radios/index.html">电台</a><a href="../../../zh/features/index.html">功能</a><a href="../../../zh/flash/index.html">安装</a><a href="../../../zh/codeplug/index.html">电台频率</a><a href="../../../zh/docs/index.html" aria-current="page">文档</a><a href="../../../zh/screenshots/index.html">屏幕截图</a><a href="../../../zh/tools/index.html">工具</a><a href="../../../zh/support/index.html">支持</a></nav>
+		<div class="header-tools">
+			<details class="lang-switch"><summary aria-label="语言" title="语言">ZH</summary><nav aria-label="语言"><a href="../../../docs/spec/modem-sct.html" lang="en" hreflang="en" data-hint="This site is also in English." data-go="View in English" data-no="No, thanks">English</a><a href="../../../es/docs/spec/modem-sct.html" lang="es" hreflang="es" data-hint="Este sitio también está en español." data-go="Ver en español" data-no="No, gracias">Español</a><a href="../../../it/docs/spec/modem-sct.html" lang="it" hreflang="it" data-hint="Questo sito è disponibile anche in italiano." data-go="Leggi in italiano" data-no="No, grazie">Italiano</a><a href="../../../zh/docs/spec/modem-sct.html" aria-current="true" lang="zh" hreflang="zh" data-hint="本站也提供简体中文版。" data-go="查看简体中文版" data-no="不用了，谢谢">简体中文</a></nav></details>
+			<button class="theme-toggle" type="button" aria-label="切换浅色和深色" title="切换浅色和深色">◐</button>
+		</div>
+	</div>
+</header>
+<main id="main">
+<div class="wrap doc-layout">
+	<aside class="doc-side" aria-label="规范">
+		<p class="eyebrow"><a href="../../../zh/docs/index.html">文档</a> / 规范</p>
+		<ul><li><a href="index.html">Specifications</a></li><li><a href="air-interface.html">Air interface</a></li><li><a href="airband-and-broadcast.html">Air band AM receive and broadcast FM receive</a></li><li><a href="aprs.html">APRS</a></li><li><a href="capabilities.html">Capabilities</a></li><li><a href="channel-modes.html">Channel modes</a></li><li><a href="codec-dm1701.html">DM-1701: hosting the AMBE+2 codec</a></li><li><a href="codec-dm1801pro.html">DM-1801 Pro: the AMBE+2 codec and how it is called</a></li><li><a href="codec-dm32.html">DM-32UV: hosting the AMBE+2 codec</a></li><li><a href="codec-md380.html">MD-380: hosting the AMBE+2 codec</a></li><li><a href="codec-md9600.html">MD-9600: hosting the AMBE+2 codec</a></li><li><a href="codec-mduv380.html">MD-UV380 / MD-UV390: hosting the AMBE+2 codec</a></li><li><a href="codec-placement.html">Codec placement: moving the stock codec to where RadioFoundry wants it</a></li><li><a href="codeplug-native.html">Native codeplug (draft)</a></li><li><a href="codeplug-port.html">Codeplug port: vendor codeplug to RadioFoundry</a></li><li><a href="codeplug-settings.html">Codeplug settings area</a></li><li><a href="codeplug-stock-anytone.html">Stock AnyTone codeplugs</a></li><li><a href="codeplug-stock-tyt.html">Stock TYT-family codeplugs</a></li><li><a href="cps-fast.html">Fast codeplug protocol</a></li><li><a href="cps-protocol.html">CPS protocol</a></li><li><a href="crash-log.html">Crash log</a></li><li><a href="debuglink.html">USB debug link</a></li><li><a href="display-st7789.html">ST7789-class panel on the i8080 bus</a></li><li><a href="dm32-migration.html">DM-32UV flashing and migration from the vendor firmware</a></li><li><a href="dm32-stock-codeplug.html">DM-32UV stock codeplug</a></li><li><a href="dm32-stock-cps.html">DM-32UV vendor programming protocol (interop facts)</a></li><li><a href="dmr-data.html">DMR data services</a></li><li><a href="dmr-emergency.html">DMR emergency</a></li><li><a href="dmr-modem.html">DMR modem behavior and the `dmr_modem` HAL contract</a></li><li><a href="dmr-roaming.html">DMR repeater roaming</a></li><li><a href="dmr-trunking-codeplug.html">DMR Tier III in the codeplug</a></li><li><a href="dmr-trunking.html">DMR Tier III trunking (mobile station)</a></li><li><a href="dmr-voice.html">DMR voice calls</a></li><li><a href="gotchas.html">Gotchas: DMR modem and radio bring-up</a></li><li><a href="ham-trunking.html">Recommended ham trunked systems</a></li><li><a href="hardware-anytone.html">Anytone AT-D868UV / AT-D878UV / AT-D578UV hardware</a></li><li><a href="hardware-db25d.html">Radioddity DB25-D PRO hardware</a></li><li><a href="hardware-dm1701.html">Baofeng DM-1701 hardware (and its STM32 siblings)</a></li><li><a href="hardware-dm1801pro.html">Baofeng DM-1801 Pro hardware</a></li><li><a href="hardware-dm32.html">Baofeng DM-32UV hardware</a></li><li><a href="hardware-dm36.html">Baofeng DM-36 hardware</a></li><li><a href="hardware-md380.html">TYT MD-380 hardware (MD-390, Retevis RT3, and the &quot;G&quot; GPS models)</a></li><li><a href="hardware-md9600.html">TYT MD-9600 / Retevis RT90 hardware (mobile)</a></li><li><a href="hardware-mduv380.html">TYT MD-UV380 hardware (MD-UV390, Retevis RT3S, MD-UV390 Plus 10 W)</a></li><li><a href="hardware-rt10.html">Retevis RT10 hardware</a></li><li><a href="hardware-uv5r-chirp-image.html">CHIRP image of the Baofeng UV-5R</a></li><li><a href="hrc6000-registers.html">HR_C6000 register reference</a></li><li><a href="iddb-compact.html">Compact DMR ID database (format C)</a></li><li><a href="mbe-2400.html">The 2400 bit/s MBE codec</a></li><li><a href="mbe.html">The MBE voice core</a></li><li><a href="md380-migration.html">MD-380 migration from stock firmware</a></li><li><a href="mdns.html">mDNS and DNS-SD on the USB network link</a></li><li><a href="mmdvm-protocol.html">The MMDVM modem protocol, as a DMR-only radio must speak it</a></li><li><a href="modem-hrc6000.html">HR_C6000 as a DMR modem</a></li><li><a href="modem-hrc7000.html">HR_C7000 as a DMR modem</a></li><li><a href="modem-sct.html" aria-current="page">SCT DMR basebands</a></li><li><a href="nand-blocks.html">Block-mapped NAND for the ID database</a></li><li><a href="nand-sectors.html">NOR-like sectors over NAND</a></li><li><a href="nxdn-codeplug.html">NXDN in the codeplug</a></li><li><a href="nxdn.html">NXDN</a></li><li><a href="open-firmware-cps.html">Open-firmware CPS interoperability</a></li><li><a href="p25-aes.html">P25 AES-256</a></li><li><a href="p25-codeplug.html">P25 in the codeplug</a></li><li><a href="p25-phase2.html">P25 Phase 2 receive</a></li><li><a href="p25-trunking.html">P25 trunking</a></li><li><a href="p25.html">P25</a></li><li><a href="pa-keyup.html">DMR PA key-up</a></li><li><a href="platform-hrc7000.html">HR_C7000 platform</a></li><li><a href="position.html">Position</a></li><li><a href="ppp.html">PPP on the serial host link</a></li><li><a href="qdmr-yaml.html">qdmr YAML codeplug</a></li><li><a href="radio-features.html">Everyday radio features</a></li><li><a href="radios.html">Radios: hardware survey and port plan</a></li><li><a href="rf-fd6818.html">FD6818 RF transceiver</a></li><li><a href="rf-wx4818n.html">WX4818N-class RF transceiver</a></li><li><a href="rx2-link.html">The second receiver&#x27;s link</a></li><li><a href="satellite.html">Satellite Tracking</a></li><li><a href="settings-store.html">Settings store and safe flash writes</a></li><li><a href="sfr.html">Single frequency repeater (SFR)</a></li><li><a href="snmp.html">SNMP agent</a></li><li><a href="spi-nand-lut.html">The factory block map over an SPI NAND</a></li><li><a href="split-duplex.html">Split duplex repeater (two radios as one duplex MMDVM modem)</a></li><li><a href="stub-at32f43x.html">AT32F43x flash stub</a></li><li><a href="stub-entry.html">Stub entry</a></li><li><a href="stub-gd32f30x.html">GD32F30x flash stub</a></li><li><a href="stub-stm32f4.html">STM32F4 flash stub</a></li><li><a href="support-info.html">Support info</a></li><li><a href="tcp-services.html">TCP services on the USB network link</a></li><li><a href="temperature.html">Temperature sensors and the fan</a></li><li><a href="tftp.html">TFTP codeplug access on the USB network link</a></li><li><a href="ui.html">The user interface</a></li><li><a href="usb-audio.html">Analog and DMR voice over USB: feasibility and design</a></li><li><a href="usb-network.html">USB network personality and the IP gateway</a></li><li><a href="watchdog.html">Hardware watchdog</a></li><li><a href="ysf-air.html">YSF on the air</a></li><li><a href="ysf-app.html">YSF applications: voice codecs, positions, messages, rooms</a></li><li><a href="ysf-codeplug.html">YSF in the codeplug</a></li><li><a href="ysf.html">YSF (C4FM)</a></li><li><a href="zone-share.html">Zone sharing over DMR data</a></li></ul>
+	</aside>
+	<article class="prose doc-body">
+		<p class="notice">本页尚未翻译，目前显示英文。</p>
+		<div lang="en"><!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 The RadioFoundry Authors -->
+<h1 id="sct-dmr-basebands">SCT DMR basebands</h1>
+<p>Sicomm's SCT3258 and SCT3288 run <abbr class="gl" tabindex="0" title="Digital Mobile Radio, the ETSI digital radio standard (TS 102 361)." data-more="../user/22-glossary.html#t-dmr">DMR</abbr> layers 1 and 2 and an <abbr class="gl" tabindex="0" title="DVSI&#x27;s voice codec used by DMR. Not part of RadioFoundry. Taken from each radio&#x27;s stock firmware." data-more="../dev/codec.html">AMBE+2</abbr> vocoder inside the chip. The <abbr class="gl" tabindex="0" title="Microcontroller: the processor that runs the firmware." data-more="../dev/glossary.html#t-mcu">MCU</abbr> sends and
+<abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receives</abbr> packets of typed fields; the voice goes between the chip and the audio codec without passing through the
+MCU. <code>drivers/modem/sct</code> drives both chips: a packet layer (<code>sct_pkt</code>), the transport and boot (<code>sct_host</code>) and a
+layer 2 engine that implements <code>hal_dmr_modem_t</code> (<code>sct_dmr</code>). The board supplies the bus and the reset sequence.
+<a href="../feature-matrix.html">feature-matrix.md</a> lists which radios have one.</p>
+<p>Sources: the chip's datasheet and its &quot;Packet Interface&quot; document (cite them, don't copy them into this repository),
+and the radios that carry the chips. <code>(unverified)</code> marks what no radio has confirmed yet.</p>
+<h2 id="1-chips-and-host-link">1. Chips and host link</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>SCT3258</th>
+<th>SCT3288</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host link</td>
+<td>8-bit asynchronous parallel port (HPI), Intel or Motorola timing; strap PIO1 low at reset = Intel</td>
+<td><abbr class="gl" tabindex="0" title="Serial peripheral interface: the 4-wire bus the processor uses to talk to chips such as the modem." data-more="../dev/glossary.html#t-spi">SPI</abbr> mode 0, 16-bit transfers</td>
+</tr>
+<tr>
+<td>Word order</td>
+<td>16-bit mode, low byte first</td>
+<td>16-bit transfers</td>
+</tr>
+<tr>
+<td>Data waiting (HOBIB)</td>
+<td>active low</td>
+<td>active high</td>
+</tr>
+<tr>
+<td>Boot</td>
+<td>the host sends a 1024-word boot block after every reset</td>
+<td>boot <abbr class="gl" tabindex="0" title="Read-only memory: code fixed in the chip." data-more="../dev/glossary.html#t-rom">ROM</abbr> in the chip</td>
+</tr>
+<tr>
+<td>Firmware</td>
+<td>application and <abbr class="gl" tabindex="0" title="DVSI&#x27;s voice codec used by DMR. Not part of RadioFoundry. Taken from each radio&#x27;s stock firmware." data-more="../dev/codec.html">vocoders</abbr> in the chip's flash, enabled per chip by activation files</td>
+<td>the same</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both speak the packet protocol in section 3. The board says which link and which boot its chip takes
+(<code>sct_host_t</code>): <code>write</code> sends an even number of bytes, <code>read</code> returns what is waiting (0 while HOBIB says nothing
+is), <code>reset</code> runs the board's power and reset sequence, <code>boot</code> is <code>SCT_BOOT_BLOCK</code> or <code>SCT_BOOT_ROM</code>.</p>
+<h2 id="2-boot">2. Boot</h2>
+<p><code>sct_host_boot</code> resets the chip and waits for its application, once at start-up. Packets that arrive with the boot
+answer are dropped.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Boot</th>
+<th>Sequence</th>
+<th>Success</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SCT_BOOT_BLOCK</code></td>
+<td>the board's reset, then exactly 2048 bytes (the boot block)</td>
+<td><code>ACK_MESSAGE</code> 0x01 (reset ready)</td>
+</tr>
+<tr>
+<td><code>SCT_BOOT_ROM</code></td>
+<td>the board's reset, then wait for the <abbr class="gl" tabindex="0" title="Read-only memory: code fixed in the chip." data-more="../dev/glossary.html#t-rom">ROM</abbr>'s greeting. 0x01: the chip started its application itself. 0x0E (not loaded): send <code>74 A9 01 00 01 00</code>, wait for 0x01</td>
+<td><code>ACK_MESSAGE</code> 0x01</td>
+</tr>
+</tbody>
+</table></div>
+<p>Then the voice set-up, when the board gives one (<code>sct_host_t.voice</code>, an <code>sct_voice_t</code>). Each packet waits for its
+answer before the next:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Packet</th>
+<th>Answer, wait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TYPE 0x00, CODEC_SELECT (the board's <code>codec</code>; 0 skips the step)</td>
+<td><code>2D 00</code>, 1 s</td>
+</tr>
+<tr>
+<td>2</td>
+<td>TYPE 0x00, VOCODER_SEL (the board's <code>vocoder</code>; 0 skips the step)</td>
+<td><code>10 00</code>, 3 s</td>
+</tr>
+<tr>
+<td>3</td>
+<td>TYPE 0x00, one packet per entry of the board's <code>fields</code>, in order (control fields such as DIGI_SPEAKER_GAIN and DIGI_MIC_GAIN)</td>
+<td><code>ID 00</code>, 200 ms</td>
+</tr>
+<tr>
+<td>4</td>
+<td>TYPE 0x40, <code>00 page register value 00 00</code> (LEN 6), one packet per entry of the board's <code>codec_writes</code>, in order</td>
+<td><code>17 00</code>, 200 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>The waits are the Packet Interface document's field timeouts; the document gives none for the control field and the
+codec write. A field of the wrong length is not sent and fails the set-up.
+An <code>ACK_MESSAGE</code> with an error code answers any step and fails it.</p>
+<p>Results (<code>sct_boot_result_t</code>): <code>OK</code>, <code>BUS</code> (a write failed), <code>NO_APP</code> (the chip
+answered, but its application didn't start), <code>SILENT</code> (no answer in time), <code>NO_VOICE</code> (the application runs, but a
+voice set-up step was refused or not answered).</p>
+<p>RadioFoundry boots the SCT3258 with its own boot block, <code>sct3258_dmr_boot</code> (<code>drivers/modem/sct/sct3258_boot.c</code>),
+built into the image. The board passes the block in <code>sct_host_t.boot_block</code>; the install needs nothing from the
+original firmware file.</p>
+<h2 id="3-packets">3. Packets</h2>
+<pre><code>84 A9 61  LEN_hi LEN_lo  TYPE  fields...  [2F parity]  [00]
+</code></pre>
+<ul>
+<li>LEN counts the bytes after TYPE, the parity marker and byte included when parity is on.</li>
+<li>An odd-length packet gets one <code>00</code> pad that LEN doesn't count.</li>
+<li>A field is its ID byte and its data. Most IDs have a fixed data length (<code>sct_field_len</code>); a few carry a length
+byte. The engine sends parity off.</li>
+</ul>
+<p>TYPE:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x00</td>
+<td>control</td>
+</tr>
+<tr>
+<td>0x03 / 0x05</td>
+<td>dPMR / <abbr class="gl" tabindex="0" title="Digital Mobile Radio, the ETSI digital radio standard (TS 102 361)." data-more="../user/22-glossary.html#t-dmr">DMR</abbr> fields</td>
+</tr>
+<tr>
+<td>0x04</td>
+<td>program (flash)</td>
+</tr>
+<tr>
+<td>0x10</td>
+<td>bit: to the far end</td>
+</tr>
+<tr>
+<td>0x20</td>
+<td>bit: read (a query, and every report from the chip)</td>
+</tr>
+<tr>
+<td>0x40</td>
+<td>codec bypass: the body goes to the codec chip on the baseband's <abbr class="gl" tabindex="0" title="Inter-integrated circuit: a 2-wire bus for small chips such as the RF transceiver." data-more="../dev/glossary.html#t-i2c">I2C</abbr>; answered by <code>ACK_MESSAGE</code>. For the TLV320AIC3204 it is <code>00 page register value 00 00</code>; another length is refused with <abbr class="gl" tabindex="0" title="Acknowledgment: the reply that says a message arrived." data-more="../dev/glossary.html#t-ack">ACK</abbr> 0x05</td>
+</tr>
+<tr>
+<td>0x80</td>
+<td><abbr class="gl" tabindex="0" title="DVSI&#x27;s voice codec used by DMR. Not part of RadioFoundry. Taken from each radio&#x27;s stock firmware." data-more="../dev/codec.html">AMBE</abbr> bypass: the packet goes to an external vocoder chip. Not a path to the baseband's own vocoder frames (section 7)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The engine sends each field in the TYPE of the Packet Interface's table: <code>WORK_MODE</code>, <code>PROCESS_MODE</code>, <code>REPORT_FIELD</code>, the gains and <code>SQ_LEVEL</code> are control, 0x6E, 0x6F and 0x76-0x7F DMR. For a transmission <code>DMR_CALL_SLOT</code> goes before <code>WORK_MODE</code>.</p>
+<p>A write is answered with a packet without the read bit whose fields are <code>ID status</code>. A report has the read bit and
+the fields as written. <code>sct_fields_next</code> walks either; an unknown ID or a field cut short stops the walk with bytes
+left over, and the engine counts the packet as bad.</p>
+<p>Fields the driver uses:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x10</td>
+<td>VOCODER_SEL</td>
+<td>the vocoder: 4 AMBE+2 (the chip's default), 16 analog</td>
+</tr>
+<tr>
+<td>0x17</td>
+<td>ACK_MESSAGE</td>
+<td>status code (0x00 OK, 0x01 reset ready, 0x02-0x06 errors, 0x0A far-end message sent, 0x0C-0x0E not activated / unsupported / not loaded)</td>
+</tr>
+<tr>
+<td>0x18</td>
+<td>WORK_MODE</td>
+<td>0x01 <abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receive</abbr>, 0x02 <abbr class="gl" tabindex="0" title="Transmit." data-more="../user/22-glossary.html#t-tx">transmit</abbr></td>
+</tr>
+<tr>
+<td>0x1A</td>
+<td>PROCESS_MODE</td>
+<td>0x02 layer 2</td>
+</tr>
+<tr>
+<td>0x1B</td>
+<td>NEW_EVENT</td>
+<td>1 data sync with <abbr class="gl" tabindex="0" title="Forward error correction: extra bits that let the receiver repair errors without a resend." data-more="../dev/glossary.html#t-fec">FEC</abbr> error, 4 data sync, 5 voice sync, 8 sync lost, 12 carrier, 13 carrier lost, 14 unsupported call, 15 wrong vocoder</td>
+</tr>
+<tr>
+<td>0x19</td>
+<td>CARRIER_READY</td>
+<td>bits 1-0: 0 carrier lost (the default), 1 carrier ready, 2 ready with the demodulated phase reversed; bit 2 mute on a code mismatch (never set by the driver)</td>
+</tr>
+<tr>
+<td>0x1C</td>
+<td>DEMOD_GAIN</td>
+<td>2 bytes, <abbr class="gl" tabindex="0" title="Most significant bit (or byte): the first, highest-value one." data-more="../dev/glossary.html#t-msb">MSB</abbr> first: the demodulator's gain in Q16.11 (2048 = 0 dB); 0 auto calibration (the default)</td>
+</tr>
+<tr>
+<td>0x1D</td>
+<td>REPORT_FIELD</td>
+<td>which fields the chip reports. In DMR: bit 7 NEW_EVENT, bit 6 DMR_FLC, bit 5 <abbr class="gl" tabindex="0" title="Control signaling block: a one-burst DMR message for signaling such as call alert, radio check and Tier III control." data-more="dmr-data.html">CSBK</abbr>, bit 0 slot type and <abbr class="gl" tabindex="0" title="Embedded signaling: the 32 bits in the middle of a voice burst that carry link control." data-more="../dev/glossary.html#t-emb">EMB</abbr>, bits 4-1 reserved. The chip's default is 0x70</td>
+</tr>
+<tr>
+<td>0x2C</td>
+<td>MOD_GAIN</td>
+<td>2 bytes, MSB first: the modulator's gain in Q16.11 (2048 = 0 dB). It sets the DMR transmit deviation when sent as a control field, in the voice set-up (section 2) or before a transmission (section 5); in the DMR start it changed nothing (measured)</td>
+</tr>
+<tr>
+<td>0x2D</td>
+<td>CODEC_SELECT</td>
+<td>the codec chip: 1 TLV320AIC3204, 2 WM8758B (the chip's default), 3 ES8338</td>
+</tr>
+<tr>
+<td>0x41</td>
+<td>MODOUT_CONFIG</td>
+<td>5 bytes: the delay between the two outputs of two-point modulation (signed, 10.4 µs steps, ±40), then 4 reserved bytes. Default all 0</td>
+</tr>
+<tr>
+<td>0x43</td>
+<td>DIGC_DATA_FRAME</td>
+<td>PROP, LEN, data (section 4)</td>
+</tr>
+<tr>
+<td>0x68</td>
+<td>DIGI_MIC_GAIN</td>
+<td>2 bytes, MSB first: the microphone gain in digital mode, Q16.11 (2048 = 0 dB)</td>
+</tr>
+<tr>
+<td>0x69</td>
+<td>DIGI_SPEAKER_GAIN</td>
+<td>2 bytes, the speaker gain in digital mode, the same format</td>
+</tr>
+<tr>
+<td>0x6C</td>
+<td>SQ_LEVEL</td>
+<td>12 bytes, the chip's squelch: gain adjustment (dB, signed), external LNA, forced <abbr class="gl" tabindex="0" title="Radio frequency: the signal in the air, as opposed to audio or data inside the radio." data-more="../user/22-glossary.html#t-rf">RF</abbr> gain, OOBE interval (1.333 ms units), then four u16 OOBE thresholds MSB first: digital high and low, analog high and low. Default 0, 0, 0, 90, 0x4000, 0x0400, 0x4000, 0x0400. Read with the read bit, it reports <abbr class="gl" tabindex="0" title="Received signal strength indicator: how strong the received signal is, in dBm." data-more="../user/22-glossary.html#t-rssi">RSSI</abbr> and OOBE instead</td>
+</tr>
+<tr>
+<td>0x6F</td>
+<td>DMR_CALL_SLOT</td>
+<td>bit 7 transmit, bit 6 aligned to the received slot timing, bits 1-0 slot (3 = both, receive only; 0 for a <abbr class="gl" tabindex="0" title="DMR radio to radio on one frequency, with no repeater. The standard calls it DMO." data-more="../dev/glossary.html#t-direct-mode">direct mode</abbr> call)</td>
+</tr>
+<tr>
+<td>0x77</td>
+<td>DMR_CC</td>
+<td><abbr class="gl" tabindex="0" title="A number from 0 to 15 a DMR channel uses. Radios only hear calls with their color code." data-more="../user/22-glossary.html#t-color-code">color code</abbr></td>
+</tr>
+<tr>
+<td>0x79</td>
+<td>DMR_CALL_OPTION</td>
+<td>5 bytes, below</td>
+</tr>
+<tr>
+<td>0x7A</td>
+<td>DMR_OFFSET</td>
+<td>8 bytes. The Packet Interface document gives 4: the RF_TIMING output's offset against the slot timing (signed, MSB first, 41.7 µs units, ±720) and its length (240-1200, default 720). The boards send 8</td>
+</tr>
+<tr>
+<td>0x7B</td>
+<td>DMR_SLOT_TYPE</td>
+<td>the received slot type</td>
+</tr>
+<tr>
+<td>0x7E</td>
+<td>DMR_OWN_ID_BCD</td>
+<td>8-digit <abbr class="gl" tabindex="0" title="Binary coded decimal: each decimal digit in 4 bits." data-more="../dev/glossary.html#t-bcd">BCD</abbr></td>
+</tr>
+<tr>
+<td>0x7F</td>
+<td>DMR_SLOT_FOUND</td>
+<td>sync family and slot of a received burst</td>
+</tr>
+</tbody>
+</table></div>
+<p>DMR_CALL_OPTION, from the Packet Interface document (default all 0):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Byte</th>
+<th>Bits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>7 unused slot filled with random bits (else 0); 6 squelch (carrier) detection by the chip; 5 IF IQ receive (else baseband); 4 the chip controls the RF chip; 3 RF slot timing control; 2 RF_TIMING also in receive; 1-0 traffic mode: 0 continuous, 1 direct without the reverse channel, 2 direct with it</td>
+</tr>
+<tr>
+<td>1</td>
+<td>7 IQ transmit; 6 reserved; 5-0 voice delay, 40 ms steps</td>
+</tr>
+<tr>
+<td>2</td>
+<td>7-4 good <abbr class="gl" tabindex="0" title="Common announcement channel: 24 bits ahead of each burst a repeater sends. It carries the slot number and short link control." data-more="../dev/glossary.html#t-cach">CACH</abbr> before DMR_SLOT_FOUND reports a verified slot; 3-0 <abbr class="gl" tabindex="0" title="Link control: the call&#x27;s addressing (source, destination, group or private) that DMR repeats through a voice call." data-more="../dev/glossary.html#t-lc">LC</abbr> header repeats</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7-6 reserved; 5 report frames that fail their FEC or <abbr class="gl" tabindex="0" title="Cyclic redundancy check: a checksum that detects damaged data." data-more="../dev/glossary.html#t-crc">CRC</abbr> (else dropped without a report); report every one, not only the first, of identical: bit 4 SLC, 3 idle frames, 2 CSBKs, 1 LC headers, 0 terminators</td>
+</tr>
+<tr>
+<td>4</td>
+<td>reserved</td>
+</tr>
+</tbody>
+</table></div>
+<p>Without squelch detection by the chip (byte 0 bit 6), the chip looks for sync only after CARRIER_READY says the
+carrier is there. A board that detects the carrier itself gives the engine its value at each status poll
+(<code>sct_dmr_carrier</code>: 0 lost, 1 ready, 2 ready with the phase reversed). The engine sends a change while it receives,
+the current value again after each <code>WORK_MODE</code> receive, and nothing while it transmits. A loss goes out only once it
+has lasted <code>SCT_DMR_CR_HOLD_MS</code> (360 ms): a direct-mode station is silent between its bursts; a reading taken while
+transmitting counts as lost. Once ready has stood for <code>SCT_DMR_CR_REARM_MS</code> (2 s) with nothing from the chip (no
+slot found, frame or color code) and no call playing, the engine sends lost and then ready again: the chip seems to
+set itself up on what it hears when ready goes out (below), and a ready sent on noise left it deaf to a later call
+until a transmission. The chip says nothing during a call it plays, so only the board's loss ends one, and a board
+still reports its carrier. A board that never calls it gets no CARRIER_READY and sets bit 6. The chip's squelch then
+works with SQ_LEVEL's thresholds, its defaults unless the board sends its own.</p>
+<p>After a transmission the chip looks for sync only once CARRIER_READY says ready, and a direct-mode reply (a link ACK,
+a response header) can start 30 ms after this radio's last burst, before the board's first carrier reading. A port
+sets <code>rx_ready</code>, the value that says ready (1, or 2 with the phase reversed), and <code>rx_settle_ms</code>, its receiver's
+settle time after a transmission. The engine then sends <code>rx_ready</code> <code>rx_settle_ms</code> after each return to receive from a
+transmission, and nothing before it whatever the board reads; the board's readings go out from there as above. Sent
+before the receiver had settled, CARRIER_READY left the chip without a slot in a call it then heard: the chip seems to
+calibrate on what it hears from that point (inferred). With the chip's squelch on (bit 6), a lone burst soon after a
+transmission went undecoded on a board whose own carrier reading was off (measured); with it off and <code>rx_ready</code>, it
+decoded once CARRIER_READY went out 10-15 ms or more before the burst.</p>
+<p>That ready goes out on noise when nothing answers at once, and the chip then stays deaf to a station that starts
+inside the hold. So when the board's first carrier after it comes <code>SCT_DMR_CR_LATE_MS</code> (100 ms) or more later, the
+engine sends lost, then ready again at the next step (counted in <code>carrier_rearms</code>), as for a fresh call. A reply inside
+that time keeps the first ready. Measured: an IP gateway answering 100-370 ms after the radio's packet lost every
+second answer before this, none after.</p>
+<p>Byte 3: an engine at the burst level takes every repeat as a burst modem gives it, so a board sets bits 1 and 0
+(LC headers and terminators). With them clear the chip reports a header identical to the last one once; if it keeps
+the last one from the previous call, a second call with the same LC is not reported (section 9).</p>
+<h2 id="4-layer-2-engine">4. Layer 2 engine</h2>
+<p><code>sct_dmr</code> gives the core <code>hal_dmr_modem_t</code>. The chip does <abbr class="gl" tabindex="0" title="Forward error correction: extra bits that let the receiver repair errors without a resend." data-more="../dev/glossary.html#t-fec">FEC</abbr>, burst building, sync and slot timing; the stack hands
+over each burst's information bits as one <code>DIGC_DATA_FRAME</code>.</p>
+<p>PROP byte: bit 4 a voice burst (the data is the 9-byte <abbr class="gl" tabindex="0" title="Link control: the call&#x27;s addressing (source, destination, group or private) that DMR repeats through a voice call." data-more="../dev/glossary.html#t-lc">LC</abbr> for the embedded signaling), bits 3-0 the data type
+(the <abbr class="gl" tabindex="0" title="One of the two time slots of a DMR channel, TS1 and TS2." data-more="../user/22-glossary.html#t-timeslot">TS</abbr> 102 361-1 slot type, the same numbers as the stack's data burst kinds). Received under <abbr class="gl" tabindex="0" title="Base station: the repeater or modem side of a DMR link, as opposed to the radio (MS)." data-more="../dev/glossary.html#t-bs">base station</abbr> sync, bit 7 is the
+burst's slot: set for TS 2 (reserved in the Packet Interface document; seen on a repeater's outbound). Received, bit
+6 says the frame failed its FEC or <abbr class="gl" tabindex="0" title="Cyclic redundancy check: a checksum that detects damaged data." data-more="../dev/glossary.html#t-crc">CRC</abbr> check; such frames come only with DMR_CALL_OPTION byte 3 bit 5.</p>
+<p>Frame lengths by kind:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>voice LC header, terminator (LC kinds)</td>
+<td>9</td>
+</tr>
+<tr>
+<td>PI header, CSBK, MBC header, data header</td>
+<td>10 (9 for a <abbr class="gl" tabindex="0" title="A DMR privacy header that identifies the algorithm, key ID and message indicator for an encrypted call." data-more="../user/22-glossary.html#t-pi-header">PI header</abbr> is refused, <abbr class="gl" tabindex="0" title="Acknowledgment: the reply that says a message arrived." data-more="../dev/glossary.html#t-ack">NAK</abbr> 06)</td>
+</tr>
+<tr>
+<td>MBC continuation, rate 1/2 data, idle</td>
+<td>12</td>
+</tr>
+<tr>
+<td>rate 3/4 data</td>
+<td>18</td>
+</tr>
+<tr>
+<td>rate 1 data</td>
+<td>24</td>
+</tr>
+</tbody>
+</table></div>
+<p>USBD, empty and short bursts are not sent.</p>
+<p>Start (<code>start</code>), all packets TYPE 0x05 (the voice set-up of section 2 ran once at boot):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PROCESS_MODE</td>
+<td>2</td>
+</tr>
+<tr>
+<td>REPORT_FIELD</td>
+<td>0xE1 (NEW_EVENT, FLC, <abbr class="gl" tabindex="0" title="Control signaling block: a one-burst DMR message for signaling such as call alert, radio check and Tier III control." data-more="dmr-data.html">CSBK</abbr>, slot type and <abbr class="gl" tabindex="0" title="Embedded signaling: the 32 bits in the middle of a voice burst that carry link control." data-more="../dev/glossary.html#t-emb">EMB</abbr>) OR the board's <code>report_field</code></td>
+</tr>
+<tr>
+<td>DMR_CALL_OPTION</td>
+<td>the board's <code>call_option</code>, byte 0 bits 1-0 set to traffic mode 1, byte 3 bit 5 set (failed frames reported)</td>
+</tr>
+<tr>
+<td>DMR_CC, DMR_OWN_ID_BCD</td>
+<td>the channel's</td>
+</tr>
+<tr>
+<td>the board's <code>start_fields</code></td>
+<td>in order, as given (MODOUT_CONFIG, DMR_OFFSET, SQ_LEVEL, DEMOD_GAIN and the like)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Then a further packet each for WORK_MODE <abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receive</abbr> and DMR_CALL_SLOT: 3 or the locked slot on a repeater channel, 0
+in <abbr class="gl" tabindex="0" title="DMR radio to radio on one frequency, with no repeater. The standard calls it DMO." data-more="../dev/glossary.html#t-direct-mode">direct mode</abbr>. A start field of the wrong length fails <code>start</code>.</p>
+<p>A field of the start the chip refuses gets one more start, from the poll. The chip answers the start and a new
+configuration with <code>ACK_MESSAGE</code> 0x01 (measured). Later than a second after either, 0x01 means the chip restarted and
+lost what the start set: the start runs again and any transmission is refused (<code>chip_restarts</code>).</p>
+<p>Reports with IDs the engine doesn't use (DMR_CALLED_ID, DMR_OWN_ID, DMR_EMB) are walked past. An ID the length table
+doesn't know stops the walk: the rest of that packet is lost and counted as bad, but for the answer to a raw field
+write (section 8).</p>
+<p>Every entry point takes the board's recursive lock (<code>sct_dmr_port_t.lock</code>), so the stack's task and the board's
+modem task can both call in. No <abbr class="gl" tabindex="0" title="Real-time operating system: the scheduler that runs the firmware&#x27;s tasks." data-more="../dev/glossary.html#t-rtos">RTOS</abbr> calls and no waits: the host tests run the engine against a fake chip
+(<code>tests/host/sctTest.c</code>).</p>
+<h2 id="5-transmit">5. Transmit</h2>
+<ol>
+<li><code>tx_begin</code>: the board's <code>tx_fields</code> (when given) as one control packet (TYPE 0), such as a modulator gain for
+the band being keyed; then its <code>codec_tx</code> (when given), then DMR_CALL_SLOT <code>0x80 | aligned 0x40 | slot</code> (slot 0
+in <abbr class="gl" tabindex="0" title="DMR radio to radio on one frequency, with no repeater. The standard calls it DMO." data-more="../dev/glossary.html#t-direct-mode">direct mode</abbr>), then WORK_MODE <abbr class="gl" tabindex="0" title="Transmit." data-more="../user/22-glossary.html#t-tx">transmit</abbr>, in the Packet Interface's order. No frame goes before WORK_MODE is
+answered, or 40 ms without an answer (<code>mode_timeouts</code>). WORK_MODE refused: <code>TX_REJECTED</code>. The queue holds 8 bursts.</li>
+<li>Each frame is sent, then the engine waits for its answer (<code>43 00</code> or <abbr class="gl" tabindex="0" title="Acknowledgment: the reply that says a message arrived." data-more="../dev/glossary.html#t-ack">ACK</abbr> 0x0A), at most a slot (60 ms). The next
+frame goes 60 ms after the one before. A chip may answer no frame with <code>43 00</code> and send ACK 0x0A only once its
+frames are on the air, about two slots after the send and once for frames sent back to back: waiting for that
+answer put the voice <abbr class="gl" tabindex="0" title="Link control: the call&#x27;s addressing (source, destination, group or private) that DMR repeats through a voice call." data-more="../dev/glossary.html#t-lc">LC</abbr> headers one slot in four (measured).
+Each frame is one burst on air: the three LC headers the stack queues arrive as three, the chip adds none.</li>
+<li>A frame unanswered within its slot is counted (<code>tx_timeouts</code>); a NAK frees the slot at once. A NAK of the frame
+that starts the call's voice ends the transmission with <code>TX_REJECTED</code>: none of the call would go out.</li>
+<li>Voice: the first voice burst of a call (and burst A after <code>set_embedded_lc</code>) sends <code>43 11 09 LC</code>. Later voice
+bursts carry nothing for the chip; they are taken one per 60 ms and reported as sent. The PROP must be 0x11 (a
+voice burst, data type 1): the chip answers 0x10 with ACK 0x01 and then sends no traffic at all, though it keys its
+burst timing (the LC headers before it are acknowledged as sent but never go on the air).
+An aligned start waits for <code>DMR_SLOT_FOUND</code> with the verified flag since the last return to <abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receive</abbr>, as the Packet
+Interface's <abbr class="gl" tabindex="0" title="Mobile station: the radio, as opposed to the base station (BS)." data-more="../dev/glossary.html#t-ms">mobile station</abbr> procedure says (<code>slot_verified</code>, about 200-380 ms after the return to receive). Keyed
+before that, the chip can take the other slot for the whole call. A hunt that reaches 12 reports without the
+flag is started over, once (<code>rehunts</code>), on a repeater channel only: every call that went out on the other slot followed a hunt of 18 or more
+reports, and calls after 7 or fewer were right. It costs that key-up up to about 0.8 s, most visible right after a
+channel change. With it, 1 call of 180 in a run against a repeater in its <abbr class="gl" tabindex="0" title="How long after a call a repeater or radio keeps the call&#x27;s talkgroup ready for a reply." data-more="../user/22-glossary.html#t-hang-time">hang time</abbr> still took the other slot,
+after a hunt that verified at its 5th report (section 10). On a simplex channel a direct mode sender with base
+station sync has no <abbr class="gl" tabindex="0" title="Common announcement channel: 24 bits ahead of each burst a repeater sends. It carries the slot number and short link control." data-more="../dev/glossary.html#t-cach">CACH</abbr>, never verifies, and a restart cut its call.</li>
+<li><code>TX_DONE</code> comes on the first ACK 0x0A at least a slot after the last frame (an earlier one is another frame's),
+also when it comes before the queue has drained, or <code>SCT_DMR_DONE_MS</code> (600 ms) after it. Then WORK_MODE
+receive. <code>tx_abort</code> goes back to receive without <code>TX_DONE</code>.
+A port with <code>burst_edges</code> (the count of the chip's burst line edges, from the board's interrupt; a board whose <abbr class="gl" tabindex="0" title="Radio frequency: the signal in the air, as opposed to audio or data inside the radio." data-more="../user/22-glossary.html#t-rf">RF</abbr>
+outlasts the line's fall counts that fall once the burst is off the air) ends a
+transmission without voice sooner: each frame goes out in a burst of its own, in order, so once the queue is
+empty the fall that brings the edges since <code>tx_begin</code> to twice the frames sent is the end of the last burst. ACK
+0x0A comes about 17 ms after that fall (measured), so the receiver is back that much sooner for a reply 30 ms
+after it. Not with voice: the chip's own voice bursts carry no frame. A refused frame has no burst, so its
+transmission ends the usual way (<code>tx_early</code> counts the early ends).</li>
+<li>After <code>codec_tx</code>, the return to receive (<code>TX_DONE</code>, <code>tx_abort</code>, <code>stop</code>) sends the board's <code>codec_rx</code> once,
+after WORK_MODE.</li>
+<li><code>start</code> also sends the <code>tx_fields</code> once, after the start packet. When a transmission's <code>tx_fields</code> were the
+chip's first since its boot, the bursts of that transmission went out 0.65 ms late against the repeater's slot
+grid; every later transmission was on time, also after a change of the fields' values. Sent at start, the first
+transmission is on time too (measured through a repeater).</li>
+<li>Where the inbound burst falls in the slot also depends on the codec and the modulator outputs: the chip times
+the transmission from the slot timing it receives, and its 4FSK reaches the RF through the codec's <abbr class="gl" tabindex="0" title="Digital to analog converter." data-more="../dev/glossary.html#t-dac">DAC</abbr>. A DAC
+interpolation filter with fewer samples of delay moves the burst earlier. The MODOUT_CONFIG delay byte moves it
+later in 10.4 µs steps when it delays the output that carries the 4FSK; the other sign moved it by less than a
+sample. A board sets them with <code>codec_start</code> and <code>tx_fields</code> (section 8).</li>
+</ol>
+<p>A codec write is answered by a TYPE 0x40 packet holding an <code>ACK_MESSAGE</code>. The engine skips TYPE 0x40 packets, so
+the answer is never taken as a frame's answer or a NAK, OK or not.</p>
+<h2 id="6-receive">6. Receive</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Report</th>
+<th>Engine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DMR_CC</td>
+<td>the burst's <abbr class="gl" tabindex="0" title="A number from 0 to 15 a DMR channel uses. Radios only hear calls with their color code." data-more="../user/22-glossary.html#t-color-code">color code</abbr></td>
+</tr>
+<tr>
+<td>DMR_SLOT_FOUND</td>
+<td>sync family and slot: <abbr class="gl" tabindex="0" title="Base station: the repeater or modem side of a DMR link, as opposed to the radio (MS)." data-more="../dev/glossary.html#t-bs">base station</abbr> sync gives the slot from the <abbr class="gl" tabindex="0" title="TDMA channel: the TACT bit that names the timeslot, so a radio can tell TS1 from TS2." data-more="../dev/glossary.html#t-tc">TC</abbr> bit, mobile sync from <abbr class="gl" tabindex="0" title="Time division multiple access. A DMR channel carries two conversations by alternating them in 30 ms slots." data-more="../dev/glossary.html#t-tdma">TDMA</abbr> slot 1 or 2. Under base station sync it comes only now and then: each frame's slot is its PROP bit 7 Bit 5 is slot verified, bit 6 that earlier reports had the slots swapped: the Packet Interface's table has the two the other way round, its example and the chip have them so. Unverified reports come per <abbr class="gl" tabindex="0" title="Common announcement channel: 24 bits ahead of each burst a repeater sends. It carries the slot number and short link control." data-more="../dev/glossary.html#t-cach">CACH</abbr>, then one verified after DMR_CALL_OPTION's count</td>
+</tr>
+<tr>
+<td>Slot numbers, base station sync</td>
+<td>from the TC bit and PROP bit 7 on a repeater channel only. On a simplex channel each burst goes up with <code>ts</code> 0 (<a href="dmr-modem.html">dmr-modem.md</a> 2.3). A <abbr class="gl" tabindex="0" title="DMR radio to radio on one frequency, with no repeater. The standard calls it DMO." data-more="../dev/glossary.html#t-direct-mode">direct mode</abbr> sender framed with base station sync (one burst every other slot, no CACH; a simplex <abbr class="gl" tabindex="0" title="A small DMR modem that connects radios nearby to a DMR network over the internet." data-more="../user/14-hotspot.html">hotspot</abbr> may send this) gives junk in both: numbered from them, its bursts landed on the other slot and the stack dropped them. The verified flag does not tell a CACH is on air: it came once or twice a call from such a sender</td>
+</tr>
+<tr>
+<td>Color code of a played call</td>
+<td>the one reported at the call's start (its header's slot type, or the <abbr class="gl" tabindex="0" title="Link control: the call&#x27;s addressing (source, destination, group or private) that DMR repeats through a voice call." data-more="../dev/glossary.html#t-lc">LC</abbr>'s that started it), kept for every voice burst the engine reports for that call. The chip reports a junk data burst now and then during a call (an idle or <abbr class="gl" tabindex="0" title="Multi block control: a DMR signaling message that spans several bursts." data-more="../dev/glossary.html#t-mbc">MBC</abbr> frame, with base station sync about one a call), and its slot type carries a junk color code: taken for the call, every later burst went to the stack as another color code's and was dropped</td>
+</tr>
+<tr>
+<td>DMR_SLOT_FOUND, base station sync</td>
+<td>also <code>DMR_EV_SLOT_TICK</code> with the slot from the TC bit (<code>ts</code> 0 with no CACH on air). A repeater's idle output reports no frames, so these keep it counted as up while a transmission waits for the verified report</td>
+</tr>
+<tr>
+<td>NEW_EVENT 1</td>
+<td>the next frame is reported with its <abbr class="gl" tabindex="0" title="Cyclic redundancy check: a checksum that detects damaged data." data-more="../dev/glossary.html#t-crc">CRC</abbr> failed</td>
+</tr>
+<tr>
+<td>NEW_EVENT 8 or 13</td>
+<td><code>SYNC_LOST</code>; <abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receive</abbr> voice stops</td>
+</tr>
+<tr>
+<td>NEW_EVENT 14 or 15</td>
+<td>counted (<code>rx_unsupported</code>): a call the chip can't play</td>
+</tr>
+<tr>
+<td>DIGC_DATA_FRAME</td>
+<td>a burst event to the stack</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>LC kinds are reported with <code>lc_valid</code> and 9 bytes. A voice burst's LC (PROP bit 4, a superframe's embedded LC)
+is reported as a voice burst with the LC embedded, as a burst-level modem reports it, so the stack takes the call
+as a late entry. Reported as a header, the call showed as heard from its start. The chip reports a call's LC once (a
+header or the first embedded LC), not each superframe, and nothing of a slot it no longer receives, terminators
+included. On <code>rx_call_ended</code> (a slot or channel change, <abbr class="gl" tabindex="0" title="Playing every talkgroup on the timeslot (promiscuous mode; &quot;hear all&quot; in older RadioFoundry builds)." data-more="../user/22-glossary.html#t-digital-monitor">digital monitor</abbr> off, a fade) while it still plays a call, or
+cut one within <code>SCT_DMR_REJOIN_MS</code> (the chip can answer the new slot lock first), the engine ends the calls it
+plays and restarts the receiver. A call still on the air comes again with its LC, which the stack takes as a late
+entry. Without the restart the rest of the call stayed silent, and a call kept on a slot the channel left played on
+after it ended.</li>
+<li><abbr class="gl" tabindex="0" title="Control signaling block: a one-burst DMR message for signaling such as call alert, radio check and Tier III control." data-more="dmr-data.html">CSBK</abbr>, MBC header, MBC continuation and data header come with the CRC the chip already checked (an MBC continuation
+as 12 octets with the CRC zeroed). The engine rebuilds the CRC-CCITT with its mask (none for an MBC continuation), so the stack sees 12 bytes as from a burst-level modem. A <abbr class="gl" tabindex="0" title="A DMR privacy header that identifies the algorithm, key ID and message indicator for an encrypted call." data-more="../user/22-glossary.html#t-pi-header">PI header</abbr> comes the same way (10 bytes,
+mask 0x6969). A frame with PROP bit 6 (or after NEW_EVENT 1) goes up with its CRC failed, the CRC rebuilt inverted
+so the stack's own check fails too and the same octets give the same 12 bytes. Without byte 3 bit 5 the chip drops
+such a frame with no report: a trunked control channel whose CSBKs all fail the standard CRC looked silent, so
+Accept invalid CRC had nothing to accept. Of the PROP bit 6 frames only a CSBK or MBC block goes up, and only while
+no call plays (on the frame's own slot, with a CACH); the engine drops the rest, as the chip did. A dropped frame
+still takes its NEW_EVENT 1, so the next frame keeps its own check. Framed with base station sync and no CACH, the empty slot
+between a direct mode call's bursts comes up as such frames, and passed up they stepped the call's burst count.</li>
+<li>The chip reports a voice call by its header (each repeat, when the board has DMR_CALL_OPTION report them), or by
+the first superframe's LC on a late entry. From there the engine reports a voice burst without payload every
+60 ms, from burst A (a late entry's LC is burst A itself), at most 4 catching up at once, until the terminator,
+sync lost or carrier lost, or until a board that reports its carrier (<code>sct_dmr_carrier</code>) sends <code>CARRIER_READY</code>
+lost, which then also reports sync lost: on a weak signal the chip missed every terminator and said sync lost only
+about 2 s later (measured), and the stack held the call that long. After a header, the bursts are counted half a slot after their time on air (burst A at 90 ms): the terminator comes 61 slots after the last header, and a count on the slot boundary reported a 61st burst when the terminator's report came a little late. None is reported for 210 ms after a header (<code>SCT_DMR_HDR_HOLD_MS</code>), and the ones due by then (A, B, C) go together: the chip misses a header of the lead-in now and then, and bursts counted in the gap before the next header were too many. A repeated header starts the count again, and so does a PI header before the first voice burst: an encrypted call's burst A comes a burst after its PI header, not after the last voice header (issue 1731); a superframe's LC
+during the call doesn't. The call's own LC from a superframe isn't reported at all: it brings nothing new. A
+different LC (a new talker without a header) takes the place of the next voice burst, and the count goes on from
+it. The stack holds the call as on other modems.</li>
+<li>The chip counts no slots, so the engine gives each burst event a slot count of its own (the <code>DMR_EV_BURST_RX</code>
+arg, <a href="dmr-modem.html">dmr-modem.md</a>): one per 30 ms on a running clock, odd on <abbr class="gl" tabindex="0" title="One of the two time slots of a DMR channel, TS1 and TS2." data-more="../user/22-glossary.html#t-timeslot">TS2</abbr>, rising on each slot. A frame the
+chip reports counts from its time on air. The voice bursts of a call, and any frame on that slot while the call
+runs, step by exactly one burst from the header or LC that started the call, even when a stalled task sends several
+together or gives up catching up. The stack then neither drops them as the other slot's nor reads a gap as lost
+bursts, and a privacy or AES call's key stream stays in step. A stall longer than the received frame ring holds
+(about 640 ms) still drops frames without telling the stack. With an event counter instead, every other voice
+burst landed on the other slot and was dropped.</li>
+<li>An LC after NEW_EVENT 1 (with PROP bit 6 the engine drops it, as above) starts no call and isn't kept as the call's LC. A header
+goes to the stack with its CRC failed and <code>lc_valid</code> false, which the stack ignores; a superframe's LC is dropped; a
+terminator, named by its slot type, still ends the call (also <code>lc_valid</code> false). The
+call starts from the next LC the chip reports, a superframe later at most, as a late entry. Kept, that LC would
+hold back the chip's next report of it as a repeat, and the call would never show.</li>
+<li>After a data header with A set (response requested), the chip reports every data block as a confirmed one: it
+clears the 9 bits it takes for the serial number's CRC-9 (octet 0 bit 0 and octet 1) and keeps the rest. That
+harms nothing in a confirmed packet (the stack lets the CRC-32 decide), but in a defined short data packet with a
+response requested (an <abbr class="gl" tabindex="0" title="European Telecommunications Standards Institute, which publishes the DMR standard." data-more="../dev/glossary.html#t-etsi">ETSI</abbr> text message asking for an <abbr class="gl" tabindex="0" title="Acknowledgment: the reply that says a message arrived." data-more="../dev/glossary.html#t-ack">ACK</abbr>) those bits are user data, so its CRC-32 fails. The same
+message without A decodes. No setting in the Packet Interface document changes this. The stack recovers the bits
+of a rate 1/2 packet of up to 3 blocks (<code>dmr-data.md</code> 5.2); a longer one is lost.</li>
+<li>A repeater's outbound brings both slots' frames in turn, idle bursts too when DMR_CALL_OPTION byte 3 reports
+every idle frame (the stack takes a repeater as up only for a moment after its last burst). Each frame goes to
+the stack in its own slot, and each slot's call has its own voice bursts, from its own header or LC to its own
+terminator: a call starting in one slot while the other's runs neither restarts nor ends that one.</li>
+</ul>
+<h2 id="7-voice-on-the-baseband-cap_modem_voice">7. Voice on the baseband (<code>CAP_MODEM_VOICE</code>)</h2>
+<p>A board whose baseband plays and records the voice sets <code>CAP_MODEM_VOICE</code> (<code>hal/board.h</code>). The core then gives the
+<abbr class="gl" tabindex="0" title="Digital Mobile Radio, the ETSI digital radio standard (TS 102 361)." data-more="../user/22-glossary.html#t-dmr">DMR</abbr> call a voice sink and source that do nothing: no <abbr class="gl" tabindex="0" title="Pulse code modulation: audio as a stream of sample numbers." data-more="../dev/glossary.html#t-pcm">PCM</abbr>, no <abbr class="gl" tabindex="0" title="DVSI&#x27;s voice codec used by DMR. Not part of RadioFoundry. Taken from each radio&#x27;s stock firmware." data-more="../dev/codec.html">vocoder</abbr>, no <code>board.vocoder</code>. Consequences:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>With <code>CAP_MODEM_VOICE</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Voice calls, data, CSBK, SMS</td>
+<td>work: the modem takes and reports bursts in their slots</td>
+</tr>
+<tr>
+<td>Privacy (voice bit scrambling)</td>
+<td>nothing to work on</td>
+</tr>
+<tr>
+<td>Call recording, voice prompts in a call</td>
+<td>nothing to work on</td>
+</tr>
+<tr>
+<td>Hotspot voice</td>
+<td>the frames go through the <abbr class="gl" tabindex="0" title="Microcontroller: the processor that runs the firmware." data-more="../dev/glossary.html#t-mcu">MCU</abbr> for the <abbr class="gl" tabindex="0" title="A small DMR modem that connects radios nearby to a DMR network over the internet." data-more="../user/14-hotspot.html">hotspot</abbr> (7.5)</td>
+</tr>
+<tr>
+<td>The store-and-forward repeater</td>
+<td>needs the AMBE frames on the MCU in every call (not written, section 10)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The board turns those switches off in its <code>config.mk</code> (<a href="../build-config.html">build-config.md</a>).</p>
+<p>The speaker: the core opens the board's <abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receive</abbr> audio (<code>hal_radio_t.audio</code>) while it plays a DMR call (RDMR_RX), as
+it does for an FM signal, and closes it at the call's end; a call it doesn't play (RDMR_RX_OTHER) and a hotspot don't
+open it. The board routes its speaker to the baseband's voice in DMR. Beeps have no PCM path either; such a board plays
+them through <code>beep_tone</code> (<a href="radio-features.html">radio-features.md</a> 4).</p>
+<p>The vocoder's frames can be routed through the MCU. The driver uses this for two cases with the DMR side stopped:
+playback (7.1) and the encoder's frames for another air mode's transmission (7.2). The hotspot routes them in a DMR
+call (7.5); other DMR calls keep the chip's own routing.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What is known</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Routing</td>
+<td><code>VOCODER_IO_SET</code> (0x3E, control, one byte): bit 6 the modulator takes frames from the MCU, bits 5-4 the encoder's output to the modem (00), the MCU (01) or both (10), bit 3 the decoder takes frames from the MCU, bit 2 the demodulator's frames also go to the MCU. 0 restores the normal path. Sent at any time, so it can be set per call</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td><code>CHAN_D</code> (0x01): <code>01 LEN data</code>, a whole number of 9-byte frames, one frame per 20 ms. The chip sends its frames as reports and wants no answer: the demodulator's with TYPE 0x30 (far, read bit), and with bit 3 set TYPE 0x20. Frames from the MCU go with TYPE 0 and are answered</td>
+</tr>
+<tr>
+<td>Block size</td>
+<td>In DMR receive the chip reports 36 bytes (four frames, 80 ms). A control <code>CHAN_D</code> with length 0xFF and one control byte sets it: bit 1 set selects 27 bytes (three frames, one DMR burst), clear 36; <code>01 FF 00</code> selects 36</td>
+</tr>
+<tr>
+<td>Frame content</td>
+<td>The 72 bits of the DMR air interface's AMBE frame, <abbr class="gl" tabindex="0" title="Forward error correction: extra bits that let the receiver repair errors without a resend." data-more="../dev/glossary.html#t-fec">FEC</abbr> included, in air order: a received call's frames matched the frames sent, byte for byte, but for bit errors on the air. So a DMR or NXDN stack hands the chip the same 9-byte frames it carries, with no bit mapping</td>
+</tr>
+<tr>
+<td>Receive, MCU in the loop</td>
+<td>0x0C (bits 3 and 2): the demodulator's frames go to the MCU, and the decoder plays what the MCU sends. Checked on a radio: during a received call of silence frames the speaker played speech fed as <code>CHAN_D</code>. With 0x08 alone the chip answers the frames but plays the call's own; with 0x04 alone it plays the call and copies its frames to the MCU</td>
+</tr>
+<tr>
+<td>No DMR call</td>
+<td>With no call in progress the chip refuses <code>CHAN_D</code> under 0x0C, and under 0x08 alone it answers but plays nothing. It plays with the vocoder looped back (below)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="71-playback-with-the-dmr-side-stopped">7.1 Playback with the DMR side stopped</h3>
+<p>A voice mode the baseband doesn't demodulate (NXDN, <a href="nxdn.html">nxdn.md</a> 5) hands its 72-bit frames to the modem's
+optional <code>play_begin</code>, <code>play_frame</code> and <code>play_end</code> hooks (<code>hal_dmr_modem_t</code>). The driver accepts <code>play_begin</code> only
+while its DMR engine is stopped and the chip is booted; a DMR start ends a playback first.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Packets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Begin</td>
+<td>DMR: <code>CARRIER_READY</code> 0, <code>WORK_MODE</code> 00 00 00, <code>PROCESS_MODE</code> 2; then DMR: <code>WORK_MODE</code> 03 03 00 (the vocoder looped back on itself); then control: <code>VOCODER_IO_SET</code> 0x08</td>
+</tr>
+<tr>
+<td>Frames</td>
+<td>control: <code>CHAN_D</code> with 36 bytes, four frames (80 ms), sent as the fourth frame arrives (<code>play_blocks</code> counts them)</td>
+</tr>
+<tr>
+<td>End</td>
+<td>a partial block padded with the silence frame and sent; control: <code>VOCODER_IO_SET</code> 0; DMR: <code>WORK_MODE</code> 00 00 00</td>
+</tr>
+</tbody>
+</table></div>
+<p>Checked on a radio: speech frames from a bench NXDN call played at the speaker, and the same call carrying silence
+frames left the speaker at its noise floor. Blocks go as the frames arrive, at the air rate; the chip's buffering
+and what it does on a late block are not measured. The core opens the speaker path as for a played DMR call.</p>
+<h3 id="72-encoder-to-the-mcu">7.2 Encoder to the MCU</h3>
+<p>A voice mode the baseband doesn't modulate (NXDN, <a href="nxdn.html">nxdn.md</a> 6) takes its 72-bit frames from the modem's
+optional <code>rec_begin</code>, <code>rec_frame</code> and <code>rec_end</code> hooks (<code>hal_dmr_modem_t</code>): the chip encodes the microphone and hands
+the MCU the frames, which the MCU's own modem sends. The driver accepts <code>rec_begin</code> only while its DMR engine is
+stopped, no playback is on and the chip is booted; a DMR start ends a recording first, and a playback is refused
+during one.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Packets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Begin</td>
+<td>the board's <code>codec_rec</code> writes; control: <code>CHAN_D</code> <code>FF 00</code> (36-byte blocks); DMR: <code>CARRIER_READY</code> 0, <code>WORK_MODE</code> 00 00 00, <code>PROCESS_MODE</code> 2; DMR: <code>WORK_MODE</code> 03 03 00; control: <code>VOCODER_IO_SET</code> 0x10</td>
+</tr>
+<tr>
+<td>Frames</td>
+<td>the chip reports <code>CHAN_D</code> with TYPE 0x20, 36 bytes (four frames) every 80 ms, and wants no answer. The driver keeps the last 8 frames; a full ring drops the oldest (<code>rec_lost</code>). <code>rec_frame</code> takes the oldest, one per 20 ms of air</td>
+</tr>
+<tr>
+<td>End</td>
+<td>control: <code>VOCODER_IO_SET</code> 0; DMR: <code>WORK_MODE</code> 00 00 00; the board's <code>codec_rec_end</code> writes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The encoder reports only in the looped-back work mode (<code>03 03 00</code>) with <code>VOCODER_IO_SET</code> 0x10; the receive work mode
+never encodes. No call is started, so the chip's modulator stays idle and keys nothing. The loop-back plays the
+encoded microphone on the codec's outputs, so a board whose codec output reaches the <abbr class="gl" tabindex="0" title="Radio frequency: the signal in the air, as opposed to audio or data inside the radio." data-more="../user/22-glossary.html#t-rf">RF</abbr> chip's modulation mutes it
+with <code>codec_rec</code> (<code>sct_dmr_port_t</code>) while the encoder runs. Checked on a radio with the outputs left on: the over
+carried about 2 dB more FM audio below 2 kHz and the off-air receiver lost sync. With them muted, NXDN at 4800 bit/s
+decoded off air with no <abbr class="gl" tabindex="0" title="Cyclic redundancy check: a checksum that detects damaged data." data-more="../dev/glossary.html#t-crc">CRC</abbr> failures, every frame the chip's. The core calls <code>rec_end</code> once the transmitter is off
+(<code>tx_clear</code>): <code>codec_rec_end</code> restores those outputs, and an End at the release, with a queue of samples still going
+out, corrupted the last two frames of a 9600 bit/s over.</p>
+<h3 id="73-pcm-stream-to-the-mcu">7.3 PCM stream to the MCU</h3>
+<p>A board with no PCM path of its own (<code>BOARD_NO_PCM</code>) whose baseband can carry the microphone and the speaker as PCM
+sets <code>BOARD_MODEM_PCM</code> (<a href="../build-config.html">build-config.md</a>). A voice codec on the MCU (P25's,
+<a href="p25.html">p25.md</a>) then runs on the modem's optional <code>pcm_start</code> and <code>pcm_stop</code> hooks (<code>hal_dmr_modem_t</code>): the chip
+sends each 20 ms microphone block, the callback turns it into a speaker block, and the chip plays that. The radio core
+opens the board's speaker path for a call heard (<code>radio_p25_modem_pcm</code>), as for NXDN on a modem that plays the voice. The driver
+accepts <code>pcm_start</code> only while its DMR engine is stopped, no playback or recording is on, and the chip is booted; a
+DMR start ends the stream first. A board gives the data memory word of the chip's PCM switch in <code>pcm_ctl</code>
+(<code>sct_dmr_port_t</code>); 0 means no stream.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Packets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Begin</td>
+<td>DMR: <code>CARRIER_READY</code> 0, <code>WORK_MODE</code> 00 00 00, <code>PROCESS_MODE</code> 2; DMR: <code>WORK_MODE</code> 03 00 00 (full duplex, modulator idle, no loop-back); control: <code>VOCODER_IO_SET</code> 0; control: <code>MEMORY_RW</code> (0x3F) of <code>pcm_ctl</code>, the switch on</td>
+</tr>
+<tr>
+<td>Microphone</td>
+<td>a report (TYPE 0x20) of field 0x00: <code>00 A0</code> (160 words) and the samples, <abbr class="gl" tabindex="0" title="Most significant bit (or byte): the first, highest-value one." data-more="../dev/glossary.html#t-msb">LSB</abbr> first</td>
+</tr>
+<tr>
+<td>Speaker</td>
+<td>the chip asks for a block with a report of field 0x00. The MCU answers with a control write (TYPE 0) of field 0x00: <code>00 A0</code> and the samples, MSB first, and one pad byte</td>
+</tr>
+<tr>
+<td>Transmit</td>
+<td><code>pcm_tx(true)</code>, from before key-up to after release: the board's <code>codec_rec</code> writes (7.2), once</td>
+</tr>
+<tr>
+<td>Release</td>
+<td><code>pcm_tx(false)</code>: the board's <code>codec_rec_end</code> writes</td>
+</tr>
+<tr>
+<td>End</td>
+<td>control: <code>MEMORY_RW</code> of <code>pcm_ctl</code> to 0; DMR: <code>WORK_MODE</code> 00 00 00; during a transmission, then <code>codec_rec_end</code></td>
+</tr>
+<tr>
+<td>Chip restart</td>
+<td>the switch clears: the driver sends Begin again, after <code>codec_rec</code> during a transmission</td>
+</tr>
+<tr>
+<td>Stall</td>
+<td>no microphone block or speaker request for 200 ms (<code>PCM_STALL_MS</code>): the driver sends Begin again and counts <code>pcm_stalls</code> and a miss (section 11). The third stall in a row is a stream fault: the driver then sends nothing more and leaves the stream to the restart</td>
+</tr>
+</tbody>
+</table></div>
+<p>In this work mode the codec's outputs carry more than the MCU's speaker blocks. Where those outputs also feed the RF
+chip's modulation, the room's sound went out with a transmission at about three times the normal deviation while the
+callback wrote silence. The P25 voice path therefore calls the optional <code>pcm_tx</code> hook (<code>hal_dmr_modem_t</code>) for each
+transmission on the stream's microphone, and the driver mutes the outputs with the record path's codec writes.
+Receive keeps the outputs, since the speaker plays the stream. A DMR start clears the transmission with the stream.</p>
+<p>A speaker block made before its request waits for it; a request before the block is answered by the next block
+made. The counters are <code>pcm_mic</code>, <code>pcm_spk</code>, <code>pcm_spk_lost</code> (made, replaced before a request) and <code>pcm_spk_wait</code>
+(<code>sct_dmr_stats_t</code>).</p>
+<p>The callback runs on a task of the board's own (<code>pcm_wake</code> and <code>pcm_wait</code>, <code>sct_dmr_port_t</code>; without them
+<code>pcm_start</code> fails): an IMBE block takes about 8.5 ms on a GD32F303, too long for the 2 ms packet poll. The driver
+wakes the task for each microphone block, and the task calls <code>sct_dmr_pcm_run</code>, which runs the callback without the
+driver's lock, so packets keep flowing. The task runs below the one that polls the packets and feeds the modulator:
+at the same priority the two take turns a tick at a time, and a poll held off past the modulator's look-ahead would
+leave the modulator without symbols. A microphone block that arrives while the callback still runs is dropped
+(<code>pcm_mic_lost</code>). <code>pcm_stop</code> waits for a running callback to end, so the caller's buffer is free when it returns.</p>
+<h3 id="75-voice-frames-through-the-mcu-voice_frames">7.5 Voice frames through the MCU (<code>voice_frames</code>)</h3>
+<p><code>hal_dmr_modem_t.voice_frames</code> takes a mode. The driver sets the route from the mode and the <abbr class="gl" tabindex="0" title="Transmit." data-more="../user/22-glossary.html#t-tx">transmit</abbr> state, and
+resends it only when it changes; <code>01 FF 00</code> goes ahead of each nonzero value.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Used by</th>
+<th>Receive</th>
+<th>Transmit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HAL_VF_RELAY</code></td>
+<td>the hotspot, for its session</td>
+<td>0x04: the frames go into the received voice bursts, and the chip still plays them</td>
+<td>0x40: the queued bursts' frames go to the modulator</td>
+</tr>
+<tr>
+<td><code>HAL_VF_CODEC</code></td>
+<td>a channel with privacy or an AES key (<code>radio_sm</code>)</td>
+<td>0x0C: the frames go into the voice bursts, and the decoder plays only what <code>play_frame</code> gives it</td>
+<td>0x50: the encoder's frames come to the MCU (<code>rec_frame</code>), and the queued bursts' frames go to the modulator</td>
+</tr>
+<tr>
+<td><code>HAL_VF_OFF</code></td>
+<td>everything else</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What the driver does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Receive</td>
+<td>The 36-byte <code>CHAN_D</code> reports go into a ring of 32 frames (full: the oldest is dropped, <code>vf_lost</code>). Each voice burst reported takes three frames from the ring for its payload; the burst waits up to 120 ms for them (<code>VF_RX_WAIT_MS</code>: one 80 ms block, as the chip reports four frames a block and a burst takes three, plus 40 ms for the chip's delay; 70 ms worst case measured on a radio), and a short ring fills the rest with the silence frame (<code>vf_rx_short</code>). A filled burst moves every later frame of the call to an earlier position: <abbr class="gl" tabindex="0" title="A fixed voice scrambling from Motorola and Anytone radios. Not encryption." data-more="../user/22-glossary.html#t-basic-privacy">basic privacy</abbr>, one key for every frame, hides it; AES, whose keystream is per frame, plays noise (issue 1731). In codec mode, <code>play_frame</code> collects four frames into one <code>CHAN_D</code> block for the decoder (<code>play_blocks</code>)</td>
+</tr>
+<tr>
+<td>Transmit</td>
+<td>From <code>tx_begin</code>. Each queued voice burst puts its three frames into the ring. At the first voice burst two 36-byte blocks go to the chip, then one each 80 ms; a short ring pads a block with the silence frame (<code>vf_tx_short</code>). In codec mode, the encoder's <code>CHAN_D</code> reports fill the <code>rec_frame</code> ring instead of the receive ring</td>
+</tr>
+<tr>
+<td>End</td>
+<td>back to the receive route at the end of the transmission; 0 when the mode is off or the engine stops. A mode change clears both rings</td>
+</tr>
+</tbody>
+</table></div>
+<p>Checked on a radio. Relay: a bench call's frames reached the host bit for bit in order, and the frames a host sent were
+heard on air bit for bit in order. Codec: a basic privacy over, descrambled, matches a clear over; a received privacy
+call's frames all reach the decoder; an AES over carries the <abbr class="gl" tabindex="0" title="A DMR privacy header that identifies the algorithm, key ID and message indicator for an encrypted call." data-more="../user/22-glossary.html#t-pi-header">PI header</abbr> and its frames. <abbr class="gl" tabindex="0" title="RadioFoundry&#x27;s USB serial protocol for reading state and driving the radio from a computer." data-more="../dev/debug-link.html">Debug link</abbr>:
+<code>sct_vf=io,rx,rx_short,tx_blocks,tx_short,lost,play_blocks</code>, where the board shows it.</p>
+<h2 id="8-board-glue">8. Board glue</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Board part</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bus</td>
+<td>the parallel port is bit-banged on <abbr class="gl" tabindex="0" title="General purpose input/output: a pin the firmware can read or drive." data-more="../dev/glossary.html#t-gpio">GPIO</abbr> where the board wires it to plain GPIO: data direction per transfer, strobes with a short settle, reads while HOBIB says data waits</td>
+</tr>
+<tr>
+<td>Reset</td>
+<td>supply on, strobes idle, boot strap, RSTN pulse, then the chip's start-up time (about 0.7 s)</td>
+</tr>
+<tr>
+<td>Boot block</td>
+<td>RadioFoundry's own, built into the image (section 2)</td>
+</tr>
+<tr>
+<td>Modem task</td>
+<td>shared (<code>sct_board.h</code>): boots the chip, restarts one that stopped answering (section 11), polls the link every 2 ms under the lock the engine sends under (<code>sct_link</code>, each packet to the board's hook, then <code>sct_dmr_packet</code>), then calls <code>sct_dmr_poll</code> and the identity step. The board gives its link, its port, its stack and priority (its own <code>xTaskCreate</code> of <code>sct_board_task</code>) and hooks for what only it does: a second image, a step before or after the poll, a step every pass. The port's send, ready, lock and unlock and the field slot are shared too</td>
+</tr>
+<tr>
+<td>Health</td>
+<td>the host port is polled, so no interrupt can be lost; <code>hal_dmr_modem_t.health</code> counts the same harm seen from the driver. <code>stalls</code>: transmissions with frames sent that ended on the drain time-out with no packet from the chip meanwhile. <code>stuck</code>: received voice bursts skipped because a poll came too late for the four bursts one poll catches up (a stalled task). The first one's four words: the transmission state, its queued frames, the last event and <abbr class="gl" tabindex="0" title="Acknowledgment: the reply that says a message arrived." data-more="../dev/glossary.html#t-ack">NAK</abbr> codes</td>
+</tr>
+<tr>
+<td><code>call_option</code></td>
+<td>DMR_CALL_OPTION, all five bytes but the traffic mode and the failed-frame report (byte 3 bit 5), which the engine sets: how the chip is wired (who keys the <abbr class="gl" tabindex="0" title="Radio frequency: the signal in the air, as opposed to audio or data inside the radio." data-more="../user/22-glossary.html#t-rf">RF</abbr>, baseband or IQ, squelch by the chip), <abbr class="gl" tabindex="0" title="Common announcement channel: 24 bits ahead of each burst a repeater sends. It carries the slot number and short link control." data-more="../dev/glossary.html#t-cach">CACH</abbr> count and <abbr class="gl" tabindex="0" title="Link control: the call&#x27;s addressing (source, destination, group or private) that DMR repeats through a voice call." data-more="../dev/glossary.html#t-lc">LC</abbr> header repeats, which repeats are reported (every LC header and terminator, section 3)</td>
+</tr>
+<tr>
+<td><code>report_field</code></td>
+<td>REPORT_FIELD bits added to the engine's 0xE1</td>
+</tr>
+<tr>
+<td><code>start_fields</code></td>
+<td>more start fields, such as MODOUT_CONFIG, DMR_OFFSET and the squelch's SQ_LEVEL, with calibrated values where the radio's calibration has them. Without calibration the board sends the factory default</td>
+</tr>
+<tr>
+<td><code>codec_tx</code>, <code>codec_rx</code></td>
+<td>a codec write at the start of a transmission and its undo on the return to <abbr class="gl" tabindex="0" title="Receive." data-more="../user/22-glossary.html#t-rx">receive</abbr>, such as an output muted while transmitting</td>
+</tr>
+<tr>
+<td><code>codec_mic_off</code>, <code>codec_mic_on</code></td>
+<td>a codec write that silences the microphone when the call is ending (<code>tx_release</code>) and its undo on the return to receive</td>
+</tr>
+<tr>
+<td><code>tx_fields</code></td>
+<td>control fields sent at each start and before each transmission, such as a modulator gain by band or a two-point modulation delay (section 5)</td>
+</tr>
+<tr>
+<td><code>codec_start</code></td>
+<td>codec writes sent at each start, after the start packet: a codec setting the chip's own set-up doesn't make, such as a <abbr class="gl" tabindex="0" title="Digital to analog converter." data-more="../dev/glossary.html#t-dac">DAC</abbr> filter with less delay (section 5)</td>
+</tr>
+<tr>
+<td>Voice set-up</td>
+<td><code>sct_voice_t</code>: CODEC_SELECT and VOCODER_SEL for the board's chips, control <code>fields</code> (the digital mode microphone and speaker gains), then the codec writes (gains and routing for the board's audio wiring). Calibrated values where the radio's calibration has them</td>
+</tr>
+</tbody>
+</table></div>
+<p>The field access <code>sct_dmr_field_begin/poll/cancel</code> and <code>sct_dmr_call_option</code> give a board a read or write of any
+baseband field: the <abbr class="gl" tabindex="0" title="RadioFoundry&#x27;s USB serial protocol for reading state and driving the radio from a computer." data-more="../dev/debug-link.html">debug link</abbr>'s checks of a driver value against the chip, and a board's own queries, such as the
+baseband identity a diagnostics page shows. The engine has one field slot, so a board with more than one user
+makes them take turns.</p>
+<p>The identity queries (Q_SW_VER, Q_PRO_STR, Q_HW_VER, Q_CID_SN, TYPE 3 with the read bit) are shared
+(<code>sct_ident.h</code>): the board calls <code>sct_ident_init</code> with its chip's prefix (<code>sct3258-</code>) and <code>sct_ident_step</code> from its
+modem task, and passes its field slot lock as two callbacks, so the module makes no <abbr class="gl" tabindex="0" title="Real-time operating system: the scheduler that runs the firmware&#x27;s tasks." data-more="../dev/glossary.html#t-rtos">RTOS</abbr> calls. The software version
+is asked once the engine runs, for the debug link's <code>codec=</code> (<code>board_t.modem_codec</code>, <code>&lt;chip&gt;-unknown</code> until
+answered); the other three only once something reads them (<code>sct_ident_get</code>). A board can also name a data memory word and the value a supported software version holds there (<code>sct_board_t.ident_word</code> and <code>ident_word_ok</code>): the word is read with the software version, and <code>sct_ident_version_unsupported</code> (<code>board_t.modem_version_unsupported</code>) reports a different value, so the air modes refuse PTT. Without a word the version counts as supported. One query is out at a time; one left
+unanswered for 200 ms is asked again a second later, three times, then waits 30 s for the next pass. A field doesn't start while the engine has a packet of its own out or queued (a frame, the start,
+WORK_MODE), and the chip's general-error ACK, which doesn't say which packet it answers, is the field's only while the
+engine has nothing out; otherwise the engine takes it and the field times out. A field with a length byte (<code>CHAN_D</code>)
+takes data of any length, and a write of an ID the length table doesn't know goes out as the ID and the bytes given,
+so the bench can send a field the engine never sends. Such a write can be a request the chip answers with a report of
+the same ID, such as a data memory read (TYPE 0x20, <code>3F</code> and an address, <abbr class="gl" tabindex="0" title="Most significant bit (or byte): the first, highest-value one." data-more="../dev/glossary.html#t-msb">MSB</abbr> first, answered with the 16-bit word):
+the parser can't size an ID it doesn't know, so while that write waits, the rest of the report's packet is its
+answer, and the field ends with those bytes. Anywhere else an unknown ID stays a bad packet (section 4).</p>
+<p>The report log (<code>sct_dmr_report_log</code>) shows the bench what the chip reports: each field it reports whose ID is on a
+list of up to four (or every field) goes to the debug link's log as hex lines, <code>sct &lt;type&gt; &lt;id&gt; &lt;len&gt;+&lt;offset&gt; &lt;bytes&gt;</code>, 24 bytes a line. Answers to the host's packets aren't logged. The list is empty at the engine's init. A
+received call reports a field every burst, so with every field logged the log ring overflows unless the host reads it
+often (GET_LOG counts the lines lost). A board offers both through the debug link's CHIP_REG
+(<a href="debuglink.html">debuglink.md</a> 3.24) on the chip number its hardware page gives the baseband.</p>
+<h2 id="9-packet-interface-options-not-taken">9. Packet Interface options not taken</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Packet Interface</th>
+<th>Engine</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DMR_SLOT_FOUND AT bit</td>
+<td>check that the inbound channel is idle before a call</td>
+<td>not read</td>
+<td>the stack has its own channel check, the same on every modem</td>
+</tr>
+<tr>
+<td>CARRIER_READY 0 after a terminator</td>
+<td>the host can send it</td>
+<td>sent from the board's carrier reading only</td>
+<td>a board's reading already covers the end of a call</td>
+</tr>
+<tr>
+<td>DMR_CALL_SLOT Direct TDMA bit</td>
+<td>enables two-slot <abbr class="gl" tabindex="0" title="DMR radio to radio on one frequency, with no repeater. The standard calls it DMO." data-more="../dev/glossary.html#t-direct-mode">direct mode</abbr></td>
+<td>clear</td>
+<td>the stack's direct mode uses one slot</td>
+</tr>
+<tr>
+<td>SYNC_MISS_COUNT</td>
+<td>threshold for NEW_EVENT 8</td>
+<td>not sent: the manual's default, 255, never reports</td>
+<td>NEW_EVENT 13 and the board's carrier reading end a call; a threshold was not tried</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-open">10. Open</h2>
+<ul>
+<li>A long hunt is started over (section 5), but 1 aligned start of 180 still went out on the other slot after a hunt
+that verified at its 5th report. No report value told it apart from the calls that were right: the verified flag and
+bit 6 looked the same. The cause is unknown.</li>
+<li>Whether the SCT3288 boot <abbr class="gl" tabindex="0" title="Read-only memory: code fixed in the chip." data-more="../dev/glossary.html#t-rom">ROM</abbr> starts the application by itself after reset, or always waits for the start command
+(both are handled) (unverified).</li>
+<li>DMR_CALL_OPTION byte 3 with bits 1 and 0 clear reports identical <abbr class="gl" tabindex="0" title="Link control: the call&#x27;s addressing (source, destination, group or private) that DMR repeats through a voice call." data-more="../dev/glossary.html#t-lc">LC</abbr> headers and terminators once. Whether the
+chip forgets the last one between calls is open (unverified); boards set both bits (section 3). What the reserved
+bits boards set (bit 6 of bytes 1 and 3, byte 4, REPORT_FIELD bits 4-1) do is unknown.</li>
+<li>The SQ_LEVEL thresholds and the digital mode gains a board sends: whether the chip's
+squelch opens on weak signals with them, and the audio levels they give, are unverified.</li>
+<li>EQUALIZER_FILTER: the chip enables no filter by default, so the driver sends nothing. A user equalizer preset is not written.</li>
+<li>The <abbr class="gl" tabindex="0" title="DVSI&#x27;s voice codec used by DMR. Not part of RadioFoundry. Taken from each radio&#x27;s stock firmware." data-more="../dev/codec.html">vocoder</abbr>'s frames on the <abbr class="gl" tabindex="0" title="Microcontroller: the processor that runs the firmware." data-more="../dev/glossary.html#t-mcu">MCU</abbr> (section 7). Still open:
+<ul>
+<li>how much the decoder buffers in playback (section 7.1), and whether its answers to the blocks should pace them;</li>
+<li>whether a block lines up with a burst and its place in the superframe (A-F);</li>
+<li>with the modulator fed by the MCU: how many blocks the chip buffers and what it sends when a block is late. The
+<abbr class="gl" tabindex="0" title="A small DMR modem that connects radios nearby to a DMR network over the internet." data-more="../user/14-hotspot.html">hotspot</abbr> paces blocks by its own timer (7.5); the store-and-forward repeater needs the frames of a burst on air in
+that burst's slot;</li>
+<li>the encoder's latency from the microphone to the first frame reported (section 7.2).
+Each needs the chip and the <abbr class="gl" tabindex="0" title="Software defined radio: a receiver that digitizes the radio spectrum so software can decode it. The SDR bench uses one." data-more="../dev/glossary.html#t-sdr">SDR</abbr> bench, through the <abbr class="gl" tabindex="0" title="RadioFoundry&#x27;s USB serial protocol for reading state and driving the radio from a computer." data-more="../dev/debug-link.html">debug link</abbr>'s raw field access (section 8).</li>
+</ul>
+</li>
+<li>Timing of <code>TX_DONE</code> against the last burst on air; checked against a fake chip only.</li>
+</ul>
+<h2 id="11-health-and-recovery">11. Health and recovery</h2>
+<p>A chip that booted can stop answering later. Every request then times out: the radio can't <abbr class="gl" tabindex="0" title="Transmit." data-more="../user/22-glossary.html#t-tx">transmit</abbr> <abbr class="gl" tabindex="0" title="Digital Mobile Radio, the ETSI digital radio standard (TS 102 361)." data-more="../user/22-glossary.html#t-dmr">DMR</abbr>, plays
+nothing, and the boot's result still says the chip runs. The engine tracks the chip's answers (<code>sct_health.h</code>) and
+the board restarts the chip when they stop.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Any packet from the chip (an ack, a field answer)</td>
+<td>Ends a silent fault; resets the miss count</td>
+</tr>
+<tr>
+<td>The DMR start answered</td>
+<td>Ends any fault, a mode fault included</td>
+</tr>
+<tr>
+<td>A request unanswered in its time (a mode change, a drain, a field read)</td>
+<td>One miss</td>
+</tr>
+<tr>
+<td>The PCM stream stalled (section 7.3)</td>
+<td>One miss; the third stall in a row is a stream fault. Stalls after that send nothing and count no miss</td>
+</tr>
+<tr>
+<td>A microphone block or speaker request</td>
+<td>Ends a stream fault. A mode or boot fault the stream fault took the place of comes back; other answers don't end a stream fault</td>
+</tr>
+<tr>
+<td>The PCM stream closed (a mode or channel change, a trunked call changing phase)</td>
+<td>Ends a stream fault, so a chip that answers everything else is not restarted in the next mode. The fault it took the place of comes back, a silent one included. A fault soon after keeps the restart time the ended one had</td>
+</tr>
+<tr>
+<td>A request the board waited on outside DMR (analog mode, a codec write: <code>sct_dmr_board_answer</code>), answered or not</td>
+<td>An answer or a miss as above: in analog mode the engine sends nothing</td>
+</tr>
+<tr>
+<td>3 misses in a row (<code>SCT_HEALTH_MISSES</code>)</td>
+<td>Silent fault</td>
+</tr>
+<tr>
+<td>The DMR start unsent, or unanswered for 1 s (<code>SCT_DMR_START_WAIT_MS</code>, from the first poll after the start)</td>
+<td>Mode fault at once</td>
+</tr>
+<tr>
+<td>A restart's boot failed</td>
+<td>Boot fault</td>
+</tr>
+</tbody>
+</table></div>
+<p>A start that the chip refuses or never answers, or that comes while the chip boots again, still counts as started:
+the core treats DMR as on and reports the fault, and DMR comes up after the restart. Only a start packet the board's fields make invalid fails the start.</p>
+<p>While a fault stands:</p>
+<ul>
+<li>A DMR key-up is refused: <code>dmr.tx_error=modem_fault</code>, <code>tx_deny=modem_fault</code>, and the screen says &quot;DMR modem is
+restarting&quot;. A data send (<code>dmr_call_data_tx</code>) is refused too.</li>
+<li>The board's modem task restarts the chip (its reset line and the boot, section 2) when <code>sct_dmr_restart_due</code>
+says so: never while transmitting, on the <abbr class="gl" tabindex="0" title="Pulse code modulation: audio as a stream of sample numbers." data-more="../dev/glossary.html#t-pcm">PCM</abbr> stream (<code>pcm_tx</code>) included. Restarts back off: at once, then after
+1 s, 5 s, and every 30 s after that. While the PCM stream is open (P25 or NXDN voice), the first 6 restarts
+(<code>SCT_HEALTH_SOON_TRIES</code>) wait no more than 2 s after the last one (<code>SCT_HEALTH_SOON_MS</code>), so the voice comes back
+sooner. A failed boot keeps the back-off's waits.</li>
+<li>After the restart the board calls <code>sct_dmr_restarted</code>. A transmission begun during the boot is rejected. If the boot
+went through and the engine was started, the engine starts DMR again with its last configuration and slot lock, and
+the fault ends when the chip answers. If the engine was stopped (FM), the boot ends the fault: nothing else would be
+answered.</li>
+</ul>
+<p>A fault within 60 s (<code>SCT_HEALTH_STABLE_MS</code>) of the last one's end continues that one's back-off, so a chip that
+boots and fails again at once is not restarted in a loop. A restart after which the chip answers counts in
+<code>dmr.modem_recovers</code>. <code>dmr.modem_fault</code> is 1 while a fault stands.</p>
+</div>
+		<nav class="prev-next"></nav>
+		<p class="muted small"><a href="https://github.com/radiofoundry/radiofoundry/blob/main/docs/spec/modem-sct.md">查看本页源码</a></p>
+	</article>
+	<aside class="doc-toc" aria-label="本页内容">
+		<p class="eyebrow">本页内容</p>
+		<ul><li class="l2"><a href="#1-chips-and-host-link">1. Chips and host link</a></li><li class="l2"><a href="#2-boot">2. Boot</a></li><li class="l2"><a href="#3-packets">3. Packets</a></li><li class="l2"><a href="#4-layer-2-engine">4. Layer 2 engine</a></li><li class="l2"><a href="#5-transmit">5. Transmit</a></li><li class="l2"><a href="#6-receive">6. Receive</a></li><li class="l2"><a href="#7-voice-on-the-baseband-cap_modem_voice">7. Voice on the baseband (CAP_MODEM_VOICE)</a></li><li class="l3"><a href="#71-playback-with-the-dmr-side-stopped">7.1 Playback with the DMR side stopped</a></li><li class="l3"><a href="#72-encoder-to-the-mcu">7.2 Encoder to the MCU</a></li><li class="l3"><a href="#73-pcm-stream-to-the-mcu">7.3 PCM stream to the MCU</a></li><li class="l3"><a href="#75-voice-frames-through-the-mcu-voice_frames">7.5 Voice frames through the MCU (voice_frames)</a></li><li class="l2"><a href="#8-board-glue">8. Board glue</a></li><li class="l2"><a href="#9-packet-interface-options-not-taken">9. Packet Interface options not taken</a></li><li class="l2"><a href="#10-open">10. Open</a></li><li class="l2"><a href="#11-health-and-recovery">11. Health and recovery</a></li></ul>
+	</aside>
+</div>
+
+</main>
+<footer class="site-footer">
+	<div class="wrap footer-help">
+		<a class="help-card" href="https://discord.gg/V5qZWtJwXk" target="_blank" rel="noopener">
+			<span class="icon icon-discord help-card-icon" aria-hidden="true"></span>
+			<span><strong>加入 RadioFoundry Discord</strong><span class="small muted">实时交流、获取电台使用帮助和版本更新消息。</span></span>
+		</a>
+		<a class="help-card" href="https://www.facebook.com/groups/radiofoundry/" target="_blank" rel="noopener">
+			<span class="icon icon-facebook help-card-icon" aria-hidden="true"></span>
+			<span><strong>加入 RadioFoundry 社区</strong><span class="small muted">在 Facebook 上提问、获取电台使用帮助和最新消息。</span></span>
+		</a>
+		<a class="help-card" href="https://github.com/radiofoundry/radiofoundry/issues/new/choose" target="_blank" rel="noopener">
+			<span class="icon icon-github help-card-icon" aria-hidden="true"></span>
+			<span><strong>发现了错误？希望支持您的电台？</strong><span class="small muted">在 GitHub 上提交问题。</span></span>
+		</a>
+	</div>
+	
+	<div class="wrap footer-row">
+		<p>RadioFoundry 采用 MIT 许可证 · <a href="https://github.com/radiofoundry/radiofoundry">源代码</a> · <a href="https://discord.gg/V5qZWtJwXk" target="_blank" rel="noopener">Discord</a> · <a href="https://www.facebook.com/groups/radiofoundry/" target="_blank" rel="noopener">社区</a> · <a href="../../../zh/docs/index.html">文档</a></p>
+		<p class="build-stamp"><a href="https://github.com/radiofoundry/radiofoundry/commits/main">更新日志</a> · <a href="https://github.com/radiofoundry/radiofoundry/commit/">unknown</a> · <time datetime="2026-12-20T00:21Z">2026-12-20 00:21 UTC</time></p>
+	</div>
+</footer>
+<script type="module" src="../../../static/js/site.js?v=8084c27feb"></script>
+
+</body>
+</html>
